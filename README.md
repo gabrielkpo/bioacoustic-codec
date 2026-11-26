@@ -10,7 +10,9 @@ Recent speech models (Moshi, and most speech LLMs) no longer work on raw audio: 
 
 ## How it works
 
-![Architecture: DAC distilled from AVES, probe and fidelity](docs/assets/architecture.svg)
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Architecture: DAC distilled from AVES, probe and fidelity" width="100%">
+</p>
 
 **Training.** A sound goes through DAC: an encoder, a latent space of nine codebook levels, and a decoder that rebuilds the sound. AVES, a frozen bioacoustic encoder, receives the same sound; DAC is trained to rebuild the sound and, at its first codebook level, to match what AVES produces.
 
