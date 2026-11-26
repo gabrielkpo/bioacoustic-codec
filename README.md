@@ -10,17 +10,13 @@ Recent speech models (Moshi, and most speech LLMs) no longer work on raw audio: 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[NOAA DCLDE 2027<br/>killer whale corpus<br/>public bucket] -->|partial reads| B[Clip extraction<br/>resample, split by deployment]
-    B -->|unlabelled audio| C[DAC fine-tuning]
-    T[AVES<br/>bioacoustic teacher] -->|distillation target| C
-    C --> D[Fine-tuned codec]
-    B -->|annotated calls| E[Evaluation]
-    M[Mimi, DAC<br/>off-the-shelf] --> E
-    D --> E
-    E --> F[Reconstruction metrics<br/>per-level probes<br/>ecotype, species]
-```
+![Architecture: DAC distilled from AVES, probe and fidelity](docs/assets/architecture.svg)
+
+**Training.** A sound goes through DAC: an encoder, a latent space of nine codebook levels, and a decoder that rebuilds the sound. AVES, a frozen bioacoustic encoder, receives the same sound; DAC is trained to rebuild the sound and, at its first codebook level, to match what AVES produces.
+
+**Evaluation.** A linear probe reads the latent space and tries to predict the population or the species: this says whether the tokens are readable. The rebuilt sound is compared with the input: this says whether they are faithful. Both are measured for off-the-shelf Mimi and DAC, for DAC fine-tuned without AVES, and for DAC fine-tuned with AVES.
+
+Data come from the NOAA DCLDE 2027 killer whale corpus, read in place by partial requests; unlabelled audio is used for training and annotated calls for evaluation only.
 
 Technical choices and trade-offs:
 
