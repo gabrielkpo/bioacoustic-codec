@@ -87,3 +87,19 @@ Known weaknesses, to report with every result:
 On an 80-clip sample (10 per label), every clip was written; 16 parallel reads took 25 s, transferred about 2 MiB per clip and wrote about 96 KB per clip. Projected for the 17,736 evaluation clips: about 1.5 h, 36 GB transferred, 1.7 GB written.
 
 Clips recorded below 48 kHz (16 kHz and 24 kHz providers) are upsampled and hold no content above their original Nyquist frequency. The manifest keeps the source rate so that band-limited metrics (for example above 10 kHz) only use clips whose source rate covers the band.
+
+Full run on the evaluation list: 17,734 of 17,736 clips written, 32.4 GB transferred. The two failures are connection errors on two SAR clips of a train site (`Field_SondTrap`); no val or test clip is missing. 5,025 clips come from recordings at 20 kHz or below and 1,435 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
+
+## Training segments (milestone M2)
+
+`python -m bioacoustic_codec.data.segments` lists the audio used to fine-tune the codec, from train sites only. Outputs: [`splits/train_segments.csv.gz`](../splits/train_segments.csv.gz) and [`results/train_segments_summary.json`](../results/train_segments_summary.json).
+
+File lengths are not known without reading every header, so segments sit on a fixed 10 s grid and only where an annotation says there is sound:
+
+- every cell holding a killer whale annotation (18,983 cells);
+- the cells next to those, inside the annotated span of the file, as acoustic context (10,754);
+- cells holding only other annotations (humpback, abiotic, undetermined), at most 1,800 per site, drawn with seed 0 (4,884). Without this cap one site would bring 136 h of humpback song.
+
+Result: 34,621 segments, 96.2 h, from 4,442 files. Three sites carry 59 % of it (`WVanIsl` 24.2 h, `HaroStraitSouth` 16.3 h, `HaroStraitNorth` 16.0 h).
+
+Labels only place the segments; the codec never sees them. The list overlaps the train-site evaluation clips, which is intended: both belong to the training side, and test and val sites are absent from it. The segment extraction uses the same command as the clips, with `--clips splits/train_segments.csv.gz`.

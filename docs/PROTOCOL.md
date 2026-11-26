@@ -20,7 +20,7 @@ Can a neural audio codec, fine-tuned on unlabelled orca audio with a first codeb
 - **Corpus:** NOAA DCLDE 2027 killer whale corpus, public bucket, CC-BY 4.0. Details in [DATA.md](DATA.md).
 - **Split:** by site (`splits/sites.json`): 21 train, 4 val, 7 test. Test sites are never used for training, distillation or any choice.
 - **Evaluation clips:** `splits/eval_clips.csv`, 5 s clips centred on annotations, stored at 48 kHz with their source sample rate. Probes are trained on the train-site clips, tuned on val-site clips, scored on test-site clips.
-- **Training audio:** unlabelled segments from train sites only, target 100 to 200 h.
+- **Training audio:** `splits/train_segments.csv.gz`, 10 s segments from train sites only, 96 h, placed where annotations indicate sound (labels are not given to the codec).
 - **Speech control:** 200 utterances of LibriSpeech test-clean (CC-BY 4.0), drawn with seed 0, first 5 s of each.
 - **Known limits, repeated with every result:** NRKW, OKW and SAR are each tested on a single site; SAR has no validation site and its sites hold no other ecotype. Ecotype results are given with and without SAR.
 
@@ -130,3 +130,4 @@ Every reported number comes from a versioned run record written by the code (cod
 - Draft created, not yet frozen.
 - Draft: split unit set to the site (the corpus `Dataset` column), after the inventory showed one deployment per site for the large sites.
 - Draft v0.2: staged plan with gates, one-factor comparisons, bitrate bracketing against Mimi, probe features and controls, file-level bootstrap, distillation design, numeric thresholds, budget per stage.
+- Draft v0.2: training audio set to the 96 h segment list built from annotated regions, instead of a 100 to 200 h target.

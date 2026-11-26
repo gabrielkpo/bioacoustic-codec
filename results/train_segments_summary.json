@@ -1,0 +1,39 @@
+{
+  "run": "build_train_segments",
+  "date": "2026-11-26T11:16:56+00:00",
+  "code_commit": "e6981b92e3d090d04ba6976d416c845e88934b0b",
+  "seed": 0,
+  "segment_s": 10.0,
+  "cap_other_per_site": 1800,
+  "segments": 34621,
+  "hours": 96.17,
+  "files": 4442,
+  "segments_per_kind": {
+    "kw": 18983,
+    "context": 10754,
+    "other": 4884
+  },
+  "hours_per_site": {
+    "BarkleyCanyon": 6.81,
+    "BoundaryPass": 2.39,
+    "Cpe_Elz": 6.7,
+    "Field_SondTrap": 1.21,
+    "HE_67391498": 0.03,
+    "HE_67424266": 0.63,
+    "HaroStraitNorth": 15.96,
+    "HaroStraitSouth": 16.31,
+    "KB_5354": 0.11,
+    "MS_5360": 0.31,
+    "MS_671879205": 1.14,
+    "MS_6897": 0.32,
+    "Quin_Can": 1.91,
+    "RB_67424266": 0.01,
+    "StrGeoN1": 4.0,
+    "StrGeoS2": 3.39,
+    "StraitofGeorgia": 2.51,
+    "Tekteksen": 6.5,
+    "WVanIsl": 24.22,
+    "bush_point": 1.12,
+    "port_townsend": 0.57
+  }
+}
