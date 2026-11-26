@@ -88,7 +88,7 @@ On an 80-clip sample (10 per label), every clip was written; 16 parallel reads t
 
 Clips recorded below 48 kHz (16 kHz and 24 kHz providers) are upsampled and hold no content above their original Nyquist frequency. The manifest keeps the source rate so that band-limited metrics (for example above 10 kHz) only use clips whose source rate covers the band.
 
-Full run on the evaluation list: all 17,736 clips written, 32.4 GB transferred. A first run left two clips on connection errors; the second run adds a retry pass. 5,025 clips come from recordings at 20 kHz or below and 1,435 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
+Full run on the evaluation list: all 17,736 clips written, 32.4 GB transferred. A first run left two clips on connection errors; the second run adds a retry pass. 5,025 clips come from recordings at 20 kHz or below and 1,436 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
 
 ## Training segments (milestone M2)
 
