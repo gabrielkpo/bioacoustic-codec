@@ -1,0 +1,263 @@
+{
+  "run": "signal_exploration",
+  "code_commit": "37c33c5dc01d372c68c6cbab6f456f655bcb39ad",
+  "sample": "data/signal_sample.csv: 40 train-site clips per label, seed 0, spread over sites",
+  "clips": 320,
+  "band_hz": [
+    500.0,
+    8000.0
+  ],
+  "per_label": {
+    "KW_SRKW": {
+      "clips": 40,
+      "measurable": 38,
+      "louder_than_background": 33,
+      "snr_db_median": -5.9,
+      "snr_db_q25": -9.2,
+      "snr_db_q75": -2.5
+    },
+    "KW_TKW": {
+      "clips": 40,
+      "measurable": 40,
+      "louder_than_background": 33,
+      "snr_db_median": -5.0,
+      "snr_db_q25": -9.3,
+      "snr_db_q75": -1.9
+    },
+    "KW_NRKW": {
+      "clips": 40,
+      "measurable": 39,
+      "louder_than_background": 39,
+      "snr_db_median": -0.3,
+      "snr_db_q25": -6.0,
+      "snr_db_q75": 3.2
+    },
+    "KW_OKW": {
+      "clips": 40,
+      "measurable": 40,
+      "louder_than_background": 37,
+      "snr_db_median": -4.9,
+      "snr_db_q25": -8.9,
+      "snr_db_q75": -0.4
+    },
+    "KW_SAR": {
+      "clips": 40,
+      "measurable": 37,
+      "louder_than_background": 29,
+      "snr_db_median": 1.1,
+      "snr_db_q25": -5.3,
+      "snr_db_q75": 5.7
+    },
+    "HW": {
+      "clips": 40,
+      "measurable": 40,
+      "louder_than_background": 35,
+      "snr_db_median": -1.9,
+      "snr_db_q25": -9.9,
+      "snr_db_q75": 3.0
+    },
+    "AB": {
+      "clips": 40,
+      "measurable": 25,
+      "louder_than_background": 20,
+      "snr_db_median": -6.8,
+      "snr_db_q25": -9.5,
+      "snr_db_q75": 0.7
+    },
+    "UndBio": {
+      "clips": 40,
+      "measurable": 32,
+      "louder_than_background": 27,
+      "snr_db_median": -8.3,
+      "snr_db_q25": -13.1,
+      "snr_db_q75": -5.1
+    }
+  },
+  "per_site": {
+    "BarkleyCanyon": {
+      "clips": 35,
+      "low_share_median": 0.815,
+      "dc_offset_abs_median": 7.509,
+      "source_rates": [
+        64000
+      ]
+    },
+    "BoundaryPass": {
+      "clips": 11,
+      "low_share_median": 0.44,
+      "dc_offset_abs_median": 0.203,
+      "source_rates": [
+        128000
+      ]
+    },
+    "Cpe_Elz": {
+      "clips": 16,
+      "low_share_median": 0.971,
+      "dc_offset_abs_median": 0.029,
+      "source_rates": [
+        200000
+      ]
+    },
+    "Field_SondTrap": {
+      "clips": 40,
+      "low_share_median": 0.981,
+      "dc_offset_abs_median": 8.539,
+      "source_rates": [
+        24000,
+        48000
+      ]
+    },
+    "HE_67391498": {
+      "clips": 3,
+      "low_share_median": 0.535,
+      "dc_offset_abs_median": 59.903,
+      "source_rates": [
+        24000
+      ]
+    },
+    "HE_67424266": {
+      "clips": 2,
+      "low_share_median": 0.421,
+      "dc_offset_abs_median": 194.988,
+      "source_rates": [
+        24000
+      ]
+    },
+    "HaroStraitNorth": {
+      "clips": 6,
+      "low_share_median": 0.858,
+      "dc_offset_abs_median": 0.041,
+      "source_rates": [
+        96000
+      ]
+    },
+    "HaroStraitSouth": {
+      "clips": 10,
+      "low_share_median": 0.88,
+      "dc_offset_abs_median": 0.038,
+      "source_rates": [
+        96000
+      ]
+    },
+    "KB_5354": {
+      "clips": 3,
+      "low_share_median": 0.766,
+      "dc_offset_abs_median": 1.606,
+      "source_rates": [
+        24000
+      ]
+    },
+    "MS_5360": {
+      "clips": 3,
+      "low_share_median": 0.45,
+      "dc_offset_abs_median": 106.085,
+      "source_rates": [
+        24000
+      ]
+    },
+    "MS_671879205": {
+      "clips": 2,
+      "low_share_median": 0.233,
+      "dc_offset_abs_median": 2.17,
+      "source_rates": [
+        24000
+      ]
+    },
+    "MS_6897": {
+      "clips": 10,
+      "low_share_median": 0.577,
+      "dc_offset_abs_median": 6.466,
+      "source_rates": [
+        24000
+      ]
+    },
+    "Quin_Can": {
+      "clips": 16,
+      "low_share_median": 0.892,
+      "dc_offset_abs_median": 0.02,
+      "source_rates": [
+        200000
+      ]
+    },
+    "RB_67424266": {
+      "clips": 3,
+      "low_share_median": 0.669,
+      "dc_offset_abs_median": 208.843,
+      "source_rates": [
+        24000
+      ]
+    },
+    "StrGeoN1": {
+      "clips": 9,
+      "low_share_median": 0.352,
+      "dc_offset_abs_median": 13.197,
+      "source_rates": [
+        256000
+      ]
+    },
+    "StrGeoS2": {
+      "clips": 17,
+      "low_share_median": 0.742,
+      "dc_offset_abs_median": 5.083,
+      "source_rates": [
+        256000
+      ]
+    },
+    "StraitofGeorgia": {
+      "clips": 29,
+      "low_share_median": 0.512,
+      "dc_offset_abs_median": 2.431,
+      "source_rates": [
+        64000,
+        128000
+      ]
+    },
+    "Tekteksen": {
+      "clips": 12,
+      "low_share_median": 0.699,
+      "dc_offset_abs_median": 2.593,
+      "source_rates": [
+        128000
+      ]
+    },
+    "WVanIsl": {
+      "clips": 78,
+      "low_share_median": 0.586,
+      "dc_offset_abs_median": 0.032,
+      "source_rates": [
+        16384
+      ]
+    },
+    "bush_point": {
+      "clips": 7,
+      "low_share_median": 0.119,
+      "dc_offset_abs_median": 0.001,
+      "source_rates": [
+        48000
+      ]
+    },
+    "port_townsend": {
+      "clips": 8,
+      "low_share_median": 0.046,
+      "dc_offset_abs_median": 0.002,
+      "source_rates": [
+        48000
+      ]
+    }
+  },
+  "low_share_median_all": 0.742,
+  "figure_clips": {
+    "call_detail": "train/2d1e0cd6a319c99c.flac",
+    "humpback": "train/d80f204b33406428.flac",
+    "spectrograms": {
+      "KW_OKW": "train/2d1e0cd6a319c99c.flac",
+      "HW": "train/d80f204b33406428.flac",
+      "KW_SAR": "train/c4d5853621859701.flac",
+      "KW_NRKW": "train/cf4bb90d64c3ce1d.flac",
+      "AB": "train/431f401255afe297.flac",
+      "KW_TKW": "train/f58eeee7e0ab2b5c.flac",
+      "KW_SRKW": "train/71f4997978d6131d.flac",
+      "UndBio": "train/5e8b4a4a278008f3.flac"
+    }
+  }
+}
