@@ -36,6 +36,7 @@ Technical choices and trade-offs:
 |---|---|---|
 | 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | done (protocol draft) |
 | 0.5 | Data access: partial reads from the public bucket, annotation inventory ([docs/DATA.md](docs/DATA.md)) | done |
+| 0.6 | Site-level split and evaluation clip list ([splits/](splits/)) | done; audio extraction in progress |
 | 1 | Baseline: what off-the-shelf Mimi and DAC lose on annotated orca calls (reconstruction, per-level probing) | planned |
 | 2 | Fine-tuned DAC, without and with an AVES-distilled first codebook, at equal bitrate; speech degradation control | planned |
 | 3 | Release of the fine-tuned codec and a short research note | planned |

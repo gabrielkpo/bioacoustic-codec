@@ -1,0 +1,85 @@
+{
+  "run": "build_splits",
+  "date": "2026-11-26T00:19:16+00:00",
+  "code_commit": "0595ef2f44418f6cf202f837735cd370f29f2018",
+  "seed": 0,
+  "targets": {
+    "val": 0.15,
+    "test": 0.2,
+    "trials": 20000
+  },
+  "cap_per_label_site": 400,
+  "sites_per_split": {
+    "train": 21,
+    "test": 7,
+    "val": 4
+  },
+  "annotations_per_split": {
+    "test": {
+      "AB": 569,
+      "HW": 1446,
+      "KW_NRKW": 209,
+      "KW_OKW": 450,
+      "KW_SAR": 6360,
+      "KW_SRKW": 3427,
+      "KW_TKW": 789,
+      "KW_unknown": 0,
+      "UndBio": 20
+    },
+    "train": {
+      "AB": 7243,
+      "HW": 97116,
+      "KW_NRKW": 4557,
+      "KW_OKW": 1303,
+      "KW_SAR": 1718,
+      "KW_SRKW": 15639,
+      "KW_TKW": 9441,
+      "KW_unknown": 5659,
+      "UndBio": 3392
+    },
+    "val": {
+      "AB": 3857,
+      "HW": 26415,
+      "KW_NRKW": 3500,
+      "KW_OKW": 945,
+      "KW_SAR": 0,
+      "KW_SRKW": 1842,
+      "KW_TKW": 2477,
+      "KW_unknown": 791,
+      "UndBio": 8409
+    }
+  },
+  "eval_clips": 17736,
+  "eval_clips_per_split": {
+    "test": {
+      "AB": 326,
+      "HW": 501,
+      "KW_NRKW": 158,
+      "KW_OKW": 149,
+      "KW_SAR": 400,
+      "KW_SRKW": 800,
+      "KW_TKW": 495,
+      "UndBio": 17
+    },
+    "train": {
+      "AB": 2101,
+      "HW": 975,
+      "KW_NRKW": 400,
+      "KW_OKW": 756,
+      "KW_SAR": 400,
+      "KW_SRKW": 3337,
+      "KW_TKW": 2191,
+      "UndBio": 820
+    },
+    "val": {
+      "AB": 764,
+      "HW": 625,
+      "KW_NRKW": 400,
+      "KW_OKW": 400,
+      "KW_SAR": 0,
+      "KW_SRKW": 755,
+      "KW_TKW": 516,
+      "UndBio": 450
+    }
+  }
+}
