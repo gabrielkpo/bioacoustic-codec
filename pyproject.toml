@@ -43,6 +43,7 @@ known-first-party = ["bioacoustic_codec", "tests"]
 strict = true
 python_version = "3.11"
 files = ["src", "tests"]
+mypy_path = "src"
 
 [[tool.mypy.overrides]]
 module = ["soundfile"]
