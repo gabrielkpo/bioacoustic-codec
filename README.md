@@ -55,7 +55,7 @@ Written before any measurement; the full protocol is in [docs/PROTOCOL.md](docs/
 
 NOAA DCLDE 2027 killer whale corpus: about 1,066 h of audio, 32 deployments, 10 data providers, 16 to 256 kHz, with call-level annotations including ecotype. Licence: CC-BY 4.0 (licence file in the public bucket). Cite: Palmer et al., 2025, *Scientific Data*, [doi:10.1038/s41597-025-05281-5](https://doi.org/10.1038/s41597-025-05281-5).
 
-Audio is read in place over HTTP range requests and never committed. The repository holds code, clip lists, split definitions and small run records only. Details and counts: [docs/DATA.md](docs/DATA.md).
+Audio is read in place over HTTP range requests and never committed. The repository holds code, clip lists, split definitions and small run records only. Details and counts: [docs/DATA.md](docs/DATA.md). A first look at the signal itself (spectrograms, noise, differences between sites): [docs/SIGNAL.md](docs/SIGNAL.md).
 
 ## Limitations
 
