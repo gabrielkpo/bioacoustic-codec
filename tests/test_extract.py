@@ -54,6 +54,7 @@ def test_extract_writes_flac_manifest_and_resumes(tmp_path: Path) -> None:
     assert (tmp_path / "manifest.csv").exists()
     again = ex.extract(_clips(), tmp_path, 48000, workers=2, reader=_reader)
     assert list(again["status"])[:2] == ["exists", "exists"]
+    assert list(again["source_rate"])[:2] == [96000, 96000]
 
 
 def test_clip_id_is_stable() -> None:

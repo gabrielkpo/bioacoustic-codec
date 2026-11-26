@@ -77,7 +77,13 @@ def extract(
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(lambda r: extract_one(r, out, target, reader), rows))
     manifest = pd.concat([clips.reset_index(drop=True), pd.DataFrame(results)], axis=1)
-    manifest.to_csv(out / "manifest.csv", index=False)
+    previous_path = out / "manifest.csv"
+    if previous_path.exists():
+        previous = pd.read_csv(previous_path).set_index("clip_id")
+        known = manifest["clip_id"].isin(previous.index) & (manifest["status"] == "exists")
+        for col in ("source_rate", "bytes_fetched"):
+            manifest.loc[known, col] = previous.loc[manifest.loc[known, "clip_id"], col].to_numpy()
+    manifest.to_csv(previous_path, index=False)
     return manifest
 
 
