@@ -87,3 +87,53 @@ def test_very_quiet_source_keeps_its_resolution(tmp_path: Path) -> None:
     assert sf.info(tmp_path / out["path"]).subtype == "PCM_24"
     error = written - quiet
     assert 10 * np.log10(np.mean(quiet**2) / np.mean(error**2)) > 30  # dB
+
+
+def test_manifest_holds_source_integrity_and_keeps_it_on_resume(tmp_path: Path) -> None:
+    rate = 16000
+
+    def reader(
+        name: str, size: int, start: float, dur: float
+    ) -> tuple[npt.NDArray[np.float32], int, int]:
+        rng = np.random.default_rng(len(name))
+        x = 0.5 * rng.standard_normal(int(dur * rate))
+        if "sat" in name:
+            x = np.clip(x, -0.2, 0.2)
+        if "short" in name:
+            x = x[: x.size // 2]
+        return x.astype(np.float32), rate, 7
+
+    clips = pd.DataFrame(
+        {
+            "split": ["train"] * 3,
+            "Object": ["a/audio/clean.wav", "a/audio/sat.wav", "a/audio/short.wav"],
+            "ObjectSize": [1, 1, 1],
+            "start_s": [0.0, 0.0, 0.0],
+            "duration_s": [1.0, 1.0, 1.0],
+        }
+    )
+    table = ex.extract(clips, tmp_path, 48000, workers=1, reader=reader)
+    assert set(ex.SOURCE_CHECKS) <= set(table.columns)
+    first = {str(r["Object"]): r for r in table.to_dict("records")}
+    assert float(first["a/audio/clean.wav"]["source_saturated_fraction"]) == 0.0
+    assert float(first["a/audio/sat.wav"]["source_saturated_fraction"]) > 0.3
+    assert float(first["a/audio/short.wav"]["source_seconds"]) == pytest.approx(0.5)
+    resumed = ex.extract(clips, tmp_path, 48000, workers=1, reader=reader)
+    assert (resumed["status"] == "exists").all()
+    again = {str(r["Object"]): r for r in resumed.to_dict("records")}
+    for name, row in first.items():
+        for col in ex.CARRIED:
+            assert float(again[name][col]) == pytest.approx(float(row[col]))
+    on_disk = pd.read_csv(tmp_path / "manifest.csv")
+    assert on_disk["source_saturated_fraction"].notna().all()
+
+
+def test_empty_read_is_recorded_not_raised(tmp_path: Path) -> None:
+    def reader(
+        name: str, size: int, start: float, dur: float
+    ) -> tuple[npt.NDArray[np.float32], int, int]:
+        return np.zeros(0, dtype=np.float32), 16000, 0
+
+    row = {"split": "train", "Object": "a/audio/e.wav", "ObjectSize": 1, "start_s": 9.0}
+    out = ex.extract_one({**row, "duration_s": 1.0}, tmp_path, 48000, reader)
+    assert out["source_seconds"] == 0.0 and out["source_silent"] is True

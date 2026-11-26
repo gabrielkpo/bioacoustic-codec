@@ -82,7 +82,7 @@ Known weaknesses, to report with every result:
 
 ## Clip extraction
 
-`python -m bioacoustic_codec.data.extract` reads each listed clip with ranged requests, resamples it with a polyphase filter (`scipy.signal.resample_poly`, anti-aliased) to a common rate (48 kHz by default), and writes 24-bit FLAC files plus a `manifest.csv` (clip id, status, source sample rate, bytes transferred). It is resumable: existing clips are skipped.
+`python -m bioacoustic_codec.data.extract` reads each listed clip with ranged requests, resamples it with a polyphase filter (`scipy.signal.resample_poly`, anti-aliased) to a common rate (48 kHz by default), and writes 24-bit FLAC files plus a `manifest.csv` (clip id, status, source sample rate, bytes transferred). It is resumable: existing clips are skipped. The manifest also holds integrity measures taken on the source samples before resampling (duration read, offset, saturation, longest held value, spread in quantisation steps), see [SIGNAL.md](SIGNAL.md).
 
 On an 80-clip sample (10 per label), every clip was written; 16 parallel reads took 25 s, transferred about 2 MiB per clip and wrote about 96 KB per clip. Projected for the 17,736 evaluation clips: about 1.5 h, 36 GB transferred, 1.7 GB written.
 

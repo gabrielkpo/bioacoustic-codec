@@ -39,6 +39,85 @@ A single killer whale call in several views. The raw waveform does not sit on ze
 
 None of these observations is a result about codecs. Any change they motivate in the evaluation is made in [PROTOCOL.md](PROTOCOL.md) and logged there.
 
+## Preprocessing
+
+The observations above call for three steps before any codec, encoder or metric: remove the constant offset, high-pass filter, bring clips to a common level. They are implemented in `bioacoustic_codec.signal.preprocess` and applied at load time, with the same settings for every site and every system; stored audio stays raw. This section records how the settings were chosen. The choice is made on train sites only, by rules written before looking at the full data; adopting it in the evaluation is a protocol change, logged in [PROTOCOL.md](PROTOCOL.md).
+
+### What the literature and the corpus say
+
+- Killer whale pulsed calls have pulse repetition rates "usually between 250 and 2000 Hz" and whistles lie mostly between 1.5 and 18 kHz; a reference deep-learning detector for killer whales keeps 500 Hz to 10 kHz ([Bergler et al. 2019](https://www.nature.com/articles/s41598-019-47335-w)). The corpus paper places the energy of pulsed calls from 0.5 kHz to above 40 kHz and that of clicks mostly between 20 and 100 kHz ([Palmer et al. 2025](https://www.nature.com/articles/s41597-025-05281-5)).
+- Humpback whale social sounds have almost all their energy between 40 Hz and 2 kHz ([Dunlop 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4859862)): a high-pass of a few hundred hertz removes part of them.
+- Two providers of the corpus ran their detectors behind a high-pass filter, at 800 Hz and at 2 kHz (dataset descriptions in the bucket). Annotated detections therefore favour energy above those frequencies.
+- The corpus gives no end-to-end calibration. Nominal hydrophone sensitivities are given for two providers only, and one network states that its recorders are not calibrated. Levels cannot be converted to sound pressure across the corpus, hence a level step per clip.
+- Known artefacts match what the spectrograms show: at one provider, continuous lines at 12.5 and 25 kHz from the power supply and clicks from a current profiler every 2 s; at another, audio that went through lossy compression before distribution (Palmer et al. 2025).
+- Neural codecs are trained on audio normalised to a loudness of about -24 dB ([DAC paper](https://arxiv.org/abs/2306.06546)) or -16 dB (its public training configuration), far above the levels found suitable below.
+
+### The filter
+
+A Butterworth high-pass of order 4 applied forward and backward: no time shift, -6 dB at the cut-off, -48 dB at half the cut-off, less than 0.05 dB of loss from twice the cut-off. The clip is extended by its mirror image at both ends. Compared with filtering the whole recording, the output differs over about six periods of the cut-off at each end (12 ms at 500 Hz) and is identical elsewhere; this is checked against a filter that sees the context.
+
+### Choosing the cut-off
+
+*Question.* In which frequency bands do annotated events add energy above their surroundings?
+
+*Measure.* For each event, the level of each band during the event relative to the same duration just before and after it, in dB; then the median over recording files, with a 99 % bootstrap interval. A band *carries events* when that median is at least 1 dB and its interval is above 0 dB.
+
+A first formulation, "what share of the call energy lies below the cut-off", was abandoned: the low-frequency noise is tens of dB above the calls and drifts within a clip, so differences of power are dominated by that drift. Simulations with a known answer showed estimates anywhere between 0 and 0.9 when the truth was 0. The ratio per band used here recovers the truth in the same simulations (`tests/test_signal_analysis.py`).
+
+*Rule.* Among 100, 200, 300 and 500 Hz, the highest cut-off below every band that carries killer whale events, for each ecotype taken separately. An ecotype whose events are established in no band does not take part.
+
+![Where annotated events add energy](figures/preprocessing_bands.png)
+
+*Result* ([`results/preprocessing_study.json`](../results/preprocessing_study.json), 10,980 train-site clips):
+
+| Label | Files | Sites | Lowest band that carries events | Level below 500 Hz |
+|---|---|---|---|---|
+| SRKW | 476 | 12 | from 1.7 kHz | within 0.3 dB of 0, every interval includes 0 |
+| TKW | 274 | 15 | from 1.3 kHz | same |
+| NRKW | 130 | 1 | from 1.3 kHz | same |
+| OKW | 75 | 4 | from 1.3 kHz | same |
+| SAR | 8 | 1 | none established: too few files | not measurable |
+| Humpback | 582 | 6 | none reaches 1 dB | 0.4 to 0.5 dB between 212 and 500 Hz, intervals above 0 |
+
+The rule gives **500 Hz** for the four ecotypes that can be measured; with sites instead of files as the unit, SRKW and TKW give the same. Below 500 Hz, killer whale events add no measurable energy. Between 500 Hz and 1 kHz they add a little (0.1 to 0.4 dB), which the filter attenuates by 6 dB at 500 Hz and by about 1 dB at 650 Hz.
+
+Humpback events are different: their energy is spread from about 200 Hz to 6 kHz at a low level (0.4 to 0.7 dB), and a 500 Hz cut-off removes the part between 200 and 500 Hz. The species task is affected to that extent. Keeping it would mean a cut-off at 200 Hz, and with it the noise between 200 and 500 Hz in every killer whale clip.
+
+### Choosing the level step
+
+Three references for the gain were compared: the RMS of the clip, the *floor* (25th percentile of the RMS of 50 ms frames, which follows the background and ignores clicks), and the peak. In every case the gain is reduced when a sample would exceed 0.7 of full scale, which leaves room for the increase of the peak when the clip is resampled to each system's rate.
+
+*Rule.* Where that ceiling reduces the gain, the clip is levelled by its loudest click and the step no longer evens out recorders. The target is the highest one for which this happens in at most 5 % of clips; between methods, the one leaving the most even background level within a recording (in the 0.5 to 8 kHz band, a statistic none of the methods normalises directly).
+
+![Level step](figures/preprocessing_levels.png)
+
+*Result*, with the 500 Hz filter, on 10,253 clips:
+
+| Reference | Target | Clips limited by the ceiling | Background spread within a file | Background spread between sites |
+|---|---|---|---|---|
+| floor | -45 dB | 4.8 % | 0.38 dB | 2.3 dB |
+| RMS | -45 dB | 1.8 % | 0.53 dB | 1.4 dB |
+| peak | (ceiling) | none | 2.8 dB | 9.4 dB |
+| RMS, at -25 dB | -25 dB | 41 % | 1.7 dB | 8.0 dB |
+
+The rule gives the **floor reference at -45 dB**. RMS at -45 dB is close, and better on two of the three columns; the difference within a file is 0.15 dB. Two things stand out more than that choice. At the level codecs are trained on (-25 dB), 41 % of clips are levelled by a click and sites stay 8 dB apart: the clicks of these recordings do not allow such a level. And without the high-pass filter the spread between sites stays between 5 and 7.4 dB whatever the target: the filter is what makes the level step work.
+
+### How reconstruction is scored after the filter
+
+Below the cut-off the reference is empty by construction. A codec that adds a faint hum there would dominate a spectral distance that includes that band (shown in `tests/test_metrics.py`). Reconstruction is therefore scored in bands that start at the cut-off, after applying the same high-pass to both the reference and the codec output.
+
+### Limits of these choices
+
+- The level is far below what the codecs were trained on (about 20 dB). Whether Mimi and DAC are sensitive to it is not known and has to be measured on validation sites before the baseline is read.
+- With a level step per clip, the background of every clip is brought to the same level: a codec spends part of its bitrate on noise, and the absolute level of a call no longer carries information.
+- SAR could not be measured (8 files at one train site). The 500 Hz cut-off is applied to it on the strength of the other ecotypes and of the literature.
+- Annotated events are mostly detections with a low signal-to-noise ratio; the median level they add is 1 to 2.5 dB at best. "No measurable energy" below 500 Hz means less than about 0.3 dB, not none.
+- The first and last 12 ms of a clip are not reliable after filtering.
+
+## Integrity checks
+
+`bioacoustic_codec.signal.quality` measures saturation (samples sitting on the extreme value), dropouts (held values), resolution (spread of the signal in quantisation steps) and duplicates. Resampling hides the first three (shown in `tests/test_quality.py`), so the extraction computes them on the source samples and writes them to its manifest.
+
 ## Limits
 
 - 320 clips, 40 per label; several sites contribute fewer than 5 clips and are left out of the per-site spectra.

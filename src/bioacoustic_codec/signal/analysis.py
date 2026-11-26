@@ -6,6 +6,7 @@ annotated event against the rest of its clip.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 import numpy as np
 import numpy.typing as npt
@@ -105,3 +106,141 @@ def snr_db(
     if excess <= 0.0:
         return float("-inf")
     return float(10 * np.log10(excess / noise))
+
+
+def adjacent_background(
+    event: Window, annotated: Sequence[Window], clip_s: float, gap_s: float = 0.1
+) -> list[Window]:
+    """Windows as long as the event, just before and just after it, free of any annotation.
+
+    Background taken next to the event, and for the same duration, keeps slow changes
+    of the noise from being counted as part of the event.
+    """
+    begin, end = event
+    length = end - begin
+    candidates = [(begin - gap_s - length, begin - gap_s), (end + gap_s, end + gap_s + length)]
+    free = []
+    for a, b in candidates:
+        inside = a >= 0.0 and b <= clip_s
+        if inside and all(b <= other[0] or a >= other[1] for other in annotated):
+            free.append((a, b))
+    return free
+
+
+def band_powers(
+    x: npt.ArrayLike, rate: int, window: Window, edges: npt.ArrayLike, nperseg: int = 4096
+) -> Array:
+    """Power of one contiguous window of the clip in each band ``[edges[i], edges[i+1])``."""
+    v = np.asarray(x, dtype=np.float64).ravel()
+    e = np.asarray(edges, dtype=np.float64)
+    segment = v[int(window[0] * rate) : int(window[1] * rate)]
+    if segment.size < nperseg:
+        raise ValueError("window shorter than one analysis segment")
+    f, p = welch(segment - segment.mean(), fs=rate, nperseg=nperseg)
+    index = np.searchsorted(e, f, side="right") - 1
+    keep = (index >= 0) & (index < e.size - 1)
+    sums = np.bincount(index[keep], weights=p[keep], minlength=e.size - 1)
+    return np.asarray(sums * (f[1] - f[0]), dtype=np.float64)
+
+
+def event_gain_db(
+    x: npt.ArrayLike,
+    rate: int,
+    events: Sequence[Window],
+    annotated: Sequence[Window],
+    edges: npt.ArrayLike,
+    nperseg: int = 4096,
+) -> list[Array]:
+    """For each event, the level of each band during the event relative to just around it, in dB.
+
+    One vector per event: ``10 log10(event power / adjacent background power)`` per band.
+    A ratio per band, and not a difference of powers: the low-frequency noise of these
+    recordings is tens of dB above the calls and drifts within a clip, so a difference
+    of powers is dominated by that drift and cannot be averaged out, whereas the ratio
+    scatters symmetrically around 0 dB in every band where the event adds nothing.
+    Events shorter than one analysis segment, or without free background next to them,
+    are skipped; a band without background power is NaN.
+    """
+    v = np.asarray(x, dtype=np.float64).ravel()
+    e = np.asarray(edges, dtype=np.float64)
+    clip_s = v.size / rate
+    out = []
+    for event in events:
+        if (event[1] - event[0]) * rate < nperseg:
+            continue
+        neighbours = adjacent_background(event, annotated, clip_s)
+        if not neighbours:
+            continue
+        background = np.mean([band_powers(v, rate, w, e, nperseg) for w in neighbours], axis=0)
+        during = band_powers(v, rate, event, e, nperseg)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            gain = 10 * np.log10(during / background)
+        out.append(np.where((background > 0) & (during > 0), gain, np.nan))
+    return out
+
+
+@dataclass(frozen=True)
+class BandEvidence:
+    """Per band: typical gain of events over their background, and whether it is established."""
+
+    median_db: Array
+    low_db: Array  # lower bound of the bootstrap interval of the median
+    high_db: Array
+    units: npt.NDArray[np.intp]  # units with a value in the band
+    carries_events: npt.NDArray[np.bool_]
+
+
+def band_evidence(
+    gains: npt.ArrayLike,
+    min_db: float = 1.0,
+    confidence: float = 0.99,
+    resamples: int = 2000,
+    min_units: int = 10,
+    seed: int = 0,
+) -> BandEvidence:
+    """Which bands events demonstrably add energy to.
+
+    ``gains`` holds one vector per unit (a recording file). A band carries event energy
+    when the median gain over units is at least ``min_db`` and the lower bound of its
+    bootstrap interval is above 0 dB. The interval resamples units.
+    """
+    g = np.atleast_2d(np.asarray(gains, dtype=np.float64))
+    rng = np.random.default_rng(seed)
+    count = np.sum(~np.isnan(g), axis=0)
+    enough = count >= min_units
+    median = np.full(g.shape[1], np.nan)
+    low, high = median.copy(), median.copy()
+    if enough.any():
+        used = g[:, enough]
+        with np.errstate(all="ignore"):
+            median[enough] = np.nanmedian(used, axis=0)
+            draws = np.array(
+                [
+                    np.nanmedian(used[rng.integers(0, len(used), size=len(used))], axis=0)
+                    for _ in range(resamples)
+                ]
+            )
+            tail = (1 - confidence) / 2 * 100
+            low[enough], high[enough] = np.nanpercentile(draws, [tail, 100 - tail], axis=0)
+    carries = enough & (np.nan_to_num(median, nan=-np.inf) >= min_db) & (np.nan_to_num(low) > 0)
+    return BandEvidence(median, low, high, np.asarray(count, dtype=np.intp), carries)
+
+
+def highest_cutoff_below_events(
+    carries_events: npt.ArrayLike, edges: npt.ArrayLike, candidates: Sequence[float]
+) -> float | None:
+    """Highest candidate cut-off with no event-carrying band starting below it.
+
+    ``None`` when even the lowest candidate would cut into a band that carries events.
+    Candidates must be band edges.
+    """
+    e = np.asarray(edges, dtype=np.float64)
+    carries = np.asarray(carries_events, dtype=bool)
+    best = None
+    for c in sorted(candidates):
+        if not np.isclose(e, c).any():
+            raise ValueError(f"{c} Hz is not a band edge")
+        if carries[e[:-1] < c - 1e-9].any():
+            break
+        best = c
+    return best
