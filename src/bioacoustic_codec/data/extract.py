@@ -1,0 +1,103 @@
+"""Extract listed clips from the bucket, resample them and write FLAC files.
+
+Usage: python -m bioacoustic_codec.data.extract --clips splits/eval_clips.csv \
+    --out /path/to/clips --sample-rate 48000 [--limit 100]
+
+Resumable: clips already written are skipped. A manifest CSV lists every clip with
+its status, original sample rate and output path.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+import pandas as pd
+import soundfile as sf
+from scipy.signal import resample_poly
+
+from bioacoustic_codec.data.audio import read_segment
+
+Reader = Callable[[str, int, float, float], tuple[npt.NDArray[np.float32], int, int]]
+
+
+def resample(x: npt.NDArray[np.float32], rate: int, target: int) -> npt.NDArray[np.float32]:
+    """Polyphase resampling to ``target`` Hz (anti-aliased when downsampling)."""
+    if rate == target or x.size == 0:
+        return x.astype(np.float32)
+    ratio = Fraction(target, rate).limit_denominator(1000)
+    y = resample_poly(x, ratio.numerator, ratio.denominator)
+    return np.asarray(y, dtype=np.float32)
+
+
+def clip_id(obj: str, start_s: float, duration_s: float) -> str:
+    key = f"{obj}|{start_s:.3f}|{duration_s:.3f}"
+    return hashlib.sha1(key.encode(), usedforsecurity=False).hexdigest()[:16]
+
+
+def extract_one(row: dict[str, Any], out: Path, target: int, reader: Reader) -> dict[str, Any]:
+    cid = clip_id(str(row["Object"]), float(row["start_s"]), float(row["duration_s"]))
+    path = out / str(row.get("split", "all")) / f"{cid}.flac"
+    base = {"clip_id": cid, "path": str(path.relative_to(out))}
+    if path.exists():
+        return {**base, "status": "exists", "source_rate": None, "bytes_fetched": 0}
+    try:
+        x, rate, fetched = reader(
+            str(row["Object"]),
+            int(row["ObjectSize"]),
+            float(row["start_s"]),
+            float(row["duration_s"]),
+        )
+        y = resample(x, rate, target)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        sf.write(tmp, np.clip(y, -1.0, 1.0), target, format="FLAC", subtype="PCM_16")
+        tmp.replace(path)
+        return {**base, "status": "ok", "source_rate": rate, "bytes_fetched": fetched}
+    except Exception as exc:
+        return {**base, "status": f"error: {exc!r}", "source_rate": None, "bytes_fetched": 0}
+
+
+def extract(
+    clips: pd.DataFrame,
+    out: Path,
+    target: int,
+    workers: int = 8,
+    reader: Reader = read_segment,
+) -> pd.DataFrame:
+    out.mkdir(parents=True, exist_ok=True)
+    rows = clips.to_dict("records")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(lambda r: extract_one(r, out, target, reader), rows))
+    manifest = pd.concat([clips.reset_index(drop=True), pd.DataFrame(results)], axis=1)
+    manifest.to_csv(out / "manifest.csv", index=False)
+    return manifest
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clips", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--sample-rate", type=int, default=48000)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--limit", type=int, default=0, help="first N clips only (0: all)")
+    args = parser.parse_args(argv)
+    clips = pd.read_csv(args.clips)
+    if args.limit:
+        clips = clips.groupby("label", group_keys=False).head(max(1, args.limit // 8))
+        clips = clips.head(args.limit)
+    manifest = extract(clips, args.out, args.sample_rate, args.workers, reader=read_segment)
+    status = manifest["status"].str.split(":").str[0].value_counts().to_dict()
+    print(status)
+    return 0 if all(s in ("ok", "exists") for s in status) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -79,3 +79,11 @@ Known weaknesses, to report with every result:
 - NRKW, OKW and SAR are each tested on a **single site**; their test scores carry a site effect that cannot be separated.
 - SAR has no validation site (only two sites exist) and its two sites come from one provider and contain no other ecotype. Ecotype results are reported with and without SAR.
 - "Undetermined biological" has only 17 test clips; species results report it separately and are not averaged with it.
+
+## Clip extraction
+
+`python -m bioacoustic_codec.data.extract` reads each listed clip with ranged requests, resamples it with a polyphase filter (`scipy.signal.resample_poly`, anti-aliased) to a common rate (48 kHz by default), and writes 16-bit FLAC files plus a `manifest.csv` (clip id, status, source sample rate, bytes transferred). It is resumable: existing clips are skipped.
+
+On an 80-clip sample (10 per label), every clip was written; 16 parallel reads took 25 s, transferred about 2 MiB per clip and wrote about 96 KB per clip. Projected for the 17,736 evaluation clips: about 1.5 h, 36 GB transferred, 1.7 GB written.
+
+Clips recorded below 48 kHz (16 kHz and 24 kHz providers) are upsampled and hold no content above their original Nyquist frequency. The manifest keeps the source rate so that band-limited metrics (for example above 10 kHz) only use clips whose source rate covers the band.
