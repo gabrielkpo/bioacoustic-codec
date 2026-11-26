@@ -49,3 +49,33 @@ The split is by site, never by clip or file. The annotations make this harder fo
 | SAR | 2 |
 
 SAR calls come from only two sites, both from one provider, and those sites contain no other ecotype. Ecotype and site are therefore confounded for SAR: a probe could recognise the site rather than the population. M2 must decide how to handle this (for example a leave-one-site-out evaluation for SAR, or reporting ecotype results with and without SAR), and the choice is frozen in `PROTOCOL.md` before any measurement.
+
+## Split and evaluation clips (milestone M2)
+
+`python -m bioacoustic_codec.data.build_splits` assigns each site to train, val or test by a seeded random search (seed 0), then lists evaluation clips. Outputs, all versioned: [`splits/sites.json`](../splits/sites.json), [`splits/eval_clips.csv`](../splits/eval_clips.csv), [`results/splits_summary.json`](../results/splits_summary.json).
+
+Rules:
+
+- **Unit:** the site. Every annotation of a site goes to one split.
+- **Hard constraint:** an ecotype seen at 2 sites appears in train and test; an ecotype seen at 3 sites or more appears in train, val and test.
+- **Target:** about 15 % (val) and 20 % (test) of ecotype-labelled killer whale calls, and each ecotype's val and test shares close to those targets.
+- **Clips:** 5 s centred on an annotation, at most 400 per (label, site), no two clips of the same file closer than 5 s. Killer whale calls without ecotype are excluded.
+
+Result: 21 train, 4 val and 7 test sites; 17,736 clips.
+
+| Label | Train | Val | Test |
+|---|---|---|---|
+| KW SRKW | 3,337 | 755 | 800 |
+| KW TKW | 2,191 | 516 | 495 |
+| KW OKW | 756 | 400 | 149 |
+| KW NRKW | 400 | 400 | 158 |
+| KW SAR | 400 | 0 | 400 |
+| Humpback | 975 | 625 | 501 |
+| Abiotic | 2,101 | 764 | 326 |
+| Undetermined biological | 820 | 450 | 17 |
+
+Known weaknesses, to report with every result:
+
+- NRKW, OKW and SAR are each tested on a **single site**; their test scores carry a site effect that cannot be separated.
+- SAR has no validation site (only two sites exist) and its two sites come from one provider and contain no other ecotype. Ecotype results are reported with and without SAR.
+- "Undetermined biological" has only 17 test clips; species results report it separately and are not averaged with it.

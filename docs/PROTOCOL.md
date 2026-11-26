@@ -11,7 +11,7 @@ Can a neural audio codec, fine-tuned on unlabelled orca audio with a first codeb
 - **Corpus:** NOAA DCLDE 2027 killer whale corpus, public bucket, CC-BY 4.0.
 - **Evaluation clips:** fixed-length clips centred on annotated calls, balanced by ecotype and deployment as far as the annotations allow. Target size about 20,000 clips.
 - **Training audio:** unlabelled audio from training deployments only, target 100 to 200 h after resampling.
-- **Split:** by deployment (site and period), never by clip or file, to avoid leakage between recordings of the same session. Train / validation / test deployment lists are versioned in the repository. Test deployments are never used for training, distillation or hyper-parameter choices.
+- **Split:** by site, never by clip or file, to avoid leakage between recordings of the same session. The site assignment is in `splits/sites.json` and its construction in `docs/DATA.md`. Test sites are never used for training, distillation or hyper-parameter choices. NRKW, OKW and SAR are each tested on a single site, SAR has no validation site, and SAR sites contain no other ecotype: ecotype results are reported with and without SAR.
 - **Speech control:** a small public speech set (to be fixed at freeze time), used only to measure degradation.
 
 ## 3. Systems compared
@@ -49,3 +49,4 @@ Every reported number comes from a versioned run record (code commit, data split
 ## Change log
 
 - Draft created, not yet frozen.
+- Draft: split unit set to the site (the corpus `Dataset` column), after the inventory showed one deployment per site for the large sites.
