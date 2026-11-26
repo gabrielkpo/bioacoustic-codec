@@ -41,6 +41,28 @@ def test_saturation_is_found_at_any_rail() -> None:
     one_peak = _noise()
     one_peak[100] = 3.0  # a single extreme sample is not saturation
     assert saturated_fraction(one_peak) == 0.0
+    few_levels = np.round(_noise(level=0.3 / 32767) * 32767) / 32767  # 0.3 step of spread
+    assert np.unique(few_levels).size < 16
+    assert saturated_fraction(few_levels) == 0.0
+    assert flags(assess(few_levels, RATE), 1.0) == ["coarse"]
+
+
+def test_checks_need_the_source_samples() -> None:
+    """After resampling, a saturated, held or coarse source can no longer be recognised."""
+    from scipy.signal import resample_poly
+
+    source_rate = 16000
+    x = _noise(level=0.5)[: source_rate * 1]
+    saturated = np.clip(x, -0.2, 0.2)
+    held = _noise(level=0.1)[:source_rate].copy()
+    held[4000:5600] = held[4000]  # 100 ms
+    coarse = np.round(_noise(level=1.5 / 32767)[:source_rate] * 32767) / 32767
+    assert "saturated" in flags(assess(saturated, source_rate), 1.0)
+    assert "dropout" in flags(assess(held, source_rate), 1.0)
+    assert "coarse" in flags(assess(coarse, source_rate), 1.0)
+    for clip in (saturated, held, coarse):
+        resampled = resample_poly(clip, 3, 1)
+        assert flags(assess(resampled, 3 * source_rate), 1.0) == []  # all three are missed
 
 
 def test_dropout_is_found() -> None:

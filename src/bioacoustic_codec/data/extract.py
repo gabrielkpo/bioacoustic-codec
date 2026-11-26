@@ -24,8 +24,34 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 from bioacoustic_codec.data.audio import read_segment
+from bioacoustic_codec.signal.quality import assess
 
 Reader = Callable[[str, int, float, float], tuple[npt.NDArray[np.float32], int, int]]
+
+# Integrity measures taken on the source samples, before resampling hides them.
+SOURCE_CHECKS = (
+    "source_seconds",
+    "source_offset_over_spread",
+    "source_saturated_fraction",
+    "source_longest_constant_run_s",
+    "source_spread_in_steps",
+    "source_silent",
+)
+CARRIED = ("source_rate", "bytes_fetched", *SOURCE_CHECKS)
+
+
+def source_checks(x: npt.NDArray[np.float32], rate: int) -> dict[str, Any]:
+    if x.size == 0:
+        return dict.fromkeys(SOURCE_CHECKS) | {"source_seconds": 0.0, "source_silent": True}
+    q = assess(x, rate)
+    return {
+        "source_seconds": q.seconds,
+        "source_offset_over_spread": q.offset_over_spread,
+        "source_saturated_fraction": q.saturated_fraction,
+        "source_longest_constant_run_s": q.longest_constant_run_s,
+        "source_spread_in_steps": q.spread_in_steps,
+        "source_silent": q.silent,
+    }
 
 
 def resample(x: npt.NDArray[np.float32], rate: int, target: int) -> npt.NDArray[np.float32]:
@@ -45,9 +71,10 @@ def clip_id(obj: str, start_s: float, duration_s: float) -> str:
 def extract_one(row: dict[str, Any], out: Path, target: int, reader: Reader) -> dict[str, Any]:
     cid = clip_id(str(row["Object"]), float(row["start_s"]), float(row["duration_s"]))
     path = out / str(row.get("split", "all")) / f"{cid}.flac"
+    empty = dict.fromkeys(SOURCE_CHECKS)
     base = {"clip_id": cid, "path": str(path.relative_to(out))}
     if path.exists():
-        return {**base, "status": "exists", "source_rate": None, "bytes_fetched": 0}
+        return {**base, "status": "exists", "source_rate": None, "bytes_fetched": 0, **empty}
     try:
         x, rate, fetched = reader(
             str(row["Object"]),
@@ -55,15 +82,18 @@ def extract_one(row: dict[str, Any], out: Path, target: int, reader: Reader) -> 
             float(row["start_s"]),
             float(row["duration_s"]),
         )
+        checks = source_checks(x, rate)
         y = resample(x, rate, target)
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
         # 24 bits: some sources are 24-bit and so quiet that 16 bits keep only a few steps
         sf.write(tmp, np.clip(y, -1.0, 1.0), target, format="FLAC", subtype="PCM_24")
         tmp.replace(path)
-        return {**base, "status": "ok", "source_rate": rate, "bytes_fetched": fetched}
+        done = {"status": "ok", "source_rate": rate, "bytes_fetched": fetched}
+        return {**base, **done, **checks}
     except Exception as exc:
-        return {**base, "status": f"error: {exc!r}", "source_rate": None, "bytes_fetched": 0}
+        failed = {"status": f"error: {exc!r}", "source_rate": None, "bytes_fetched": 0}
+        return {**base, **failed, **empty}
 
 
 def extract(
@@ -82,8 +112,11 @@ def extract(
     if previous_path.exists():
         previous = pd.read_csv(previous_path).set_index("clip_id")
         known = manifest["clip_id"].isin(previous.index) & (manifest["status"] == "exists")
-        for col in ("source_rate", "bytes_fetched"):
-            manifest.loc[known, col] = previous.loc[manifest.loc[known, "clip_id"], col].to_numpy()
+        for col in CARRIED:
+            if col in previous.columns:
+                kept = previous.loc[manifest.loc[known, "clip_id"], col].to_numpy()
+                manifest[col] = manifest[col].astype(object)
+                manifest.loc[known, col] = kept
     manifest.to_csv(previous_path, index=False)
     return manifest
 

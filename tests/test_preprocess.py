@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from scipy.signal import resample_poly
 
 from bioacoustic_codec.signal.preprocess import (
     PreprocessConfig,
     frame_rms,
     high_pass,
+    level_gain,
     preprocess,
     reference_level,
     remove_offset,
@@ -55,10 +57,15 @@ def test_stopband_is_attenuated(freq: float, minimum_db: float) -> None:
     assert -_db(y[INNER], x[INNER]) > minimum_db
 
 
-def test_cutoff_is_at_minus_6_db() -> None:
-    x = _tone(300.0)
-    y, _ = preprocess(x, RATE, FILTER)  # two passes of a -3 dB point
-    assert _db(y[INNER], x[INNER]) == pytest.approx(-6.0, abs=0.1)
+@pytest.mark.parametrize("cutoff", [50.0, 100.0, 300.0, 500.0])
+def test_response_is_the_same_shape_at_every_cutoff(cutoff: float) -> None:
+    config = PreprocessConfig(highpass_hz=cutoff)
+    inner = slice(int(6 * RATE / cutoff), -int(6 * RATE / cutoff))  # six periods of the cut-off
+    for ratio, expected, tolerance in ((1.0, -6.02, 0.1), (0.5, -48.2, 1.0), (2.0, -0.034, 0.02)):
+        x = _tone(cutoff * ratio, seconds=4.0)
+        y, _ = preprocess(x, RATE, config)
+        assert _db(y[inner], x[inner]) == pytest.approx(expected, abs=tolerance)
+        assert np.isfinite(y).all()
 
 
 def test_no_time_shift_on_a_click() -> None:
@@ -91,7 +98,22 @@ def test_edges_match_a_filter_that_sees_the_context() -> None:
     scale = float(np.sqrt(np.mean(truth**2)))
     error = np.abs(cut - truth) / scale
     assert float(np.max(error[INNER])) < 1e-3
-    assert float(np.max(error)) < 1.0  # at the very edge the error stays below the signal level
+    assert float(np.max(error)) < 1.0  # mild low-frequency content: the edge error stays small
+
+
+def test_edge_error_with_strong_low_frequency_noise_is_confined() -> None:
+    """With far more power below the cut-off than above, the edges are wrong but only there."""
+    rng = np.random.default_rng(5)
+    white = rng.standard_normal(4 * RATE)
+    red = np.cumsum(white) / 50  # power concentrated at low frequency
+    long = red + 0.01 * rng.standard_normal(4 * RATE)
+    truth, _ = preprocess(long, RATE, FILTER)
+    truth = truth[RATE : 3 * RATE]
+    cut, _ = preprocess(long[RATE : 3 * RATE], RATE, FILTER)
+    scale = float(np.sqrt(np.mean(truth**2)))
+    error = np.abs(cut - truth) / scale
+    assert float(np.max(error[INNER])) < 1e-3  # identical beyond 20 ms
+    assert float(np.max(error)) > 0.5  # the edge itself is not trustworthy: documented
 
 
 def test_slow_drift_at_the_edges_stays_bounded() -> None:
@@ -112,13 +134,28 @@ def test_level_reaches_the_target(method: str) -> None:
 
 def test_peak_method_and_ceiling() -> None:
     y, info = preprocess(_noise(level=1e-3), RATE, PreprocessConfig(level="peak"))
-    assert float(np.abs(y).max()) == pytest.approx(0.99, abs=1e-9)
+    assert float(np.abs(y).max()) == pytest.approx(0.7, abs=1e-9)
     assert not info.limited
     click = _noise(level=1e-4)
     click[RATE] = 0.5  # one sample 5000 times above the background
     y, info = preprocess(click, RATE, PreprocessConfig(level="rms"))
     assert info.limited
-    assert float(np.abs(y).max()) <= 0.99 + 1e-12
+    assert float(np.abs(y).max()) == pytest.approx(0.7, abs=1e-9)  # the click sits on the ceiling
+    assert 20 * np.log10(reference_level(y, RATE, "rms")) < -25.0  # so the clip ends below target
+
+
+@pytest.mark.parametrize("target_rate", [44100, 24000, 16000])
+@pytest.mark.parametrize("method", ["rms", "floor", "peak"])
+def test_no_sample_exceeds_full_scale_after_resampling(target_rate: int, method: str) -> None:
+    """Each system gets the clip resampled to its rate; the ceiling leaves room for that."""
+    config = PreprocessConfig(highpass_hz=300.0, level=method, target_db=-10.0)  # type: ignore[arg-type]
+    worst = 0.0
+    for seed in range(20):
+        x = _noise(seconds=1.0, level=1e-3, seed=seed)
+        x[RATE // 3] += 0.05 * (-1) ** seed  # a click as well
+        y, _ = preprocess(x, RATE, config)
+        worst = max(worst, float(np.max(np.abs(resample_poly(y, target_rate // 100, RATE // 100)))))
+    assert worst < 1.0
 
 
 @pytest.mark.parametrize("method", ["rms", "floor", "peak"])
@@ -169,6 +206,20 @@ def test_silent_and_degenerate_inputs() -> None:
         reference_level(np.ones(10), RATE, "none")
 
 
+def test_floor_survives_a_half_empty_clip_and_a_long_event() -> None:
+    background = _noise(seconds=5.0, level=1e-3)
+    expected = reference_level(background, RATE, "floor")
+    half_empty = background.copy()
+    half_empty[: 3 * RATE] = 0.0  # 3 s of 5 hold nothing
+    assert reference_level(half_empty, RATE, "floor") == pytest.approx(expected, rel=0.05)
+    long_event = background.copy()
+    long_event[: int(3.5 * RATE)] += _tone(2000.0, seconds=3.5, amplitude=0.05)  # 70 % of the clip
+    assert reference_level(long_event, RATE, "floor") == pytest.approx(expected, rel=0.1)
+    gain, limited, silent = level_gain(half_empty, RATE, PreprocessConfig(level="floor"))
+    assert not silent and not limited
+    assert 20 * np.log10(gain * expected) == pytest.approx(-25.0, abs=0.5)
+
+
 def test_short_clip_and_frames() -> None:
     y, _ = preprocess(
         _noise(seconds=0.02), RATE, PreprocessConfig(highpass_hz=300.0, level="floor")
@@ -183,3 +234,9 @@ def test_config_ident_is_stable_and_sensitive() -> None:
     assert a.ident == b.ident and len(a.ident) == 12
     assert PreprocessConfig(highpass_hz=200.0).ident != a.ident
     assert PreprocessConfig(highpass_hz=300.0, level="floor").ident != a.ident
+    # settings that cannot change the output do not change the identifier
+    assert (
+        PreprocessConfig(level="peak", target_db=-10.0).ident
+        == PreprocessConfig(level="peak").ident
+    )
+    assert PreprocessConfig(target_db=-10.0, peak_ceiling=0.5).ident == PreprocessConfig().ident

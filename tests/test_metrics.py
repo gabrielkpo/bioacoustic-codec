@@ -104,3 +104,34 @@ def test_empty_filters_do_not_dilute() -> None:
     assert mel_distance(x, y, RATE, windows=(256,)) == pytest.approx(
         mel_distance(x, y, RATE, windows=(2048,)), abs=0.25
     )
+
+
+def test_band_must_start_at_the_high_pass_cutoff() -> None:
+    """After a high-pass, the band below the cut-off is empty in the reference.
+
+    A codec that adds a faint hum there would dominate a mel distance that includes
+    that band; the hum must be filtered out of the estimate and the band must start at
+    the cut-off.
+    """
+    from bioacoustic_codec.signal.preprocess import PreprocessConfig, preprocess
+
+    rng = np.random.default_rng(0)
+    config = PreprocessConfig(highpass_hz=300.0, level="rms")
+    reference, _ = preprocess(rng.standard_normal(2 * RATE), RATE, config)
+    hum = 10 ** (-60 / 20) * _tone(100.0, seconds=2.0)  # 35 dB below the reference
+    hiss = 10 ** (-45 / 20) * rng.standard_normal(2 * RATE)  # an audible, broadband defect
+    with_hum, with_hiss = reference + hum, reference + hiss
+    # including the empty band, the inaudible hum scores worse than the hiss
+    assert mel_distance(reference, with_hum, RATE, band=(0.0, 12000.0)) > mel_distance(
+        reference, with_hiss, RATE, band=(300.0, 12000.0)
+    )
+    # scored as specified: the same filter on both signals, band from the cut-off
+    again = PreprocessConfig(highpass_hz=300.0)
+    ref_scored, _ = preprocess(reference, RATE, again)
+    est_scored, _ = preprocess(with_hum, RATE, again)
+    in_band = mel_distance(ref_scored, est_scored, RATE, band=(300.0, 12000.0))
+    assert in_band < 0.01 * mel_distance(reference, with_hiss, RATE, band=(300.0, 12000.0))
+    assert si_sdr(ref_scored, est_scored) > si_sdr(reference, with_hum) + 40
+    # filtering only the estimate would not do: the reference part would be filtered twice
+    only_estimate, _ = preprocess(with_hum, RATE, again)
+    assert mel_distance(reference, only_estimate, RATE, band=(300.0, 12000.0)) > 10 * in_band

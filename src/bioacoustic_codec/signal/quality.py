@@ -1,7 +1,10 @@
 """Integrity checks on a clip: saturation, dropouts, resolution, duplicates.
 
-They look at the samples only, not at what the clip contains, and are meant to be
-run over every extracted clip before any measurement.
+They look at the samples only, not at what the clip contains. Saturation, dropouts and
+resolution must be measured on the samples as recorded: resampling spreads a held or
+saturated value over neighbouring samples and fills the quantisation grid, after which
+none of the three can be seen. The extraction therefore runs them on the source
+samples and writes the results to its manifest.
 """
 
 from __future__ import annotations
@@ -23,17 +26,20 @@ def _runs(mask: npt.NDArray[np.bool_]) -> npt.NDArray[np.intp]:
     return np.asarray(edges[1::2] - edges[::2], dtype=np.intp)
 
 
-def saturated_fraction(x: Array, min_count: int = 3) -> float:
+def saturated_fraction(x: Array, min_count: int = 3, min_levels: int = 16) -> float:
     """Share of samples sitting exactly on the clip's extreme value.
 
     A saturated recorder writes the same extreme value again and again, whatever the
     level of that rail; a clean signal reaches its maximum once or twice. Fewer than
-    ``min_count`` samples on a rail count as zero, and so does a constant clip.
+    ``min_count`` samples on a rail count as zero, and so does a constant clip. A clip
+    with fewer than ``min_levels`` distinct values is too coarse to tell (its extreme
+    value is reached often without any saturation) and counts as zero; the resolution
+    check reports it.
     """
     if x.size == 0:
         raise ValueError("empty signal")
     peak = float(np.abs(x).max())
-    if peak == 0.0 or float(x.std()) == 0.0:
+    if peak == 0.0 or float(x.std()) == 0.0 or np.unique(x).size < min_levels:
         return 0.0
     total = 0
     for rail in (peak, -peak):
