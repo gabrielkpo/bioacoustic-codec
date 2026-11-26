@@ -1,31 +1,18 @@
 {
   "run": "extract_eval_clips",
   "date": "2026-11-26",
-  "code_commit": "6bc71a3",
+  "code_commit": "f8c2a69",
   "clips_listed": 17736,
-  "clips_written": 17734,
-  "errors": [
-    {
-      "split": "train",
-      "label": "KW_SAR",
-      "Dataset": "Field_SondTrap",
-      "status": "error: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)'))"
-    },
-    {
-      "split": "train",
-      "label": "KW_SAR",
-      "Dataset": "Field_SondTrap",
-      "status": "error: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)'))"
-    }
-  ],
-  "bytes_fetched": 32406167713,
+  "clips_written": 17736,
+  "errors": 0,
+  "bytes_fetched": 32408789153,
   "target_rate": 48000,
   "clips_per_source_rate": {
     "16000": 2400,
     "16384": 2220,
     "20000": 405,
-    "24000": 1435,
-    "48000": 1365,
+    "24000": 1436,
+    "48000": 1366,
     "64000": 1709,
     "96000": 1530,
     "128000": 1524,
@@ -35,8 +22,9 @@
     "256000": 2682
   },
   "clips_per_split": {
-    "train": 10978,
+    "train": 10980,
     "val": 3910,
     "test": 2846
-  }
+  },
+  "note": "Second run, two passes; the first run (commit 6bc71a3) had left 2 clips on connection errors. bytes_fetched is carried from the pass that wrote each clip."
 }

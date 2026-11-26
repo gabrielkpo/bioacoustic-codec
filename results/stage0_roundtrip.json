@@ -1,0 +1,43 @@
+{
+  "run": "stage0_roundtrip",
+  "code_commit": "f8c2a69",
+  "device": "cpu",
+  "clips": 80,
+  "torch": "2.11.0+cpu",
+  "systems": {
+    "mimi": {
+      "rate": 24000,
+      "seconds": 96.1,
+      "codebooks": [
+        8
+      ],
+      "frame_rate": 12.6,
+      "length_ratio_min": 1.008,
+      "length_ratio_max": 1.008,
+      "code_range": [
+        0,
+        2047
+      ],
+      "silent_inputs": 0,
+      "mel_finite": true
+    },
+    "dac_44khz": {
+      "rate": 44100,
+      "seconds": 1719.6,
+      "codebooks": [
+        9
+      ],
+      "frame_rate": 86.2,
+      "length_ratio_min": 1.0008,
+      "length_ratio_max": 1.0008,
+      "code_range": [
+        0,
+        1023
+      ],
+      "silent_inputs": 0,
+      "mel_finite": true
+    }
+  },
+  "date": "2026-11-26",
+  "note": "Pipeline check on 80 train-site clips (10 per label). Reconstruction scores are computed to check that they are finite and are deliberately not recorded."
+}

@@ -2,7 +2,7 @@
 
 A neural audio codec fine-tuned for underwater bioacoustics, starting with killer whale (orca) vocalizations, with a first codebook distilled from a bioacoustic encoder instead of a speech model.
 
-> **Status:** step 0 of 3 done (protocol drafted, data access working, evaluation clips and training segment list built). Expect breaking changes. See [Roadmap](#status--roadmap).
+> **Status:** step 0 of 3 done (protocol frozen, data access working, evaluation clips and training audio extracted). Expect breaking changes. See [Roadmap](#status--roadmap).
 
 ## Why
 
@@ -34,9 +34,9 @@ Technical choices and trade-offs:
 
 | Step | Content | State |
 |---|---|---|
-| 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | done (protocol draft) |
+| 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | done (protocol frozen, v1.0) |
 | 0.5 | Data access: partial reads from the public bucket, annotation inventory ([docs/DATA.md](docs/DATA.md)) | done |
-| 0.6 | Site-level split and evaluation clip list ([splits/](splits/)) | done; audio extraction in progress |
+| 0.6 | Site-level split, evaluation clips and training segments ([splits/](splits/)), audio extracted | done |
 | 1 | Baseline: what off-the-shelf Mimi and DAC lose on annotated orca calls (reconstruction, per-level probing) | planned |
 | 2 | Fine-tuned DAC, without and with an AVES-distilled first codebook, at equal bitrate; speech degradation control | planned |
 | 3 | Release of the fine-tuned codec and a short research note | planned |
