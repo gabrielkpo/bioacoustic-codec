@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 import numpy.typing as npt
-from scipy.signal import butter, sosfiltfilt, stft
+from scipy.signal import butter, get_window, sosfiltfilt, stft
 
 Array = npt.NDArray[np.float64]
 Band = tuple[float, float]
@@ -92,8 +92,12 @@ def mel_filterbank(n_fft: int, rate: int, n_mels: int, band: Band) -> Array:
 
 def _log_mel(x: Array, rate: int, window: int, n_mels: int, band: Band) -> Array:
     _, _, spec = stft(x, fs=rate, nperseg=window, noverlap=window - window // 4, padded=False)
-    mel = mel_filterbank(window, rate, n_mels, band) @ np.abs(spec)
-    return np.asarray(np.log10(mel + EPS), dtype=np.float64)
+    # scipy divides by the window sum; undo it so that EPS is a floor for quiet signals
+    # and not a ceiling. Filters too narrow to hold an FFT bin are dropped.
+    magnitude = np.abs(spec) * float(get_window("hann", window).sum())
+    bank = mel_filterbank(window, rate, n_mels, band)
+    bank = bank[bank.sum(axis=1) > 0]
+    return np.asarray(np.log10(bank @ magnitude + EPS), dtype=np.float64)
 
 
 def mel_distance(

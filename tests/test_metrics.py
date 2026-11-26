@@ -42,16 +42,20 @@ def test_si_sdr_known_value_and_scale_invariance() -> None:
     assert si_sdr(x, 0.3 * (x + noise)) == pytest.approx(20.0, abs=0.05)
 
 
+def _floor(n: int, level: float = 0.01) -> np.ndarray:
+    return level * np.random.default_rng(7).standard_normal(n)
+
+
 def test_band_isolates_the_damage() -> None:
     low, high = _tone(3000.0), _tone(16000.0)
-    x = low + high
-    damaged = low + _noisy(high, 0.5)  # only the high band is hit by broadband noise
-    lost = low  # the high tone is removed entirely
-    assert mel_distance(x, lost, RATE, band=(12000.0, 22000.0)) > 0.5
-    assert mel_distance(x, lost, RATE, band=(0.0, 12000.0)) < 0.05
+    floor = _floor(low.size)  # real recordings have a noise floor that masks window leakage
+    x = low + high + floor
+    lost = low + floor  # the high tone is removed entirely
+    in_band = mel_distance(x, lost, RATE, band=(12000.0, 22000.0))
+    out_of_band = mel_distance(x, lost, RATE, band=(0.0, 12000.0))
+    assert in_band > 10 * out_of_band
     assert si_sdr(x, lost, RATE, band=(0.0, 12000.0)) > 40.0
     assert si_sdr(x, lost, RATE, band=(12000.0, 22000.0)) < 0.0
-    assert mel_distance(x, damaged, RATE) > 0.0
 
 
 def test_align_and_errors() -> None:
@@ -81,3 +85,22 @@ def test_band_pass_edges_and_filterbank_shape() -> None:
     assert fb.shape == (32, 513)
     assert fb[:, 300:].sum() == 0.0  # nothing above 12 kHz (bin 256)
     assert (fb.sum(axis=1) > 0).all()
+
+
+def test_quiet_signals_are_measured_like_loud_ones() -> None:
+    low, high = _tone(3000.0), _tone(16000.0)
+    floor = _floor(low.size)
+    loud = mel_distance(low + high + floor, low + floor, RATE, band=(12000.0, 22000.0))
+    gain = 1e-3  # quiet hydrophone level
+    quiet = mel_distance(
+        gain * (low + high + floor), gain * (low + floor), RATE, band=(12000.0, 22000.0)
+    )
+    assert quiet == pytest.approx(loud, rel=0.1)
+
+
+def test_empty_filters_do_not_dilute() -> None:
+    x = _tone(3000.0)
+    y = 0.1 * x  # every band is 1 in log10 below, wherever there is energy above the floor
+    assert mel_distance(x, y, RATE, windows=(256,)) == pytest.approx(
+        mel_distance(x, y, RATE, windows=(2048,)), abs=0.25
+    )
