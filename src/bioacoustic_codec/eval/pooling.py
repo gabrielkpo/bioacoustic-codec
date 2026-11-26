@@ -27,18 +27,23 @@ MIN_BACKGROUND_S = 0.5
 
 
 def call_window(
-    events: Sequence[Window], clip_s: float, min_s: float = MIN_CALL_S
+    events: Sequence[Window],
+    clip_s: float,
+    min_s: float = MIN_CALL_S,
+    target_s: float | None = None,
 ) -> Window | None:
-    """Window of the call a clip is centred on, widened to ``min_s`` if shorter.
+    """Window of the call a clip was built around, widened to ``min_s`` if shorter.
 
     Among the annotations of the clip's own label, the one whose centre is closest to
-    the centre of the clip. A window shorter than ``min_s`` is widened symmetrically,
-    then shifted to stay inside the clip. ``None`` without annotation.
+    ``target_s``, the time of the annotation the clip was built around. It defaults to
+    the middle of the clip, which is wrong for a clip cut at the start of its file: pass
+    it when known. A window shorter than ``min_s`` is widened symmetrically, then
+    shifted to stay inside the clip. ``None`` without annotation.
     """
     if not events:
         return None
-    middle = clip_s / 2
-    begin, end = min(events, key=lambda w: abs((w[0] + w[1]) / 2 - middle))
+    target = clip_s / 2 if target_s is None else target_s
+    begin, end = min(events, key=lambda w: abs((w[0] + w[1]) / 2 - target))
     begin, end = max(0.0, begin), min(clip_s, end)
     length = min(max(end - begin, min_s), clip_s)
     centre = (begin + end) / 2

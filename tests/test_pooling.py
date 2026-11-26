@@ -15,6 +15,10 @@ def test_call_window_picks_the_central_call_and_widens_short_ones() -> None:
     assert call_window([(2.4, 2.6)], CLIP) == pytest.approx((2.25, 2.75))  # widened to 0.5 s
     assert call_window([(0.2, 0.4), (2.3, 2.9), (4.5, 4.9)], CLIP) == pytest.approx((2.3, 2.9))
     assert call_window([(0.0, 0.1)], CLIP) == pytest.approx((0.0, 0.5))  # shifted inside the clip
+    # a clip cut at the start of its file: its own call is not in the middle
+    both = [(0.6, 1.4), (2.3, 2.9)]
+    assert call_window(both, CLIP) == pytest.approx((2.3, 2.9))
+    assert call_window(both, CLIP, target_s=0.9) == pytest.approx((0.6, 1.4))
     assert call_window([(4.9, 5.4)], CLIP) == pytest.approx((4.5, 5.0))
     assert call_window([(1.0, 1.2)], 0.3) == pytest.approx(
         (0.0, 0.3)
