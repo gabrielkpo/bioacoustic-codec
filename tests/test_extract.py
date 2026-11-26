@@ -68,3 +68,22 @@ def test_main_with_limit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(ex, "read_segment", _reader)
     code = ex.main(["--clips", str(csv), "--out", str(tmp_path / "o"), "--limit", "2"])
     assert code == 0
+
+
+def test_very_quiet_source_keeps_its_resolution(tmp_path: Path) -> None:
+    rate = 48000
+    t = np.arange(rate) / rate
+    quiet = (2e-5 * np.sin(2 * np.pi * 1000 * t)).astype(np.float32)  # under one 16-bit step
+
+    def reader(
+        name: str, size: int, start: float, dur: float
+    ) -> tuple[npt.NDArray[np.float32], int, int]:
+        return quiet, rate, 1
+
+    row = {"split": "train", "Object": "a/audio/q.wav", "ObjectSize": 1, "start_s": 0.0}
+    out = ex.extract_one({**row, "duration_s": 1.0}, tmp_path, rate, reader)
+    assert out["status"] == "ok"
+    written, _ = sf.read(tmp_path / out["path"], dtype="float64")
+    assert sf.info(tmp_path / out["path"]).subtype == "PCM_24"
+    error = written - quiet
+    assert 10 * np.log10(np.mean(quiet**2) / np.mean(error**2)) > 30  # dB
