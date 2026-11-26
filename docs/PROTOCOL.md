@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-**State: frozen, version 1.0, 2026-11-26.** Stage 0 passed (section 8). Any later change is logged at the bottom with its reason and the stage at which it was made.
+**State: frozen, version 1.1, 2026-11-26.** Stage 0 passed (section 8). Version 1.1 adds the preprocessing of section 3.1, decided on train sites before any codec was measured. Any later change is logged at the bottom with its reason and the stage at which it was made.
 
 ## 1. Question
 
@@ -24,6 +24,20 @@ Can a neural audio codec, fine-tuned on unlabelled orca audio with a first codeb
 - **Speech control:** 200 utterances of LibriSpeech test-clean (CC-BY 4.0), drawn with seed 0, first 5 s of each.
 - **Known limits, repeated with every result:** NRKW, OKW and SAR are each tested on a single site; SAR has no validation site and its sites hold no other ecotype. Ecotype results are given with and without SAR.
 
+### 3.1 Preprocessing
+
+Every clip goes through the same chain before any codec, encoder, probe feature or metric, and so does the training audio. The chain and the study behind its settings are described in [SIGNAL.md](SIGNAL.md); the settings were chosen on train sites by rules written beforehand.
+
+1. Removal of the constant offset.
+2. High-pass filter at **500 Hz**: Butterworth of order 4 applied forward and backward (no time shift), clip mirrored at both ends.
+3. Level: gain that brings the background of the clip (25th percentile of the RMS of 50 ms frames) to **-45 dB** re full scale, reduced where needed so that no sample exceeds 0.7.
+
+The chain is applied to the stored 48 kHz clip (`PreprocessConfig(highpass_hz=500, level="floor", target_db=-45)`, identifier `964c017be3a8`, written in every run record). Each system then receives that clip resampled to its own rate. No denoising, no setting per site.
+
+Integrity measures taken on the source samples at extraction (saturation, held values, resolution, duration) accompany every clip. Clips without signal are excluded; for the other flags, the main results are given with and without the flagged clips.
+
+The speech control is not hydrophone audio: its clips get the offset removal and an RMS level of -25 dB, without the high-pass filter.
+
 ## 4. Systems and comparisons
 
 | Id | System | Bitrate |
@@ -45,7 +59,7 @@ Each comparison isolates one factor:
 
 D1 and D2 share the training audio, batch order seed, number of steps, optimiser settings and hardware. The only difference is the distillation loss. The final checkpoint is the last step, not a selected one.
 
-**Sample rates.** Each codec receives the clip resampled to its own rate. Reconstruction is scored in two bands: the common band (0 to 12 kHz, all systems) and the high band (12 to 22 kHz, DAC variants only, on clips whose source rate is at least 44.1 kHz).
+**Sample rates and bands.** Each codec receives the preprocessed clip resampled to its own rate; the reference of a reconstruction score is that same resampled clip. Reconstruction is scored in two bands: the common band (0.5 to 12 kHz, all systems) and the high band (12 to 22 kHz, DAC variants only, on clips whose source rate is at least 44.1 kHz). The band below 500 Hz is empty in the reference by construction: before scoring, the 500 Hz high-pass is applied to both the reference and the codec output, so that noise a codec adds there does not enter the score.
 
 ## 5. Measurements
 
@@ -55,7 +69,7 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 
 ### 5.2 Probing
 
-- **Features.** For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*, averaged over time. Reported for *k* = 1 (main), 2, 4 and all. For A: the layer chosen in stage 1. For S: time-averaged log-mel bands.
+- **Features.** For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*, averaged over time. Reported for *k* = 1 (main), 2, 4 and all. For A: the layer chosen in stage 1. For S: time-averaged log-mel bands from 500 Hz.
 - **Probes.** (a) Logistic regression on standardised features, class-weighted, L2 strength chosen on val sites. (b) Attentive probe: one attention pooling layer over frames and a linear layer, 3 seeds, early stopping on val sites.
 - **Tasks.** Ecotype (5 classes, and 4 classes without SAR); species class (killer whale, humpback, abiotic; "undetermined biological" reported apart).
 - **Metrics.** Macro one-vs-rest AUC (main) and balanced accuracy.
@@ -65,6 +79,7 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 - **Chance:** the same probes with training labels shuffled.
 - **Site leakage:** a probe predicting the site, trained and scored on a clip-level split inside train sites (the only use of a clip-level split). It says how much site identity each representation carries, which bounds how much of an ecotype score may come from the site.
 - **Speech:** reconstruction of the speech set by D0, D1 and D2.
+- **Preprocessing:** two checks on validation sites, made before test sites are scored. (a) Cut-off: the species task with S and A, with the filter at 500 Hz and at 200 Hz; if the one-vs-rest AUC of humpback whale with A is lower at 500 Hz by 0.03 or more, interval excluding 0, the cut-off is changed to 200 Hz by a logged amendment. (b) Level: reconstruction and first-codebook ecotype probing of M and D0 at -45 dB, at -25 dB and without preprocessing; reported with the baseline. A change of level is made only by a logged amendment, on validation sites.
 
 ### 5.4 Uncertainty
 
@@ -98,8 +113,8 @@ Outcomes: **supported**, **not supported** (interval excludes the threshold on t
 | Stage | Content | Data touched | Cost | Gate to pass |
 |---|---|---|---|---|
 | 0. Pipeline checks | Metrics give a perfect score on identical signals and degrade with added noise; a codec round trip runs on 80 clips; shuffled-label probes sit at chance; run records are written. No number is reported. | 80-clip sample | free | all checks pass; protocol frozen |
-| 1. Floor and ceiling | Probes on S and A (all AVES layers), site-leakage control | train, val | free (CPU or free GPU) | on val sites, A beats S and chance on ecotype with intervals apart. Otherwise the cross-site task is not learnable as posed: stop and revise |
-| 2. Off-the-shelf codecs | M and D0: reconstruction, probing per codebook, speech control; S and A scored on test | train, val, test | free GPU | H1 has an outcome. If codecs already match A, the question is void: stop and report |
+| 1. Floor and ceiling | Probes on S and A (all AVES layers), site-leakage control, cut-off check of section 5.3 | train, val | free (CPU or free GPU) | on val sites, A beats S and chance on ecotype with intervals apart. Otherwise the cross-site task is not learnable as posed: stop and revise |
+| 2. Off-the-shelf codecs | Level check of section 5.3 on val; then M and D0: reconstruction, probing per codebook, speech control; S and A scored on test | train, val, test | free GPU | H1 has an outcome. If codecs already match A, the question is void: stop and report |
 | 3. Pilot | D1 and D2 trained a few hundred steps on about 10 h: losses decrease, distillation weight chosen, time per step measured | train, val | at most 2 € | projected cost of both full runs is at most 14 €. Otherwise steps or hours are cut equally for D1 and D2 |
 | 4. Fine-tuning | Full D1, then full D2, same settings | train (val for monitoring) | at most 14 € | both runs finish with the planned steps |
 | 5. Final evaluation | D1 and D2 on test sites, once: reconstruction, probing, speech; H2, H3, H4 | test | free GPU | none: outcomes are reported as they are |
@@ -126,6 +141,9 @@ Every reported number comes from a versioned run record written by the code (cod
 - One training seed per fine-tuned codec.
 - AVES was trained on public animal sound collections; an overlap with this corpus cannot be ruled out, which may favour A and D2.
 - 29 % of the training audio comes from 16 or 24 kHz recordings and holds nothing above 12 kHz ([DATA.md](DATA.md)); this works against H2.
+- The level given to the codecs is about 20 dB below the level they were trained on: the clicks of these recordings do not allow more without saturation. The level check of section 5.3 measures what this costs the off-the-shelf codecs.
+- The 500 Hz filter removes the part of humpback whale sounds between 200 and 500 Hz; the cut-off check of section 5.3 measures what this costs the species task. SAR events could not be measured when the cut-off was chosen (8 files at one train site).
+- With a level per clip, every background is brought to the same level and the absolute level of a call carries no information.
 - Probing measures what a simple reader can extract from tokens, not what the animals encode.
 
 ## Change log
@@ -135,3 +153,4 @@ Every reported number comes from a versioned run record written by the code (cod
 - Draft v0.2: staged plan with gates, one-factor comparisons, bitrate bracketing against Mimi, probe features and controls, file-level bootstrap, distillation design, numeric thresholds, budget per stage.
 - Draft v0.2: training audio set to the 96 h segment list built from annotated regions, instead of a 100 to 200 h target.
 - Version 1.0, 2026-11-26: frozen after stage 0. Added the stage 0 outcome and the share of band-limited training audio to the known limits.
+- Version 1.1, 2026-11-26, before stage 1: preprocessing added (section 3.1), after the signal exploration showed constant offsets larger than the signal at 13 of 21 train sites, a median of 74 % of the power below 500 Hz, and backgrounds tens of dB apart between sites. Settings chosen on 10,980 train-site clips (`results/preprocessing_study.json`): no measurable killer whale event energy below 500 Hz for the four ecotypes that can be measured; the highest level at which the peak ceiling binds in at most 5 % of clips. Reconstruction bands now start at 500 Hz with the filter applied to both signals; two checks on validation sites added (section 5.3); integrity flags added. No codec had been measured on real audio.

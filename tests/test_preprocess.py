@@ -240,3 +240,9 @@ def test_config_ident_is_stable_and_sensitive() -> None:
         == PreprocessConfig(level="peak").ident
     )
     assert PreprocessConfig(target_db=-10.0, peak_ceiling=0.5).ident == PreprocessConfig().ident
+    # the identifier written in the protocol, whichever way the numbers are spelt
+    protocol = PreprocessConfig(highpass_hz=500, level="floor", target_db=-45)
+    assert protocol.ident == "964c017be3a8"
+    assert (
+        PreprocessConfig(highpass_hz=500.0, level="floor", target_db=-45.0).ident == protocol.ident
+    )
