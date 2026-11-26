@@ -1,0 +1,346 @@
+{
+  "run": "data_access_probe",
+  "date": "2026-11-26T00:07:35+00:00",
+  "code_commit": "96ed439be089a28b442edfb89b5c6998834291ee",
+  "python": "3.12.14",
+  "seed": 0,
+  "clip_s": 5.0,
+  "corpus_summary": {
+    "annotations": 207574,
+    "audio_files": 13084,
+    "files_missing_from_bucket": 11,
+    "species": {
+      "HW": 124977,
+      "KW": 59107,
+      "UndBio": 11821,
+      "AB": 11669
+    },
+    "ecotype_calls": {
+      "SRKW": 20908,
+      "TKW": 12707,
+      "NRKW": 8266,
+      "SAR": 8078,
+      "OKW": 2698
+    },
+    "sites": 32,
+    "sites_per_ecotype": {
+      "NRKW": 3,
+      "OKW": 6,
+      "SAR": 2,
+      "SRKW": 17,
+      "TKW": 22
+    },
+    "annotation_level": {
+      "Detection": 169282,
+      "Call": 37624,
+      "File": 668
+    },
+    "median_duration_s": 0.5470000000000255
+  },
+  "reads": [
+    {
+      "provider": "DFO_CRP",
+      "object": "dclde/2027/dclde_2027_killer_whales/dfo_crp/audio/wvanisl/DFOCRP.H50bjRcb-WCV1.AURAL117LF.20111207_023000Z.flac",
+      "object_bytes": 4394908,
+      "sample_rate": 16384,
+      "seconds_read": 5.0,
+      "bytes_fetched": 262144,
+      "wall_s": 0.539,
+      "error": null
+    },
+    {
+      "provider": "DFO_CRP",
+      "object": "dclde/2027/dclde_2027_killer_whales/dfo_crp/audio/wvanisl/DFOCRP.H50bjRcb-WCV1.AURAL117LF.20111204_201500Z.flac",
+      "object_bytes": 4065605,
+      "sample_rate": 16384,
+      "seconds_read": 5.0,
+      "bytes_fetched": 524288,
+      "wall_s": 1.231,
+      "error": null
+    },
+    {
+      "provider": "DFO_CRP",
+      "object": "dclde/2027/dclde_2027_killer_whales/dfo_crp/audio/wvanisl/DFOCRP.H50bjRcb-WCV1.AURAL117LF.20111215_164500Z.flac",
+      "object_bytes": 4028593,
+      "sample_rate": 16384,
+      "seconds_read": 5.0,
+      "bytes_fetched": 262144,
+      "wall_s": 0.557,
+      "error": null
+    },
+    {
+      "provider": "DFO_WDLP",
+      "object": "dclde/2027/dclde_2027_killer_whales/dfo_wdlp/audio/swanchan/AMAR777.20211120T174804Z.wav",
+      "object_bytes": 184320072,
+      "sample_rate": 256000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 3932160,
+      "wall_s": 7.48,
+      "error": null
+    },
+    {
+      "provider": "DFO_WDLP",
+      "object": "dclde/2027/dclde_2027_killer_whales/dfo_wdlp/audio/strgeon1/AMAR610.20210910T173351Z.wav",
+      "object_bytes": 184320072,
+      "sample_rate": 256000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 3932160,
+      "wall_s": 7.526,
+      "error": null
+    },
+    {
+      "provider": "DFO_WDLP",
+      "object": "dclde/2027/dclde_2027_killer_whales/dfo_wdlp/audio/carmanahpt/ST6249.220617122105.wav",
+      "object_bytes": 69127372,
+      "sample_rate": 192000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 2621440,
+      "wall_s": 5.021,
+      "error": null
+    },
+    {
+      "provider": "JASCO_VFPA",
+      "object": "dclde/2027/dclde_2027_killer_whales/vfpa/audio/vfpa-harostrait-nb/AMAR418.1.20170719T023001Z.wav",
+      "object_bytes": 518400068,
+      "sample_rate": 96000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 2097152,
+      "wall_s": 4.299,
+      "error": null
+    },
+    {
+      "provider": "JASCO_VFPA",
+      "object": "dclde/2027/dclde_2027_killer_whales/vfpa/audio/vfpa-harostrait-nb/AMAR429.1.20170920T113001Z.wav",
+      "object_bytes": 518400068,
+      "sample_rate": 96000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 2097152,
+      "wall_s": 4.169,
+      "error": null
+    },
+    {
+      "provider": "JASCO_VFPA",
+      "object": "dclde/2027/dclde_2027_killer_whales/vfpa/audio/vfpa-harostrait-sb/AMAR425.1.20170913T220001Z.wav",
+      "object_bytes": 518400068,
+      "sample_rate": 96000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1835008,
+      "wall_s": 3.532,
+      "error": null
+    },
+    {
+      "provider": "JASCO_VFPA_ONC",
+      "object": "dclde/2027/dclde_2027_killer_whales/vfpa/audio/straitofgeorgia_globus-robertsbank/JASCOAMARHYDROPHONE2402_20150930T001116.589Z.wav",
+      "object_bytes": 57600044,
+      "sample_rate": 64000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1572864,
+      "wall_s": 3.11,
+      "error": null
+    },
+    {
+      "provider": "JASCO_VFPA_ONC",
+      "object": "dclde/2027/dclde_2027_killer_whales/vfpa/audio/straitofgeorgia_globus-robertsbank/JASCOAMARHYDROPHONE2402_20160821T165107.608Z.wav",
+      "object_bytes": 57600044,
+      "sample_rate": 64000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1048576,
+      "wall_s": 2.029,
+      "error": null
+    },
+    {
+      "provider": "JASCO_VFPA_ONC",
+      "object": "dclde/2027/dclde_2027_killer_whales/vfpa/audio/straitofgeorgia_globus-robertsbank/JASCOAMARHYDROPHONE2402_20160730T183056.844Z.wav",
+      "object_bytes": 57600044,
+      "sample_rate": 64000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1310720,
+      "wall_s": 2.474,
+      "error": null
+    },
+    {
+      "provider": "ONC",
+      "object": "dclde/2027/dclde_2027_killer_whales/onc/audio/barkleycanyon/ICLISTENHF1251_20141001T002108.299Z.wav",
+      "object_bytes": 57600044,
+      "sample_rate": 64000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1310720,
+      "wall_s": 2.523,
+      "error": null
+    },
+    {
+      "provider": "ONC",
+      "object": "dclde/2027/dclde_2027_killer_whales/onc/audio/barkleycanyon/ICLISTENHF1251_20140901T083408.377Z.wav",
+      "object_bytes": 57600044,
+      "sample_rate": 64000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1572864,
+      "wall_s": 3.015,
+      "error": null
+    },
+    {
+      "provider": "ONC",
+      "object": "dclde/2027/dclde_2027_killer_whales/onc/audio/barkleycanyon/ICLISTENHF1251_20141004T031246.101Z.wav",
+      "object_bytes": 57600044,
+      "sample_rate": 64000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1572864,
+      "wall_s": 2.972,
+      "error": null
+    },
+    {
+      "provider": "OrcaSound",
+      "object": "dclde/2027/dclde_2027_killer_whales/orcasound/audio/orcasound_lab/1562340736_000b.wav",
+      "object_bytes": 4900058,
+      "sample_rate": 20000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 786432,
+      "wall_s": 1.45,
+      "error": null
+    },
+    {
+      "provider": "OrcaSound",
+      "object": "dclde/2027/dclde_2027_killer_whales/orcasound/audio/port_townsend/rpi-port-townsend_2020_10_08_02_25_00.wav",
+      "object_bytes": 11522126,
+      "sample_rate": 48000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1048576,
+      "wall_s": 1.946,
+      "error": null
+    },
+    {
+      "provider": "OrcaSound",
+      "object": "dclde/2027/dclde_2027_killer_whales/orcasound/audio/bush_point/rpi-bush-point_2020_10_18_02_15_00.wav",
+      "object_bytes": 5761102,
+      "sample_rate": 48000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 524288,
+      "wall_s": 1.047,
+      "error": null
+    },
+    {
+      "provider": "SIMRES",
+      "object": "dclde/2027/dclde_2027_killer_whales/simres/audio/eastpoint/ICLISTENHF6156_20220804T222500.000Z_20220804T222959.996Z.flac",
+      "object_bytes": 40909572,
+      "sample_rate": 128000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 786432,
+      "wall_s": 1.484,
+      "error": null
+    },
+    {
+      "provider": "SIMRES",
+      "object": "dclde/2027/dclde_2027_killer_whales/simres/audio/eastpoint/ICLISTENHF6156_20220726T144000.000Z_20220726T144459.996Z.flac",
+      "object_bytes": 42046672,
+      "sample_rate": 128000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 786432,
+      "wall_s": 1.477,
+      "error": null
+    },
+    {
+      "provider": "SIMRES",
+      "object": "dclde/2027/dclde_2027_killer_whales/simres/audio/eastpoint/ICLISTENHF6156_20220628T144500.000Z_20220628T144959.996Z.flac",
+      "object_bytes": 43493368,
+      "sample_rate": 128000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 786432,
+      "wall_s": 1.566,
+      "error": null
+    },
+    {
+      "provider": "SIO",
+      "object": "dclde/2027/dclde_2027_killer_whales/scripps/audio/ce/OCNMS14CE_111210_131952_BCtransients.wav",
+      "object_bytes": 450000048,
+      "sample_rate": 200000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 2621440,
+      "wall_s": 4.892,
+      "error": null
+    },
+    {
+      "provider": "SIO",
+      "object": "dclde/2027/dclde_2027_killer_whales/scripps/audio/qc/OCNMS12QC_110401_032447_Transients.wav",
+      "object_bytes": 456000046,
+      "sample_rate": 200000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 2621440,
+      "wall_s": 5.014,
+      "error": null
+    },
+    {
+      "provider": "SIO",
+      "object": "dclde/2027/dclde_2027_killer_whales/scripps/audio/ce/OCNMS13CE_110627_154212_BCTransients.wav",
+      "object_bytes": 1252000044,
+      "sample_rate": 200000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 2621440,
+      "wall_s": 4.963,
+      "error": null
+    },
+    {
+      "provider": "SMRUConsulting",
+      "object": "dclde/2027/dclde_2027_killer_whales/smru/audio/lime-kiln/LK_20190706_052600_000.wav",
+      "object_bytes": 30000044,
+      "sample_rate": 250000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 3145728,
+      "wall_s": 5.75,
+      "error": null
+    },
+    {
+      "provider": "SMRUConsulting",
+      "object": "dclde/2027/dclde_2027_killer_whales/smru/audio/lime-kiln/LK_20190705_143100_000.wav",
+      "object_bytes": 30000044,
+      "sample_rate": 250000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 2621440,
+      "wall_s": 4.817,
+      "error": null
+    },
+    {
+      "provider": "SMRUConsulting",
+      "object": "dclde/2027/dclde_2027_killer_whales/smru/audio/lime-kiln/LK_20190705_141200_000.wav",
+      "object_bytes": 30000044,
+      "sample_rate": 250000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 3145728,
+      "wall_s": 6.042,
+      "error": null
+    },
+    {
+      "provider": "UAF_NGOS",
+      "object": "dclde/2027/dclde_2027_killer_whales/uaf/audio/kb/5354.210807091715.wav",
+      "object_bytes": 14392876,
+      "sample_rate": 24000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 786432,
+      "wall_s": 1.469,
+      "error": null
+    },
+    {
+      "provider": "UAF_NGOS",
+      "object": "dclde/2027/dclde_2027_killer_whales/uaf/audio/ms/671879205.200527223011.wav",
+      "object_bytes": 14394540,
+      "sample_rate": 24000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 786432,
+      "wall_s": 1.544,
+      "error": null
+    },
+    {
+      "provider": "UAF_NGOS",
+      "object": "dclde/2027/dclde_2027_killer_whales/uaf/audio/field/20190601_2323.wav",
+      "object_bytes": 48258902568,
+      "sample_rate": 48000,
+      "seconds_read": 5.0,
+      "bytes_fetched": 1835008,
+      "wall_s": 3.459,
+      "error": null
+    }
+  ],
+  "reads_ok": 30,
+  "reads_failed": 0,
+  "median_wall_s": 2.9935,
+  "median_bytes_fetched": 1572864.0
+}
