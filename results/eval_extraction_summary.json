@@ -1,0 +1,42 @@
+{
+  "run": "extract_eval_clips",
+  "date": "2026-11-26",
+  "code_commit": "6bc71a3",
+  "clips_listed": 17736,
+  "clips_written": 17734,
+  "errors": [
+    {
+      "split": "train",
+      "label": "KW_SAR",
+      "Dataset": "Field_SondTrap",
+      "status": "error: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)'))"
+    },
+    {
+      "split": "train",
+      "label": "KW_SAR",
+      "Dataset": "Field_SondTrap",
+      "status": "error: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)'))"
+    }
+  ],
+  "bytes_fetched": 32406167713,
+  "target_rate": 48000,
+  "clips_per_source_rate": {
+    "16000": 2400,
+    "16384": 2220,
+    "20000": 405,
+    "24000": 1435,
+    "48000": 1365,
+    "64000": 1709,
+    "96000": 1530,
+    "128000": 1524,
+    "192000": 971,
+    "200000": 1011,
+    "250000": 482,
+    "256000": 2682
+  },
+  "clips_per_split": {
+    "train": 10978,
+    "val": 3910,
+    "test": 2846
+  }
+}

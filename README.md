@@ -2,7 +2,7 @@
 
 A neural audio codec fine-tuned for underwater bioacoustics, starting with killer whale (orca) vocalizations, with a first codebook distilled from a bioacoustic encoder instead of a speech model.
 
-> **Status:** step 0 of 3 done (protocol drafted, data access working). Expect breaking changes. See [Roadmap](#status--roadmap).
+> **Status:** step 0 of 3 done (protocol drafted, data access working, evaluation clips and training segment list built). Expect breaking changes. See [Roadmap](#status--roadmap).
 
 ## Why
 
