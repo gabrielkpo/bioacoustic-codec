@@ -63,7 +63,17 @@ Audio is read in place and never committed. The repository holds code, clip list
 
 ## Development
 
-Conventional Commits, one pull request per change, `pre-commit install` after cloning. Code, tests and CI commands will be listed here with the first code.
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync --locked
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest
+```
+
+CI runs exactly these commands. Conventional Commits, one pull request per change, `pre-commit install` after cloning.
 
 ## License
 
