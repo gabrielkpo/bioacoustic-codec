@@ -88,7 +88,7 @@ On an 80-clip sample (10 per label), every clip was written; 16 parallel reads t
 
 Clips recorded below 48 kHz (16 kHz and 24 kHz providers) are upsampled and hold no content above their original Nyquist frequency. The manifest keeps the source rate so that band-limited metrics (for example above 10 kHz) only use clips whose source rate covers the band.
 
-Full run on the evaluation list: 17,734 of 17,736 clips written, 32.4 GB transferred. The two failures are connection errors on two SAR clips of a train site (`Field_SondTrap`); no val or test clip is missing. 5,025 clips come from recordings at 20 kHz or below and 1,435 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
+Full run on the evaluation list: all 17,736 clips written, 32.4 GB transferred. A first run left two clips on connection errors; the second run adds a retry pass. 5,025 clips come from recordings at 20 kHz or below and 1,435 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
 
 ## Training segments (milestone M2)
 
@@ -103,3 +103,5 @@ File lengths are not known without reading every header, so segments sit on a fi
 Result: 34,621 segments, 96.2 h, from 4,442 files. Three sites carry 59 % of it (`WVanIsl` 24.2 h, `HaroStraitSouth` 16.3 h, `HaroStraitNorth` 16.0 h).
 
 Labels only place the segments; the codec never sees them. The list overlaps the train-site evaluation clips, which is intended: both belong to the training side, and test and val sites are absent from it. The segment extraction uses the same command as the clips, with `--clips splits/train_segments.csv.gz`.
+
+Full run on the training list: all 34,621 segments written, 101 GB transferred. 8,719 segments (25 %) come from 16.384 kHz recordings and 1,307 (4 %) from 24 kHz recordings, so 29 % of the training audio holds nothing above 12 kHz. Record: [`results/train_extraction_summary.json`](../results/train_extraction_summary.json).

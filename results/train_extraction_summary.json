@@ -1,0 +1,24 @@
+{
+  "run": "extract_train_segments",
+  "date": "2026-11-26",
+  "code_commit": "d616ed8",
+  "clips_listed": 34621,
+  "clips_written": 34621,
+  "errors": 0,
+  "bytes_fetched": 101307866079,
+  "target_rate": 48000,
+  "clips_per_source_rate": {
+    "16384": 8719,
+    "24000": 1307,
+    "48000": 661,
+    "64000": 3042,
+    "96000": 11618,
+    "128000": 3517,
+    "200000": 3098,
+    "256000": 2659
+  },
+  "clips_per_split": {
+    "train": 34621
+  },
+  "note": "Two shards (even and odd rows of the list), one pass each."
+}

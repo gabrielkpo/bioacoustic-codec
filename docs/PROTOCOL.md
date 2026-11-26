@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-**State: draft v0.2, not frozen.** The protocol is frozen (version and date written here) at the end of stage 0, before the first reported measurement. Any later change is logged at the bottom with its reason.
+**State: frozen, version 1.0, 2026-11-26.** Stage 0 passed (section 8). Any later change is logged at the bottom with its reason and the stage at which it was made.
 
 ## 1. Question
 
@@ -105,6 +105,8 @@ Outcomes: **supported**, **not supported** (interval excludes the threshold on t
 | 5. Final evaluation | D1 and D2 on test sites, once: reconstruction, probing, speech; H2, H3, H4 | test | free GPU | none: outcomes are reported as they are |
 | 6. Extensions | section 9, in order, while budget remains | val, then test | remaining budget | |
 
+**Stage 0 outcome (2026-11-26): passed.** Metrics and probes behave as required on constructed cases (unit tests in `tests/test_metrics.py` and `tests/test_probing.py`: identical signals, increasing noise, band isolation, quiet signals, separable classes, shuffled labels at chance). The round trip of 80 train-site clips through off-the-shelf Mimi and DAC ran without error: 8 codebooks at about 12.5 Hz with codes in 0..2047 for Mimi, 9 codebooks at about 86 Hz with codes in 0..1023 for DAC, finite outputs ([`results/stage0_roundtrip.json`](../results/stage0_roundtrip.json), script in `scripts/kaggle_stage0_roundtrip.py`). No reconstruction or probing number was recorded.
+
 Total paid budget: 20 €, of which 4 € are a reserve for a failed or interrupted run.
 
 ## 9. Extensions, in order
@@ -123,6 +125,7 @@ Every reported number comes from a versioned run record written by the code (cod
 - Single-site test for three ecotypes; file-level, not site-level, intervals.
 - One training seed per fine-tuned codec.
 - AVES was trained on public animal sound collections; an overlap with this corpus cannot be ruled out, which may favour A and D2.
+- 29 % of the training audio comes from 16 or 24 kHz recordings and holds nothing above 12 kHz ([DATA.md](DATA.md)); this works against H2.
 - Probing measures what a simple reader can extract from tokens, not what the animals encode.
 
 ## Change log
@@ -131,3 +134,4 @@ Every reported number comes from a versioned run record written by the code (cod
 - Draft: split unit set to the site (the corpus `Dataset` column), after the inventory showed one deployment per site for the large sites.
 - Draft v0.2: staged plan with gates, one-factor comparisons, bitrate bracketing against Mimi, probe features and controls, file-level bootstrap, distillation design, numeric thresholds, budget per stage.
 - Draft v0.2: training audio set to the 96 h segment list built from annotated regions, instead of a 100 to 200 h target.
+- Version 1.0, 2026-11-26: frozen after stage 0. Added the stage 0 outcome and the share of band-limited training audio to the known limits.
