@@ -80,7 +80,8 @@ CI runs exactly these commands. To probe data access (needs network, writes a ru
 curl -sSfo data/Annotations.csv https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2027/dclde_2027_killer_whales/Annotations.csv
 uv run python -m bioacoustic_codec.data.probe --annotations data/Annotations.csv --out results/data_access_probe.json
 ```
- Conventional Commits, one pull request per change, `pre-commit install` after cloning.
+
+Conventional Commits, one pull request per change, `pre-commit install` after cloning.
 
 ## License
 
