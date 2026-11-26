@@ -75,6 +75,8 @@ else:
 ROOT = os.path.dirname(man_path)
 manifest = pd.read_csv(man_path)
 manifest = manifest[manifest.status.isin(["ok", "exists"]) & manifest.split.isin(["train", "val"])]
+if "source_seconds" in manifest:  # clips without signal are excluded (protocol, section 3.1)
+    manifest = manifest[manifest.source_seconds >= 0.5]
 if LIMIT:
     manifest = manifest.groupby(["split", "label"]).head(LIMIT)
 manifest = manifest.reset_index(drop=True)
@@ -88,10 +90,14 @@ if not LOCAL:
 
 def prepare(row):
     """CPU part for one clip: windows, the preprocessed variants at 16 kHz, pooled log-mel."""
-    x, rate = sf.read(os.path.join(ROOT, row["path"]), dtype="float64")
+    out = {"index": row["index"], "clip_s": 0.0, "ok": False}
+    try:
+        x, rate = sf.read(os.path.join(ROOT, row["path"]), dtype="float64")
+    except sf.LibsndfileError:  # an unreadable file is counted as unused, not fatal
+        return out
     assert rate == RATE, rate
     clip_s = x.size / rate
-    out = {"index": row["index"], "clip_s": clip_s, "ok": False}
+    out["clip_s"] = clip_s
     in_file = BY_FILE.get(row["Object"])
     if in_file is None or x.size < rate // 2:
         return out
