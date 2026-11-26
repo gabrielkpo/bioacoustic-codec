@@ -2,7 +2,7 @@
 
 A neural audio codec fine-tuned for underwater bioacoustics, starting with killer whale (orca) vocalizations, with a first codebook distilled from a bioacoustic encoder instead of a speech model.
 
-> **Status:** step 0 of 3 (protocol drafted, no code yet). Expect breaking changes. See [Roadmap](#status--roadmap).
+> **Status:** step 0 of 3 done (protocol drafted, data access working). Expect breaking changes. See [Roadmap](#status--roadmap).
 
 ## Why
 
@@ -34,7 +34,8 @@ Technical choices and trade-offs:
 
 | Step | Content | State |
 |---|---|---|
-| 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | in progress |
+| 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | done (protocol draft) |
+| 0.5 | Data access: partial reads from the public bucket, annotation inventory ([docs/DATA.md](docs/DATA.md)) | done |
 | 1 | Baseline: what off-the-shelf Mimi and DAC lose on annotated orca calls (reconstruction, per-level probing) | planned |
 | 2 | Fine-tuned DAC, without and with an AVES-distilled first codebook, at equal bitrate; speech degradation control | planned |
 | 3 | Release of the fine-tuned codec and a short research note | planned |
@@ -52,7 +53,7 @@ Written before any measurement; the full protocol is in [docs/PROTOCOL.md](docs/
 
 NOAA DCLDE 2027 killer whale corpus: about 1,066 h of audio, 32 deployments, 10 data providers, 16 to 256 kHz, with call-level annotations including ecotype. Licence: CC-BY 4.0 (licence file in the public bucket). Cite: Palmer et al., 2025, *Scientific Data*, [doi:10.1038/s41597-025-05281-5](https://doi.org/10.1038/s41597-025-05281-5).
 
-Audio is read in place and never committed. The repository holds code, clip lists and split definitions only.
+Audio is read in place over HTTP range requests and never committed. The repository holds code, clip lists, split definitions and small run records only. Details and counts: [docs/DATA.md](docs/DATA.md).
 
 ## Limitations
 
@@ -73,7 +74,13 @@ uv run mypy
 uv run pytest
 ```
 
-CI runs exactly these commands. Conventional Commits, one pull request per change, `pre-commit install` after cloning.
+CI runs exactly these commands. To probe data access (needs network, writes a run record):
+
+```bash
+curl -sSfo data/Annotations.csv https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2027/dclde_2027_killer_whales/Annotations.csv
+uv run python -m bioacoustic_codec.data.probe --annotations data/Annotations.csv --out results/data_access_probe.json
+```
+ Conventional Commits, one pull request per change, `pre-commit install` after cloning.
 
 ## License
 
