@@ -42,6 +42,8 @@ class PreprocessConfig:
     @property
     def ident(self) -> str:
         fields = asdict(self)
+        for name in ("highpass_hz", "target_db", "peak_ceiling"):
+            fields[name] = float(fields[name])  # 500 and 500.0 are the same setting
         if self.level in ("peak", "none"):
             fields["target_db"] = None  # no effect on the output
         if self.level == "none":
