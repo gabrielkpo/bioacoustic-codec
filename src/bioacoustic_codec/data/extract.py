@@ -58,7 +58,8 @@ def extract_one(row: dict[str, Any], out: Path, target: int, reader: Reader) -> 
         y = resample(x, rate, target)
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
-        sf.write(tmp, np.clip(y, -1.0, 1.0), target, format="FLAC", subtype="PCM_16")
+        # 24 bits: some sources are 24-bit and so quiet that 16 bits keep only a few steps
+        sf.write(tmp, np.clip(y, -1.0, 1.0), target, format="FLAC", subtype="PCM_24")
         tmp.replace(path)
         return {**base, "status": "ok", "source_rate": rate, "bytes_fetched": fetched}
     except Exception as exc:

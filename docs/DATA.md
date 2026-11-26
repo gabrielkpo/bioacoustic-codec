@@ -82,11 +82,13 @@ Known weaknesses, to report with every result:
 
 ## Clip extraction
 
-`python -m bioacoustic_codec.data.extract` reads each listed clip with ranged requests, resamples it with a polyphase filter (`scipy.signal.resample_poly`, anti-aliased) to a common rate (48 kHz by default), and writes 16-bit FLAC files plus a `manifest.csv` (clip id, status, source sample rate, bytes transferred). It is resumable: existing clips are skipped.
+`python -m bioacoustic_codec.data.extract` reads each listed clip with ranged requests, resamples it with a polyphase filter (`scipy.signal.resample_poly`, anti-aliased) to a common rate (48 kHz by default), and writes 24-bit FLAC files plus a `manifest.csv` (clip id, status, source sample rate, bytes transferred). It is resumable: existing clips are skipped.
 
 On an 80-clip sample (10 per label), every clip was written; 16 parallel reads took 25 s, transferred about 2 MiB per clip and wrote about 96 KB per clip. Projected for the 17,736 evaluation clips: about 1.5 h, 36 GB transferred, 1.7 GB written.
 
 Clips recorded below 48 kHz (16 kHz and 24 kHz providers) are upsampled and hold no content above their original Nyquist frequency. The manifest keeps the source rate so that band-limited metrics (for example above 10 kHz) only use clips whose source rate covers the band.
+
+Files are written in 24 bits because some sources are 24-bit recordings so quiet that a 16-bit copy keeps only a few quantisation steps (found during the signal exploration, see [SIGNAL.md](SIGNAL.md)). The runs below were made with the earlier 16-bit output and are being redone; the counts and source rates do not depend on the bit depth.
 
 Full run on the evaluation list: all 17,736 clips written, 32.4 GB transferred. A first run left two clips on connection errors; the second run adds a retry pass. 5,025 clips come from recordings at 20 kHz or below and 1,436 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
 
