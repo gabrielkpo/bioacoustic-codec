@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-**State: frozen, version 1.1, 2026-11-26.** Stage 0 passed (section 8). Version 1.1 adds the preprocessing of section 3.1, decided on train sites before any codec was measured. Any later change is logged at the bottom with its reason and the stage at which it was made.
+**State: frozen, version 1.2, 2026-11-26.** Stage 0 passed (section 8). Versions 1.1 and 1.2 add the preprocessing of section 3.1 and change how frames are summarised for the probes (section 5.2); both were decided before any representation or codec was measured. Any later change is logged at the bottom with its reason and the stage at which it was made.
 
 ## 1. Question
 
@@ -69,7 +69,13 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 
 ### 5.2 Probing
 
-- **Features.** For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*, averaged over time. Reported for *k* = 1 (main), 2, 4 and all. For A: the layer chosen in stage 1. For S: time-averaged log-mel bands from 500 Hz.
+- **Features.** Every system gives a sequence of frames. For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*. Reported for *k* = 1 (main), 2, 4 and all. For A: the layer chosen in stage 1. For S: log-mel bands from 500 Hz, 50 frames per second.
+- **Summary over time.** A clip lasts 5 s and its call often well under a second, so where frames are averaged decides what a probe measures. Three summaries, identical for every system:
+  - *call* (main measure): mean of the frames whose centre falls inside the annotated call the clip is centred on. A call shorter than 0.5 s gets a window widened to 0.5 s around its centre, kept inside the clip; no clip is dropped for being short.
+  - *clip* (secondary): mean of all frames.
+  - *background* (control, section 5.3): mean of the frames at least 0.2 s away from every annotation of the clip, when at least 0.5 s of them exist.
+
+  The hypotheses of section 7 are tested on the *call* summary. A frame is computed from its surroundings (the whole clip for A, a shorter span for the codecs), so the *call* summary is not free of background; the *background* control measures how much that matters.
 - **Probes.** (a) Logistic regression on standardised features, class-weighted, L2 strength chosen on val sites. (b) Attentive probe: one attention pooling layer over frames and a linear layer, 3 seeds, early stopping on val sites.
 - **Tasks.** Ecotype (5 classes, and 4 classes without SAR); species class (killer whale, humpback, abiotic; "undetermined biological" reported apart).
 - **Metrics.** Macro one-vs-rest AUC (main) and balanced accuracy.
@@ -78,6 +84,7 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 
 - **Chance:** the same probes with training labels shuffled.
 - **Site leakage:** a probe predicting the site, trained and scored on a clip-level split inside train sites (the only use of a clip-level split). It says how much site identity each representation carries, which bounds how much of an ecotype score may come from the site.
+- **Background only:** the same probes on the *background* summary. A score close to that of the *call* summary means the task can be solved without the call, from the site; it is reported next to every probing result.
 - **Speech:** reconstruction of the speech set by D0, D1 and D2.
 - **Preprocessing:** two checks on validation sites, made before test sites are scored. (a) Cut-off: the species task with S and A, with the filter at 500 Hz and at 200 Hz; if the one-vs-rest AUC of humpback whale with A is lower at 500 Hz by 0.03 or more, interval excluding 0, the cut-off is changed to 200 Hz by a logged amendment. (b) Level: reconstruction and first-codebook ecotype probing of M and D0 at -45 dB, at -25 dB and without preprocessing; reported with the baseline. A change of level is made only by a logged amendment, on validation sites.
 
@@ -113,7 +120,7 @@ Outcomes: **supported**, **not supported** (interval excludes the threshold on t
 | Stage | Content | Data touched | Cost | Gate to pass |
 |---|---|---|---|---|
 | 0. Pipeline checks | Metrics give a perfect score on identical signals and degrade with added noise; a codec round trip runs on 80 clips; shuffled-label probes sit at chance; run records are written. No number is reported. | 80-clip sample | free | all checks pass; protocol frozen |
-| 1. Floor and ceiling | Probes on S and A (all AVES layers), site-leakage control, cut-off check of section 5.3 | train, val | free (CPU or free GPU) | on val sites, A beats S and chance on ecotype with intervals apart. Otherwise the cross-site task is not learnable as posed: stop and revise |
+| 1. Floor and ceiling | Probes on S and A (all AVES layers) with the three summaries, site-leakage control, cut-off check of section 5.3 | train, val | free (CPU or free GPU) | on val sites, A beats S and chance on ecotype with intervals apart. Otherwise the cross-site task is not learnable as posed: stop and revise |
 | 2. Off-the-shelf codecs | Level check of section 5.3 on val; then M and D0: reconstruction, probing per codebook, speech control; S and A scored on test | train, val, test | free GPU | H1 has an outcome. If codecs already match A, the question is void: stop and report |
 | 3. Pilot | D1 and D2 trained a few hundred steps on about 10 h: losses decrease, distillation weight chosen, time per step measured | train, val | at most 2 € | projected cost of both full runs is at most 14 €. Otherwise steps or hours are cut equally for D1 and D2 |
 | 4. Fine-tuning | Full D1, then full D2, same settings | train (val for monitoring) | at most 14 € | both runs finish with the planned steps |
@@ -154,3 +161,4 @@ Every reported number comes from a versioned run record written by the code (cod
 - Draft v0.2: training audio set to the 96 h segment list built from annotated regions, instead of a 100 to 200 h target.
 - Version 1.0, 2026-11-26: frozen after stage 0. Added the stage 0 outcome and the share of band-limited training audio to the known limits.
 - Version 1.1, 2026-11-26, before stage 1: preprocessing added (section 3.1), after the signal exploration showed constant offsets larger than the signal at 13 of 21 train sites, a median of 74 % of the power below 500 Hz, and backgrounds tens of dB apart between sites. Settings chosen on 10,980 train-site clips (`results/preprocessing_study.json`): no measurable killer whale event energy below 500 Hz for the four ecotypes that can be measured; the highest level at which the peak ceiling binds in at most 5 % of clips. Reconstruction bands now start at 500 Hz with the filter applied to both signals; two checks on validation sites added (section 5.3); integrity flags added. No codec had been measured on real audio.
+- Version 1.2, 2026-11-26, before stage 1: frames are summarised over the annotated call for the main measure instead of over the whole clip (kept as secondary), and a background-only control is added. Reason: with a mean over 5 s, most of the vector describes the background, which carries the signature of the site in the band of the calls; a gain could then come from the site and not from the call. Short calls get a window widened to 0.5 s, so that the system with the lowest frame rate (12.5 frames per second) averages at least 6 frames. No representation or codec had been measured.
