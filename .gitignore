@@ -4,11 +4,11 @@
 !.env.example
 
 # Data, outputs, weights (never in Git)
-data/
-runs/
+/data/
+/runs/
 results/raw/
-reports/
-checkpoints/
+/reports/
+/checkpoints/
 *.flac
 *.wav
 *.pt
