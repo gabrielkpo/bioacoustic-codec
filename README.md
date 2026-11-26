@@ -45,10 +45,11 @@ Technical choices and trade-offs:
 
 Written before any measurement; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
-- **Reconstruction:** spectral and waveform distances on held-out orca calls, reported overall and above 10 kHz.
-- **Information kept per codebook level:** linear and attentive probes for ecotype (5 classes) and species, with bootstrap intervals over held-out deployments.
+- **Staged:** pipeline checks, then floor and ceiling references, then off-the-shelf codecs, then a timed pilot, then the two fine-tuning runs, then one final evaluation on test sites. Each stage has a gate.
+- **Reconstruction:** multi-scale mel distance and SI-SDR on held-out orca calls, in the band shared by all codecs (0 to 12 kHz) and in the 12 to 22 kHz band for DAC variants.
+- **Information kept per codebook level:** linear and attentive probes for ecotype (5 classes) and species, with bootstrap intervals over held-out recordings, plus chance and site-leakage controls.
 - **Speech control:** reconstruction quality on a small speech set, before and after fine-tuning.
-- **Success criterion:** the distilled codec beats off-the-shelf DAC at equal bitrate on ecotype probing from the first codebook, without a large speech degradation. A null or negative result is reported as such.
+- **Main comparison:** fine-tuned DAC with and without the distilled first codebook, at identical bitrate, on ecotype probing from the first codebook. Thresholds are written in the protocol; a null or negative result is reported as such.
 
 ## Data
 
