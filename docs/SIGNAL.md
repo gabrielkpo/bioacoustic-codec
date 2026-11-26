@@ -43,6 +43,7 @@ None of these observations is a result about codecs. Any change they motivate in
 
 - 320 clips, 40 per label; several sites contribute fewer than 5 clips and are left out of the per-site spectra.
 - Clips are stored at 48 kHz; spectra are cut at each recording's own Nyquist frequency.
+- The clips used here are stored as 16-bit files. Some sources are 24-bit and very quiet (for example `BarkleyCanyon`, whose clips span only a few 16-bit steps), so part of their resolution is lost in this sample; their background spectra include that quantisation noise.
 - The interpretation of shapes (calls, clicks, machinery) is visual and has not been checked against the annotators' notes.
 
 ## Reproduce
