@@ -79,7 +79,7 @@ A first formulation, "what share of the call energy lies below the cut-off", was
 | SAR | 8 | 1 | none established: too few files | not measurable |
 | Humpback | 582 | 6 | none reaches 1 dB | 0.4 to 0.5 dB between 212 and 500 Hz, intervals above 0 |
 
-The rule gives **500 Hz** for the four ecotypes that can be measured; with sites instead of files as the unit, SRKW and TKW give the same. Below 500 Hz, killer whale events add no measurable energy. Between 500 Hz and 1 kHz they add a little (0.1 to 0.4 dB), which the filter attenuates by 6 dB at 500 Hz and by less than 1 dB above 650 Hz.
+The rule gives **500 Hz** for the four ecotypes that can be measured; with sites instead of files as the unit, SRKW and TKW give the same. Below 500 Hz, killer whale events add no measurable energy. Between 500 Hz and 1 kHz they add a little (0.1 to 0.4 dB), which the filter attenuates by 6 dB at 500 Hz and by about 1 dB at 650 Hz.
 
 Humpback events are different: their energy is spread from about 200 Hz to 6 kHz at a low level (0.4 to 0.7 dB), and a 500 Hz cut-off removes the part between 200 and 500 Hz. The species task is affected to that extent. Keeping it would mean a cut-off at 200 Hz, and with it the noise between 200 and 500 Hz in every killer whale clip.
 
@@ -100,7 +100,7 @@ Three references for the gain were compared: the RMS of the clip, the *floor* (2
 | peak | (ceiling) | none | 2.8 dB | 9.4 dB |
 | RMS, at -25 dB | -25 dB | 41 % | 1.7 dB | 8.0 dB |
 
-The rule gives the **floor reference at -45 dB**. RMS at -45 dB is close, and better on two of the three columns; the difference within a file is 0.15 dB. Two things stand out more than that choice. At the level codecs are trained on (-25 dB), 41 % of clips are levelled by a click and sites stay 8 dB apart: the clicks of these recordings do not allow such a level. And without the high-pass filter the spread between sites stays near 5 to 6 dB at any target: the filter is what makes the level step work.
+The rule gives the **floor reference at -45 dB**. RMS at -45 dB is close, and better on two of the three columns; the difference within a file is 0.15 dB. Two things stand out more than that choice. At the level codecs are trained on (-25 dB), 41 % of clips are levelled by a click and sites stay 8 dB apart: the clicks of these recordings do not allow such a level. And without the high-pass filter the spread between sites stays between 5 and 7.4 dB whatever the target: the filter is what makes the level step work.
 
 ### How reconstruction is scored after the filter
 
