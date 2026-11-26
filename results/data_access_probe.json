@@ -1,7 +1,7 @@
 {
   "run": "data_access_probe",
-  "date": "2026-11-26T00:07:35+00:00",
-  "code_commit": "96ed439be089a28b442edfb89b5c6998834291ee",
+  "date": "2026-11-26T00:12:43+00:00",
+  "code_commit": "8fd887461fd8a0aef1aec112109f2b2afe99493f",
   "python": "3.12.14",
   "seed": 0,
   "clip_s": 5.0,
@@ -45,7 +45,7 @@
       "sample_rate": 16384,
       "seconds_read": 5.0,
       "bytes_fetched": 262144,
-      "wall_s": 0.539,
+      "wall_s": 0.564,
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "sample_rate": 16384,
       "seconds_read": 5.0,
       "bytes_fetched": 524288,
-      "wall_s": 1.231,
+      "wall_s": 1.136,
       "error": null
     },
     {
@@ -65,7 +65,7 @@
       "sample_rate": 16384,
       "seconds_read": 5.0,
       "bytes_fetched": 262144,
-      "wall_s": 0.557,
+      "wall_s": 0.64,
       "error": null
     },
     {
@@ -75,7 +75,7 @@
       "sample_rate": 256000,
       "seconds_read": 5.0,
       "bytes_fetched": 3932160,
-      "wall_s": 7.48,
+      "wall_s": 8.71,
       "error": null
     },
     {
@@ -85,7 +85,7 @@
       "sample_rate": 256000,
       "seconds_read": 5.0,
       "bytes_fetched": 3932160,
-      "wall_s": 7.526,
+      "wall_s": 8.427,
       "error": null
     },
     {
@@ -95,7 +95,7 @@
       "sample_rate": 192000,
       "seconds_read": 5.0,
       "bytes_fetched": 2621440,
-      "wall_s": 5.021,
+      "wall_s": 5.639,
       "error": null
     },
     {
@@ -105,7 +105,7 @@
       "sample_rate": 96000,
       "seconds_read": 5.0,
       "bytes_fetched": 2097152,
-      "wall_s": 4.299,
+      "wall_s": 4.365,
       "error": null
     },
     {
@@ -115,7 +115,7 @@
       "sample_rate": 96000,
       "seconds_read": 5.0,
       "bytes_fetched": 2097152,
-      "wall_s": 4.169,
+      "wall_s": 4.613,
       "error": null
     },
     {
@@ -125,7 +125,7 @@
       "sample_rate": 96000,
       "seconds_read": 5.0,
       "bytes_fetched": 1835008,
-      "wall_s": 3.532,
+      "wall_s": 3.987,
       "error": null
     },
     {
@@ -135,7 +135,7 @@
       "sample_rate": 64000,
       "seconds_read": 5.0,
       "bytes_fetched": 1572864,
-      "wall_s": 3.11,
+      "wall_s": 3.46,
       "error": null
     },
     {
@@ -145,7 +145,7 @@
       "sample_rate": 64000,
       "seconds_read": 5.0,
       "bytes_fetched": 1048576,
-      "wall_s": 2.029,
+      "wall_s": 2.169,
       "error": null
     },
     {
@@ -155,7 +155,7 @@
       "sample_rate": 64000,
       "seconds_read": 5.0,
       "bytes_fetched": 1310720,
-      "wall_s": 2.474,
+      "wall_s": 2.763,
       "error": null
     },
     {
@@ -165,7 +165,7 @@
       "sample_rate": 64000,
       "seconds_read": 5.0,
       "bytes_fetched": 1310720,
-      "wall_s": 2.523,
+      "wall_s": 2.848,
       "error": null
     },
     {
@@ -175,7 +175,7 @@
       "sample_rate": 64000,
       "seconds_read": 5.0,
       "bytes_fetched": 1572864,
-      "wall_s": 3.015,
+      "wall_s": 3.208,
       "error": null
     },
     {
@@ -185,7 +185,7 @@
       "sample_rate": 64000,
       "seconds_read": 5.0,
       "bytes_fetched": 1572864,
-      "wall_s": 2.972,
+      "wall_s": 3.357,
       "error": null
     },
     {
@@ -195,7 +195,7 @@
       "sample_rate": 20000,
       "seconds_read": 5.0,
       "bytes_fetched": 786432,
-      "wall_s": 1.45,
+      "wall_s": 1.708,
       "error": null
     },
     {
@@ -205,7 +205,7 @@
       "sample_rate": 48000,
       "seconds_read": 5.0,
       "bytes_fetched": 1048576,
-      "wall_s": 1.946,
+      "wall_s": 2.286,
       "error": null
     },
     {
@@ -215,7 +215,7 @@
       "sample_rate": 48000,
       "seconds_read": 5.0,
       "bytes_fetched": 524288,
-      "wall_s": 1.047,
+      "wall_s": 1.13,
       "error": null
     },
     {
@@ -225,7 +225,7 @@
       "sample_rate": 128000,
       "seconds_read": 5.0,
       "bytes_fetched": 786432,
-      "wall_s": 1.484,
+      "wall_s": 1.517,
       "error": null
     },
     {
@@ -235,7 +235,7 @@
       "sample_rate": 128000,
       "seconds_read": 5.0,
       "bytes_fetched": 786432,
-      "wall_s": 1.477,
+      "wall_s": 1.627,
       "error": null
     },
     {
@@ -245,7 +245,7 @@
       "sample_rate": 128000,
       "seconds_read": 5.0,
       "bytes_fetched": 786432,
-      "wall_s": 1.566,
+      "wall_s": 1.736,
       "error": null
     },
     {
@@ -255,7 +255,7 @@
       "sample_rate": 200000,
       "seconds_read": 5.0,
       "bytes_fetched": 2621440,
-      "wall_s": 4.892,
+      "wall_s": 5.874,
       "error": null
     },
     {
@@ -265,7 +265,7 @@
       "sample_rate": 200000,
       "seconds_read": 5.0,
       "bytes_fetched": 2621440,
-      "wall_s": 5.014,
+      "wall_s": 6.015,
       "error": null
     },
     {
@@ -275,7 +275,7 @@
       "sample_rate": 200000,
       "seconds_read": 5.0,
       "bytes_fetched": 2621440,
-      "wall_s": 4.963,
+      "wall_s": 5.555,
       "error": null
     },
     {
@@ -285,7 +285,7 @@
       "sample_rate": 250000,
       "seconds_read": 5.0,
       "bytes_fetched": 3145728,
-      "wall_s": 5.75,
+      "wall_s": 6.875,
       "error": null
     },
     {
@@ -295,7 +295,7 @@
       "sample_rate": 250000,
       "seconds_read": 5.0,
       "bytes_fetched": 2621440,
-      "wall_s": 4.817,
+      "wall_s": 5.648,
       "error": null
     },
     {
@@ -305,7 +305,7 @@
       "sample_rate": 250000,
       "seconds_read": 5.0,
       "bytes_fetched": 3145728,
-      "wall_s": 6.042,
+      "wall_s": 6.615,
       "error": null
     },
     {
@@ -315,7 +315,7 @@
       "sample_rate": 24000,
       "seconds_read": 5.0,
       "bytes_fetched": 786432,
-      "wall_s": 1.469,
+      "wall_s": 1.789,
       "error": null
     },
     {
@@ -325,7 +325,7 @@
       "sample_rate": 24000,
       "seconds_read": 5.0,
       "bytes_fetched": 786432,
-      "wall_s": 1.544,
+      "wall_s": 1.761,
       "error": null
     },
     {
@@ -335,12 +335,12 @@
       "sample_rate": 48000,
       "seconds_read": 5.0,
       "bytes_fetched": 1835008,
-      "wall_s": 3.459,
+      "wall_s": 4.082,
       "error": null
     }
   ],
   "reads_ok": 30,
   "reads_failed": 0,
-  "median_wall_s": 2.9935,
+  "median_wall_s": 3.2825,
   "median_bytes_fetched": 1572864.0
 }
