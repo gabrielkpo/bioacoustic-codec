@@ -48,7 +48,7 @@ def train_segments(
     d["cell"] = np.floor(d["FileBeginSec"] / segment_s).astype(int)
     d["kw"] = label_column(d).str.startswith("KW_")
     keys = ["Dataset", "Provider", "Object", "ObjectSize"]
-    cells = d.groupby([*keys, "cell"], as_index=False)["kw"].any()
+    cells: pd.DataFrame = d.groupby([*keys, "cell"], as_index=False).agg(kw=("kw", "any"))
     last = cells.groupby("Object")["cell"].transform("max")
 
     kw = cells[cells["kw"]]

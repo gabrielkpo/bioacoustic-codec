@@ -1,7 +1,7 @@
 {
   "run": "build_train_segments",
-  "date": "2026-11-26T11:16:56+00:00",
-  "code_commit": "e6981b92e3d090d04ba6976d416c845e88934b0b",
+  "date": "2026-11-26T11:17:44+00:00",
+  "code_commit": "68f9ce8265d16c9771c0d473d6fccd8ff3fa393f",
   "seed": 0,
   "segment_s": 10.0,
   "cap_other_per_site": 1800,
