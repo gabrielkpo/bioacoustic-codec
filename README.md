@@ -1,31 +1,80 @@
 # bioacoustic-codec
 
-A neural audio codec fine-tuned for underwater bioacoustics, starting with killer whale (orca) vocalizations.
+A neural audio codec fine-tuned for underwater bioacoustics, starting with killer whale (orca) vocalizations, with a first codebook distilled from a bioacoustic encoder instead of a speech model.
 
-> **Status:** framing done, no code yet. Expect breaking changes.
+> **Status:** step 0 of 3 (protocol drafted, no code yet). Expect breaking changes. See [Roadmap](#status--roadmap).
 
 ## Why
 
-Recent speech models no longer work on raw audio but on discrete tokens produced by a neural audio codec. These codecs are trained on human speech only, and speech codecs are known to degrade animal sounds. This project adapts the codec itself to bioacoustics instead of only measuring what it loses.
+Recent speech models (Moshi, and most speech LLMs) no longer work on raw audio: they work on discrete tokens produced by a neural audio codec such as Mimi or DAC. These codecs are trained on human speech only, and speech codecs are known to degrade animal sounds, especially high-frequency calls. Prior work probes speech encoders on animal sounds, or models whale tokens with the codec kept frozen. This project asks a different question: **can we adapt the codec itself so that its tokens keep what matters in a non-human signal?**
 
-## Plan
+## How it works
+
+```mermaid
+flowchart LR
+    A[NOAA DCLDE 2027<br/>killer whale corpus<br/>public bucket] -->|partial reads| B[Clip extraction<br/>resample, split by deployment]
+    B -->|unlabelled audio| C[DAC fine-tuning]
+    T[AVES<br/>bioacoustic teacher] -->|distillation target| C
+    C --> D[Fine-tuned codec]
+    B -->|annotated calls| E[Evaluation]
+    M[Mimi, DAC<br/>off-the-shelf] --> E
+    D --> E
+    E --> F[Reconstruction metrics<br/>per-level probes<br/>ecotype, species]
+```
+
+Technical choices and trade-offs:
+
+- **DAC as the base codec** rather than Mimi, because DAC publishes its full training code and MIT weights; Mimi is kept as a reference since its codec training code is not public.
+- **Semantic distillation from a bioacoustic encoder** (AVES), mirroring how Mimi distills its first codebook from WavLM. AVES gives frame-level features, which a clip-level encoder such as Perch 2.0 does not.
+- **Unlabelled audio for training, labelled calls for evaluation only.** The codec needs no labels, so most of the corpus is usable; the annotated calls are kept for measurement.
+- **Partial reads instead of a full download.** The corpus is 1.62 TB; only the needed segments are read and resampled.
+- **Equal bitrate comparisons**, so a gain cannot come from spending more bits.
+
+## Status / Roadmap
 
 | Step | Content | State |
 |---|---|---|
-| 1 | Measure what off-the-shelf Mimi and DAC lose on annotated orca calls (reconstruction, per-level probing of ecotype and species) | planned |
-| 2 | Fine-tune DAC on unlabelled orca audio, without and with a first codebook distilled from a bioacoustic encoder (AVES), at equal bitrate | planned |
-| 3 | Release the fine-tuned codec and a short research note | planned |
+| 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | in progress |
+| 1 | Baseline: what off-the-shelf Mimi and DAC lose on annotated orca calls (reconstruction, per-level probing) | planned |
+| 2 | Fine-tuned DAC, without and with an AVES-distilled first codebook, at equal bitrate; speech degradation control | planned |
+| 3 | Release of the fine-tuned codec and a short research note | planned |
 
-The evaluation protocol will be frozen in `docs/PROTOCOL.md` before the first measurement.
+## Evaluation plan
+
+Written before any measurement; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+- **Reconstruction:** spectral and waveform distances on held-out orca calls, reported overall and above 10 kHz.
+- **Information kept per codebook level:** linear and attentive probes for ecotype (5 classes) and species, with bootstrap intervals over held-out deployments.
+- **Speech control:** reconstruction quality on a small speech set, before and after fine-tuning.
+- **Success criterion:** the distilled codec beats off-the-shelf DAC at equal bitrate on ecotype probing from the first codebook, without a large speech degradation. A null or negative result is reported as such.
 
 ## Data
 
-NOAA DCLDE 2027 killer whale corpus (public, CC-BY 4.0; Palmer et al., 2025, *Scientific Data*, doi:10.1038/s41597-025-05281-5). Audio is read in place and never committed: the repository only holds code and clip lists.
+NOAA DCLDE 2027 killer whale corpus: about 1,066 h of audio, 32 deployments, 10 data providers, 16 to 256 kHz, with call-level annotations including ecotype. Licence: CC-BY 4.0 (licence file in the public bucket). Cite: Palmer et al., 2025, *Scientific Data*, [doi:10.1038/s41597-025-05281-5](https://doi.org/10.1038/s41597-025-05281-5).
+
+Audio is read in place and never committed. The repository holds code, clip lists and split definitions only.
 
 ## Limitations
 
-This is a representation-learning study, not a decoding of orca communication and not an operational detector.
+- This is a representation-learning study. It does not decode orca communication and is not an operational detector.
+- The corpus is mostly from the North-East Pacific; results may not transfer to other regions or species.
+- Codecs run at 24 to 44.1 kHz while some calls and clicks go higher; part of the signal is out of band by design.
+- Compute is a single rented GPU, so the codec is fine-tuned, not trained from scratch.
 
 ## Development
 
-Conventional Commits, one pull request per change, `pre-commit install` after cloning.
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync --locked
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest
+```
+
+CI runs exactly these commands. Conventional Commits, one pull request per change, `pre-commit install` after cloning.
+
+## License
+
+To be added before the repository is made public. Data credits: NOAA and the DCLDE 2027 data providers.
