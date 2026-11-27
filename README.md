@@ -106,7 +106,7 @@ Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync --locked
 uv run pytest
-curl -sSfo data/Annotations.csv https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2027/dclde_2027_killer_whales/Annotations.csv
+curl -sSf --create-dirs -o data/Annotations.csv https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2027/dclde_2027_killer_whales/Annotations.csv
 uv run python -m bioacoustic_codec.data.extract --clips splits/eval_clips.csv --out data/clips --limit 50
 ```
 
