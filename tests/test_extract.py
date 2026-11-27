@@ -141,3 +141,24 @@ def test_empty_read_is_recorded_not_raised(tmp_path: Path) -> None:
     assert not (tmp_path / out["path"]).exists()  # an empty FLAC file cannot be read back
     again = ex.extract_one({**row, "duration_s": 1.0}, tmp_path, 48000, reader)
     assert again["status"] == "empty"
+
+
+def test_limit_spreads_over_kinds_of_a_segment_list(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    segments = pd.DataFrame(
+        {
+            "split": ["train"] * 6,
+            "kind": ["kw", "kw", "kw", "context", "context", "other"],
+            "Object": [f"a/audio/s{i}.wav" for i in range(6)],
+            "ObjectSize": [10] * 6,
+            "start_s": [0.0] * 6,
+            "duration_s": [0.5] * 6,
+        }
+    )
+    csv = tmp_path / "segments.csv"
+    segments.to_csv(csv, index=False)
+    monkeypatch.setattr(ex, "read_segment", _reader)
+    assert ex.main(["--clips", str(csv), "--out", str(tmp_path / "o"), "--limit", "3"]) == 0
+    written = pd.read_csv(tmp_path / "o" / "manifest.csv")
+    assert sorted(written["kind"]) == ["context", "kw", "other"]

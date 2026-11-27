@@ -16,9 +16,9 @@ from typing import Any
 import pandas as pd
 
 from bioacoustic_codec.data.annotations import attach_objects, index_audio_objects, load_annotations
-from bioacoustic_codec.data.probe import _commit
 from bioacoustic_codec.data.remote import list_objects
 from bioacoustic_codec.data.splits import SplitTargets, eval_clips, label_column, search_site_split
+from bioacoustic_codec.provenance import code_commit
 
 
 def build(
@@ -42,7 +42,7 @@ def build(
     summary = {
         "run": "build_splits",
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
-        "code_commit": _commit(),
+        "code_commit": code_commit(),
         "seed": targets.seed,
         "targets": {"val": targets.val, "test": targets.test, "trials": targets.trials},
         "cap_per_label_site": cap,

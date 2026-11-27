@@ -4,8 +4,8 @@ Usage: python -m bioacoustic_codec.data.segments --annotations data/Annotations.
 Writes splits/train_segments.csv.gz and results/train_segments_summary.json.
 
 File lengths are not known without reading every header, so segments are placed on
-a fixed grid and only where an annotation says there is sound: every grid cell that
-holds a killer whale annotation, the cells next to it, and a capped number of cells
+a fixed grid and only where an annotation says there is sound: every grid cell in which
+a killer whale annotation starts, the cells next to it, and a capped number of cells
 holding other annotations (humpback, abiotic, undetermined) per site. Labels are
 used only to place the segments; the codec never sees them.
 """
@@ -23,9 +23,9 @@ import numpy as np
 import pandas as pd
 
 from bioacoustic_codec.data.annotations import attach_objects, index_audio_objects, load_annotations
-from bioacoustic_codec.data.probe import _commit
 from bioacoustic_codec.data.remote import list_objects
 from bioacoustic_codec.data.splits import label_column
+from bioacoustic_codec.provenance import code_commit
 
 COLUMNS = ["split", "kind", "Dataset", "Provider", "Object", "ObjectSize", "start_s", "duration_s"]
 
@@ -40,7 +40,7 @@ def train_segments(
 ) -> pd.DataFrame:
     """Grid cells of train-site files to extract, one row per cell.
 
-    ``kind`` is ``kw`` (cell with a killer whale annotation), ``context`` (within
+    ``kind`` is ``kw`` (cell in which a killer whale annotation starts), ``context`` (within
     ``neighbours`` cells of one, inside the annotated span of the file) or ``other``.
     """
     d = df.dropna(subset=["Object"]).copy()
@@ -98,7 +98,7 @@ def build(
     summary = {
         "run": "build_train_segments",
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
-        "code_commit": _commit(),
+        "code_commit": code_commit(),
         "seed": seed,
         "segment_s": segment_s,
         "cap_other_per_site": cap,

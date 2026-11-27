@@ -104,3 +104,12 @@ def test_empty_input() -> None:
     ):
         with pytest.raises(ValueError, match="empty"):
             fn(np.array([]))
+
+
+def test_saturation_on_both_asymmetric_rails_is_fully_counted() -> None:
+    x = np.round(_noise(level=0.5) * 32767) / 32767
+    clipped = np.clip(x, -32768 / 32767, 1.0)
+    clipped[clipped >= 0.3] = 1.0  # positive rail
+    clipped[clipped <= -0.3] = -32768 / 32767  # negative rail, one step further out
+    on_rails = np.count_nonzero(clipped == 1.0) + np.count_nonzero(clipped == -32768 / 32767)
+    assert saturated_fraction(clipped) == pytest.approx(on_rails / clipped.size)
