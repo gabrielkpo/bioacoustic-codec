@@ -258,8 +258,21 @@ def drain(limit):
 
 
 t0 = time.time()
+
+
+def prepared(pool):
+    """Clips prepared by the workers, at most ``BATCH`` ahead of the GPU loop.
+
+    ``Pool.imap`` lets the workers run ahead without limit; their results (waves at three
+    rates for up to three variants) then pile up in memory faster than the GPU uses them.
+    """
+    for begin in range(0, len(rows), BATCH):
+        yield from pool.map(prepare, rows[begin : begin + BATCH], chunksize=4)
+
+
+BATCH = 48
 with torch.inference_mode(), get_context("fork").Pool(3) as workers:
-    for done, item in enumerate(workers.imap(prepare, rows, chunksize=8)):
+    for done, item in enumerate(prepared(workers)):
         if not item["ok"]:
             continue
         i, clip_s, call, ann = item["index"], item["clip_s"], item["call"], item["annotated"]
