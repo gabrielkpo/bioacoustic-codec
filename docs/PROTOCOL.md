@@ -91,7 +91,7 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 
 ### 5.4 Uncertainty
 
-- 95 % intervals by bootstrap over recording files, stratified by label, 2,000 resamples. Site-level bootstrap is not possible with three ecotypes on a single test site; intervals therefore describe variation between recordings, not between sites.
+- 95 % intervals by bootstrap over recording files, stratified by label, 1,000 resamples (2,000 were planned; every run so far used 1,000). Site-level bootstrap is not possible with three ecotypes on a single test site; intervals therefore describe variation between recordings, not between sites.
 - Differences between two systems use a paired bootstrap (same resampled clips).
 - Trained probes: mean over 3 seeds. Fine-tuned codecs: one training seed each (budget); this is a stated limit, and a second seed is the first item of section 9.
 
@@ -178,3 +178,4 @@ Every reported number comes from a versioned run record written by the code, nev
 - Version 1.2, 2026-11-26, before stage 1: frames are summarised over the annotated call for the main measure instead of over the whole clip (kept as secondary), and a background-only control is added. Reason: with a mean over 5 s, most of the vector describes the background, which carries the signature of the site in the band of the calls; a gain could then come from the site and not from the call. Short calls get a window widened to 0.5 s, so that the system with the lowest frame rate (12.5 frames per second) averages at least 6 frames. No representation or codec had been measured.
 - Version 1.3, 2026-11-27, after stage 1 and before any codec was measured: cut-off moved from 500 to 200 Hz by the rule written in version 1.1 (humpback whale AUC with A lower by 0.035 at 500 Hz); the level stays at -45 dB, which the study rule also gives at 200 Hz (3.6 % of clips limited by the ceiling). The *background* summary is dropped and replaced by a call-removed control, because frames of a model with context cannot be sorted into call and background after encoding. Chance is given over 20 shuffles. A within-site score is added. Reconstruction bands start at 200 Hz. Two limits added (intervals, validation sites).
 - Version 1.3 (correction, 2026-11-27): the shared locations and recorders between splits are documented and a control without those units is added; the level effect at 200 Hz is stated with its interval; the budget is described without amounts. No rule of measurement changed.
+- Version 1.3 (correction, 2026-11-27): the number of bootstrap resamples is stated as used (1,000), not as planned (2,000).

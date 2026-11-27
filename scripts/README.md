@@ -8,6 +8,7 @@ One-off scripts that produced the run records in [`results/`](../results/). They
 |---|---|---|
 | `explore_signal.py` | Signal exploration on a train-site sample (spectrograms, SNR, site backgrounds) | `docs/figures/signal_*.png`, `results/signal_exploration.json` |
 | `plot_preprocessing_study.py` | Figures of the preprocessing study | `docs/figures/preprocessing_*.png` |
+| `summarise_extraction.py` | Run record of an extraction, from its manifests | `results/*_extraction_summary.json` |
 
 They need the clips extracted locally with `python -m bioacoustic_codec.data.extract` and `uv run --with matplotlib`.
 
@@ -28,3 +29,9 @@ Model weights are downloaded at run time and never committed: AVES is checked ag
 | `kaggle_stage1b.py` | 1, complementary run: chance over 20 shuffles, per-site scores, both cut-offs and levels | `results/stage1b.json` |
 
 Most scripts can be tried locally on a small sample through environment variables (`STUDY_CLIPS`, `STAGE1_CLIPS`, `STAGE1B_CLIPS` pointing to a folder with a `manifest.csv`, and a `*_LIMIT` to cap the number of clips).
+
+## What the records hold, and what they do not
+
+- `code_commit` in a Kaggle record is the commit of the package wheel the run installed. The script itself was committed with the record, often on a later commit; read the script at the commit that added the record.
+- Records written before stage 2b hold the commit, clip counts and settings, but not the SHA-256 of the split files, the model revisions or library versions; the split files are versioned, so the commit identifies them. `results/stage0_roundtrip.json` also carries a `date` and a `note` added by hand when it was committed.
+- Local inputs not produced by a versioned command: `data/objects.json` is the bucket listing (`bioacoustic_codec.data.remote.list_objects()` written as JSON), and `data/signal_sample.csv` is described in [`docs/SIGNAL.md`](../docs/SIGNAL.md) (section Reproduce).
