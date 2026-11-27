@@ -27,7 +27,10 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import get_context
+from pathlib import Path
 
+DAC_VERSION = "1.0.0"
+MIMI_REVISION = "89091b3e466eb6a9d11e537bf26b144f194978f7"
 LOCAL = os.environ.get("STAGE2_CLIPS")
 OUT = os.environ.get("STAGE2_OUT", "/kaggle/working")
 LIMIT = int(os.environ.get("STAGE2_LIMIT", "0"))
@@ -35,7 +38,15 @@ if not LOCAL:
     src = os.path.dirname(glob.glob("/kaggle/input/**/COMMIT", recursive=True)[0])
     wheel = glob.glob(f"{src}/*.whl")[0]
     subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", "-q", wheel, "descript-audio-codec"]
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "-q",
+            wheel,
+            f"descript-audio-codec=={DAC_VERSION}",
+        ]
     )
 
 import dac
@@ -62,6 +73,7 @@ from bioacoustic_codec.eval.probing import (
     paired_difference,
 )
 from bioacoustic_codec.eval.reconstruction import reconstruction_scores
+from bioacoustic_codec.fetch import download_verified, sha256_file
 from bioacoustic_codec.signal.analysis import event_windows
 from bioacoustic_codec.signal.preprocess import PreprocessConfig, preprocess
 
@@ -75,6 +87,10 @@ VARIANTS = {
 }
 SPEECH = PreprocessConfig(level="rms", target_db=-25)
 AVES_URL = "https://storage.googleapis.com/esp-public-files/ported_aves/aves-base-bio.torchaudio"
+AVES_SHA256 = {
+    "pt": "7a7dfaff2ea0b617cae1d82d7831e766be2a9ac00e37962a26f0a1b285be2530",
+    "config": "5c6ad4a9469bfa0f4ca705eed0cb814241048546833cbd291a32a6082ed96dc9",
+}
 AVES_LAYER = 12
 LIBRISPEECH_URL = "https://www.openslr.org/resources/12/test-clean.tar.gz"
 ECOTYPES = ("KW_NRKW", "KW_OKW", "KW_SAR", "KW_SRKW", "KW_TKW")
@@ -159,19 +175,18 @@ def prepare(row):
 
 
 def load_aves(device):
-    for suffix in (".pt", ".model_config.json"):
-        target = os.path.join(OUT, "aves" + suffix)
-        if not os.path.exists(target):
-            urllib.request.urlretrieve(AVES_URL + suffix, target)  # noqa: S310 (fixed https URL)
-    config = json.load(open(os.path.join(OUT, "aves.model_config.json")))
+    """AVES (bio, TorchAudio port), with both files checked against their SHA-256."""
+    weights = download_verified(AVES_URL + ".pt", Path(OUT) / "aves.pt", AVES_SHA256["pt"])
+    config_path = Path(OUT) / "aves.model_config.json"
+    download_verified(AVES_URL + ".model_config.json", config_path, AVES_SHA256["config"])
+    config = json.loads(config_path.read_text())
     model = torchaudio.models.wav2vec2_model(**config, aux_num_out=None)
-    weights = torch.load(os.path.join(OUT, "aves.pt"), map_location="cpu", weights_only=True)
-    model.load_state_dict(weights)
+    model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
     return model.to(device).eval()
 
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
-mimi = MimiModel.from_pretrained("kyutai/mimi").to(device).eval()
+mimi = MimiModel.from_pretrained("kyutai/mimi", revision=MIMI_REVISION).to(device).eval()
 dac_model = dac.DAC.load(dac.utils.download(model_type="44khz")).to(device).eval()
 aves = load_aves(device)
 checks = {"dac_sum_matches_encoder": [], "mimi_frames_per_second": [], "dac_frames_per_second": []}
@@ -459,6 +474,15 @@ record = {
     },
     "preprocessing": {k: (None if v is None else v.ident) for k, v in VARIANTS.items()},
     "limit_per_split_label": LIMIT,
+    "provenance": {
+        "clip_list_sha256": None if LOCAL else sha256_file(Path(src) / "eval_clips.csv"),
+        "manifest_sha256": sha256_file(Path(man_path)),
+        "mimi_revision": MIMI_REVISION,
+        "dac_version": DAC_VERSION,
+        "aves_sha256": AVES_SHA256["pt"],
+        "torch": torch.__version__,
+        "transformers": __import__("transformers").__version__,
+    },
     "checks": {k: [round(v, 4) for v in vals] for k, vals in checks.items()},
     "scores": {
         "/".join(key) + "/" + task: None if r is None else summary(r)
