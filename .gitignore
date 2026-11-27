@@ -31,3 +31,9 @@ build/
 # Notebooks and OS
 .ipynb_checkpoints/
 .DS_Store
+
+# Local tooling and run artefacts
+.claude/
+.vibe-wise/
+*.npz
+*.whl

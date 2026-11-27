@@ -9,6 +9,7 @@ One-off scripts that produced the run records in [`results/`](../results/). They
 | `explore_signal.py` | Signal exploration on a train-site sample (spectrograms, SNR, site backgrounds) | `docs/figures/signal_*.png`, `results/signal_exploration.json` |
 | `plot_preprocessing_study.py` | Figures of the preprocessing study | `docs/figures/preprocessing_*.png` |
 | `summarise_extraction.py` | Run record of an extraction, from its manifests | `results/*_extraction_summary.json` |
+| `check_repo_data.py` | Checks run in CI: splits without shared sites, clip lists matching their records, run records well formed | (none) |
 
 They need the clips extracted locally with `python -m bioacoustic_codec.data.extract` and `uv run --with matplotlib`.
 
