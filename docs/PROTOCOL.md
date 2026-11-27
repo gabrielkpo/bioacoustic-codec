@@ -69,7 +69,7 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 
 ### 5.2 Probing
 
-- **Features.** Every system gives a sequence of frames. For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*. Reported for *k* = 1 (main), 2, 4 and all. For A: the layer chosen in stage 1. For S: log-mel bands from 200 Hz, 50 frames per second.
+- **Features.** Every system gives a sequence of frames. For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*. Reported for *k* = 1 (main), 2, 4 and all. Secondary, from stage 2b on: the continuous encoder output before quantisation, so that information lost by the encoder can be told apart from information lost by the quantisation (high before and low after points to the quantisation, low on both to the encoder). It tests no hypothesis. For A: the layer chosen in stage 1. For S: log-mel bands from 200 Hz, 50 frames per second.
 - **Summary over time.** A clip lasts 5 s and its call often well under a second, so where frames are averaged decides what a probe measures. Two summaries, identical for every system:
   - *call* (main measure): mean of the frames whose centre falls inside the annotated call the clip was built around. A call shorter than 0.5 s gets a window widened to 0.5 s around its centre, kept inside the clip; no clip is dropped for being short.
   - *clip* (secondary): mean of all frames.
@@ -182,3 +182,4 @@ Every reported number comes from a versioned run record written by the code, nev
 - Version 1.3 (correction, 2026-11-27): the shared locations and recorders between splits are documented and a control without those units is added; the level effect at 200 Hz is stated with its interval; the budget is described without amounts. No rule of measurement changed.
 - Version 1.3 (correction, 2026-11-27): the number of bootstrap resamples is stated as used (1,000), not as planned (2,000).
 - Version 1.3 (addition, 2026-11-27, before stage 2b): a baseline built on the teacher's own tokens is named in section 9 as not measured. No rule of measurement changed.
+- Version 1.3 (addition, 2026-11-27, before stage 2b): the continuous encoder output before quantisation is probed as a secondary feature from stage 2b on, on val and test sites. No hypothesis or threshold changed.
