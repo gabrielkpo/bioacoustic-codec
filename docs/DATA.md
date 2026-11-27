@@ -8,9 +8,9 @@
 | Location | public bucket `gs://noaa-passive-bioacoustic/dclde/2027/dclde_2027_killer_whales/`, read over HTTPS, no account needed |
 | Licence | CC-BY 4.0 (licence file in the bucket) |
 | Citation | Palmer et al., 2025, *Scientific Data*, [doi:10.1038/s41597-025-05281-5](https://doi.org/10.1038/s41597-025-05281-5) |
-| Size | 13,419 objects, about 1.62 TB; 13,091 audio files (FLAC and WAV), 10 provider folders |
+| Size | 13,419 objects, about 1.62 TB; 13,091 audio files (FLAC and WAV) in 9 provider folders; 10 providers in the annotations |
 
-Nothing from the corpus is committed. Only code, clip lists, split definitions and small run records are versioned.
+No audio from the corpus is committed. The repository holds code, run records, and data derived from the corpus annotations and audio: clip and segment lists, the site assignment, and figures. Those derived files are under the corpus licence, CC-BY 4.0, not under the MIT licence of the code; cite Palmer et al., 2025 when reusing them.
 
 ## Annotations (`Annotations.csv`, 50 MB)
 
@@ -27,7 +27,7 @@ Counts are produced by `bioacoustic_codec.data.annotations.summarize` and stored
 | Median annotation length | 0.55 s |
 | Sample rates seen | 16 kHz to 256 kHz depending on provider |
 
-## Partial reads (milestone M1)
+## Partial reads
 
 `python -m bioacoustic_codec.data.probe` reads 5 s around annotated calls in 3 random files per provider, using HTTP range requests (`RangeFile`) instead of downloading files:
 
@@ -36,7 +36,7 @@ Counts are produced by `bioacoustic_codec.data.annotations.summarize` and stored
 
 The run record with every read (provider, sample rate, bytes transferred, wall time) is in [`results/data_access_probe.json`](../results/data_access_probe.json). In short, reads succeed for all ten providers, including a 45 GiB file, and a 5 s extract transfers a few MiB at most, so a full download is never needed.
 
-## Constraints found for the split (milestone M2)
+## Constraints found for the split
 
 The split is by site, never by clip or file. The annotations make this harder for some ecotypes:
 
@@ -48,9 +48,9 @@ The split is by site, never by clip or file. The annotations make this harder fo
 | NRKW | 3 |
 | SAR | 2 |
 
-SAR calls come from only two sites, both from one provider, and those sites contain no other ecotype. Ecotype and site are therefore confounded for SAR: a probe could recognise the site rather than the population. M2 must decide how to handle this (for example a leave-one-site-out evaluation for SAR, or reporting ecotype results with and without SAR), and the choice is frozen in `PROTOCOL.md` before any measurement.
+SAR calls come from only two sites, both from one provider, and those sites contain no other ecotype. Ecotype and site are therefore confounded for SAR: a probe could recognise the site rather than the population. The protocol reports ecotype results with and without SAR.
 
-## Split and evaluation clips (milestone M2)
+## Split and evaluation clips
 
 `python -m bioacoustic_codec.data.build_splits` assigns each site to train, val or test by a seeded random search (seed 0), then lists evaluation clips. Outputs, all versioned: [`splits/sites.json`](../splits/sites.json), [`splits/eval_clips.csv`](../splits/eval_clips.csv), [`results/splits_summary.json`](../results/splits_summary.json).
 
@@ -59,7 +59,7 @@ Rules:
 - **Unit:** the site. Every annotation of a site goes to one split.
 - **Hard constraint:** an ecotype seen at 2 sites appears in train and test; an ecotype seen at 3 sites or more appears in train, val and test.
 - **Target:** about 15 % (val) and 20 % (test) of ecotype-labelled killer whale calls, and each ecotype's val and test shares close to those targets.
-- **Clips:** 5 s centred on an annotation, at most 400 per (label, site), no two clips of the same file closer than 5 s. Killer whale calls without ecotype are excluded.
+- **Clips:** 5 s centred on an annotation, at most 400 per (label, site), no two clip centres of the same file closer than 5 s. Killer whale calls without ecotype are excluded.
 
 Result: 21 train, 4 val and 7 test sites; 17,736 clips.
 
@@ -79,6 +79,18 @@ Known weaknesses, to report with every result:
 - NRKW, OKW and SAR are each tested on a **single site**; their test scores carry a site effect that cannot be separated.
 - SAR has no validation site (only two sites exist) and its two sites come from one provider and contain no other ecotype. Ecotype results are reported with and without SAR.
 - "Undetermined biological" has only 17 test clips; species results report it separately and are not averaged with it.
+- **The unit is the `Dataset` column, not always a distinct place or instrument.** Some validation and test units were recorded at the same location as a train unit, or with the same recorder, at another time. No recording file is in two splits, but the background and the instrument of these units are not new to a probe:
+
+| Validation or test unit | Shares with a train unit |
+|---|---|
+| StrGeoN2 (test) | the recording location of StrGeoN1 (same provider folder) |
+| StrGeoS1 (validation) | the recording location of StrGeoS2 |
+| KB_67383303 (test) | the location KB of KB_5354 |
+| KB_67424266 (test) | the location KB of KB_5354, and the recorder 67424266 of HE_67424266 and RB_67424266 |
+| RB_335826997 (test) | the location RB of RB_67424266 |
+
+  These units hold 500 of the 2,846 test clips (StrGeoN2 144, KB_67383303 149, KB_67424266 199, RB_335826997 8) and the 344 validation clips of StrGeoS1. Grouping them would have merged the two SAR units into one group, leaving SAR untestable; the split was kept and the main results are also reported without these units (protocol, section 5.3).
+- 34 pairs of evaluation clips overlap within a file: clips of annotations closer than 2.5 s to the start of a file are shifted to start at 0 s after their centres were spaced, so they can overlap the next clip. They stay within one split.
 
 ## Clip extraction
 
@@ -88,11 +100,11 @@ On an 80-clip sample (10 per label), every clip was written; 16 parallel reads t
 
 Clips recorded below 48 kHz (16 kHz and 24 kHz providers) are upsampled and hold no content above their original Nyquist frequency. The manifest keeps the source rate so that band-limited metrics (for example above 10 kHz) only use clips whose source rate covers the band.
 
-Files are written in 24 bits because some sources are 24-bit recordings so quiet that a 16-bit copy keeps only a few quantisation steps (found during the signal exploration, see [SIGNAL.md](SIGNAL.md)). The runs below were made with the earlier 16-bit output and are being redone; the counts and source rates do not depend on the bit depth.
+Files are written in 24 bits because some sources are 24-bit recordings so quiet that a 16-bit copy keeps only a few quantisation steps (found during the signal exploration, see [SIGNAL.md](SIGNAL.md)). The counts below come from the first, 16-bit run; the counts and source rates do not depend on the bit depth, and the 24-bit run wrote the same clips (see the extraction records).
 
 Full run on the evaluation list: all 17,736 clips written, 32.4 GB transferred. A first run left two clips on connection errors; the second run adds a retry pass. 5,025 clips come from recordings at 20 kHz or below and 1,436 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
 
-## Training segments (milestone M2)
+## Training segments
 
 `python -m bioacoustic_codec.data.segments` lists the audio used to fine-tune the codec, from train sites only. Outputs: [`splits/train_segments.csv.gz`](../splits/train_segments.csv.gz) and [`results/train_segments_summary.json`](../results/train_segments_summary.json).
 

@@ -1,7 +1,8 @@
 """Site-level split and clip lists.
 
 The split unit is the site (``Dataset`` column): every clip of a site goes to the
-same split, so no recording session is shared between training and test.
+same split, so no recording file is shared between training and test. Some units share
+a recording location or a recorder with another unit; ``docs/DATA.md`` lists them.
 """
 
 from __future__ import annotations

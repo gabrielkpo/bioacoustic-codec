@@ -9,7 +9,7 @@ Adapting a neural audio codec to killer whale (orca) hydrophone audio, with a fi
 
 ## Why
 
-Recent speech models (Moshi, and most speech LLMs) no longer work on raw audio: they work on discrete tokens produced by a neural audio codec such as Mimi or DAC. These codecs are trained on human speech only, and speech codecs are known to degrade animal sounds, especially high-frequency calls. Prior work probes speech encoders on animal sounds, or models whale tokens with the codec kept frozen. This project asks a different question: **can we adapt the codec itself so that its tokens keep what matters in a non-human signal?**
+Recent speech models (Moshi, and most speech LLMs) no longer work on raw audio: they work on discrete tokens produced by a neural audio codec such as Mimi or DAC. These codecs are trained on speech (Mimi) or on speech, music and everyday sounds (DAC), and speech codecs are known to degrade animal sounds, especially high-frequency calls. Prior work probes speech encoders on animal sounds, or models whale tokens with the codec kept frozen. This project asks a different question: **can we adapt the codec itself so that its tokens keep what matters in a non-human signal?**
 
 ## How it works
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Results so far
 
-Stage 1 asks whether the task is learnable across sites before any codec is measured: a linear probe reads a log-mel spectrogram (floor) and AVES, the bioacoustic encoder used as teacher (ceiling). Validation sites only, preprocessing of the current protocol (200 Hz high-pass); macro one-vs-rest AUC with 95 % bootstrap intervals over recordings; chance is the range of 20 probes trained on shuffled labels.
+Stage 1 asks whether the task is learnable across sites before any codec is measured: a linear probe reads a log-mel spectrogram (floor) and AVES, the bioacoustic encoder used as teacher (ceiling). Validation sites only (selection-biased: probe strengths and the AVES layer are chosen on them), preprocessing of the current protocol (200 Hz high-pass); macro one-vs-rest AUC with 95 % bootstrap intervals over recordings; chance is the range of 20 probes trained on shuffled labels.
 
 | Representation | Ecotype (5 classes) | Species (3 classes) |
 |---|---|---|
@@ -76,7 +76,7 @@ Stages follow the [protocol](docs/PROTOCOL.md) (section 8); each one has a gate 
 
 ## Evaluation plan
 
-Written before any measurement; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
+Written before the first measurement and revised after stage 1 by logged amendments, before any codec was scored; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 - **Preprocessing:** offset removal, 200 Hz zero-phase high-pass and a level step, identical for every site and system, with settings chosen on train sites ([docs/SIGNAL.md](docs/SIGNAL.md)).
 - **Staged:** the stages of the roadmap above, each with a gate; test sites are scored once, at the end.
@@ -87,7 +87,7 @@ Written before any measurement; the full protocol is in [docs/PROTOCOL.md](docs/
 
 ## Data
 
-NOAA DCLDE 2027 killer whale corpus: about 1,066 h of audio, 32 deployments, 10 data providers, 16 to 256 kHz, with call-level annotations including ecotype. Licence: CC-BY 4.0 (licence file in the public bucket). Cite: Palmer et al., 2025, *Scientific Data*, [doi:10.1038/s41597-025-05281-5](https://doi.org/10.1038/s41597-025-05281-5).
+NOAA DCLDE 2027 killer whale corpus: about 1,066 h of audio according to its paper, 32 sites and 10 data providers in its annotations, 16 to 256 kHz, with call-level annotations including ecotype. Licence: CC-BY 4.0 (licence file in the public bucket). Cite: Palmer et al., 2025, *Scientific Data*, [doi:10.1038/s41597-025-05281-5](https://doi.org/10.1038/s41597-025-05281-5).
 
 Audio is read in place over HTTP range requests and never committed; the repository holds code, clip lists, split definitions and run records. Details: [docs/DATA.md](docs/DATA.md) and [docs/SIGNAL.md](docs/SIGNAL.md).
 
@@ -98,6 +98,7 @@ Audio is read in place over HTTP range requests and never committed; the reposit
 - Codecs run at 24 to 44.1 kHz while some calls and clicks go higher; part of the signal is out of band by design.
 - Compute is free and small rented GPUs, so the codec is fine-tuned, not trained from scratch, with one training seed per variant.
 - Three ecotypes are tested on a single site each, and confidence intervals are taken over recordings, not sites: they understate the uncertainty.
+- Split units are the corpus `Dataset` values; five validation and test units share a recording location or a recorder with a train unit. Results are also given without them ([docs/DATA.md](docs/DATA.md)).
 
 ## Run it
 
@@ -138,7 +139,7 @@ CI runs these commands (`mypy` checks `src/` and `tests/`; scripts are linted, n
 
 ## License
 
-Code: [MIT](LICENSE).
+Code: [MIT](LICENSE). Files derived from the corpus (clip and segment lists in `splits/`, figures in `docs/figures/` made from its audio) are under the corpus licence, CC-BY 4.0.
 
 Data and models used, not redistributed here:
 

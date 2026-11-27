@@ -84,9 +84,10 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 - **Chance:** the same probes with training labels shuffled, over 20 seeds. Chance is reported as the range of those 20 scores, not as a single value: with few sites, one shuffled probe can land far from 0.5.
 - **Site leakage:** a probe predicting the site, trained and scored on a clip-level split inside train sites (the only use of a clip-level split). It says how much site identity each representation carries, which bounds how much of an ecotype score may come from the site.
 - **Within one site:** the main scores are also given inside each site that holds two ecotypes or more. There the background is shared, so the site cannot separate the classes.
+- **Without units that share a location or a recorder with train:** the main test results are also given without StrGeoN2, KB_67383303, KB_67424266 and RB_335826997, and validation results without StrGeoS1 (list and reasons in [DATA.md](DATA.md)).
 - **Call removed:** each system also encodes, on its own, the longest stretch of the clip that is at least 0.2 s away from every annotation, when it lasts 1 s or more; the same probes are scored on the mean of its frames. A score close to that of the *call* summary means the task can be solved without the call. The audio is cut before encoding because several systems compute each frame from the whole input: selecting their frames afterwards does not remove the call (stage 1 showed it for A).
 - **Speech:** reconstruction of the speech set by D0, D1 and D2.
-- **Preprocessing:** checks on validation sites, made before test sites are scored. (a) Cut-off, done at stage 1: the rule was that the cut-off moves from 500 to 200 Hz if the one-vs-rest AUC of humpback whale with A is lower at 500 Hz by 0.03 or more, interval excluding 0; it was lower by 0.035 (interval 0.023 to 0.047), so the cut-off is 200 Hz. (b) Level: reconstruction and first-codebook ecotype probing of M and D0 at -45 dB, at -25 dB and without preprocessing; reported with the baseline. A change of level is made only by a logged amendment, on validation sites. For A, at 200 Hz, the level makes no measurable difference (stage 1).
+- **Preprocessing:** checks on validation sites, made before test sites are scored. (a) Cut-off, done at stage 1: the rule was that the cut-off moves from 500 to 200 Hz if the one-vs-rest AUC of humpback whale with A is lower at 500 Hz by 0.03 or more, interval excluding 0; it was lower by 0.035 (interval 0.023 to 0.047), so the cut-off is 200 Hz. (b) Level: reconstruction and first-codebook ecotype probing of M and D0 at -45 dB, at -25 dB and without preprocessing; reported with the baseline. A change of level is made only by a logged amendment, on validation sites. For A, at 200 Hz, the level changes the ecotype score by 0.007 (interval -0.006 to 0.021) and the species score by 0.007 (interval 0.001 to 0.013): small, though the second interval excludes 0 (stage 1).
 
 ### 5.4 Uncertainty
 
@@ -122,8 +123,8 @@ Outcomes: **supported**, **not supported** (interval excludes the threshold on t
 | 0. Pipeline checks | Metrics give a perfect score on identical signals and degrade with added noise; a codec round trip runs on 80 clips; shuffled-label probes sit at chance; run records are written. No number is reported. | 80-clip sample | free | all checks pass; protocol frozen |
 | 1. Floor and ceiling | Probes on S and A (all AVES layers), chance, site-leakage control, cut-off check of section 5.3 | train, val | free (CPU or free GPU) | on val sites, A beats S and chance on ecotype with intervals apart. Otherwise the cross-site task is not learnable as posed: stop and revise |
 | 2. Off-the-shelf codecs | Level check and call-removed control of section 5.3 on val; then M and D0: reconstruction, probing per codebook, speech control; S and A scored on test | train, val, test | free GPU | H1 has an outcome. If codecs already match A, the question is void: stop and report |
-| 3. Pilot | D1 and D2 trained a few hundred steps on about 10 h: losses decrease, distillation weight chosen, time per step measured | train, val | at most 2 € | projected cost of both full runs is at most 14 €. Otherwise steps or hours are cut equally for D1 and D2 |
-| 4. Fine-tuning | Full D1, then full D2, same settings | train (val for monitoring) | at most 14 € | both runs finish with the planned steps |
+| 3. Pilot | D1 and D2 trained a few hundred steps on about 10 h: losses decrease, distillation weight chosen, time per step measured | train, val | small share of the paid budget | projected cost of both full runs fits the budget. Otherwise steps or hours are cut equally for D1 and D2 |
+| 4. Fine-tuning | Full D1, then full D2, same settings | train (val for monitoring) | most of the paid budget | both runs finish with the planned steps |
 | 5. Final evaluation | D1 and D2 on test sites, once: reconstruction, probing, speech; H2, H3, H4 | test | free GPU | none: outcomes are reported as they are |
 | 6. Extensions | section 9, in order, while budget remains | val, then test | remaining budget | |
 
@@ -140,7 +141,7 @@ Outcomes: **supported**, **not supported** (interval excludes the threshold on t
 
 The gate asked that A beat S and chance on ecotype with intervals apart: A is above both. The revisions are logged as version 1.3.
 
-Total paid budget: 20 €, of which 4 € are a reserve for a failed or interrupted run.
+The paid budget is a small rented-GPU budget, fixed in advance, with a fifth kept as a reserve for a failed or interrupted run; the pilot must show that both full runs fit in it.
 
 ## 9. Extensions, in order
 
@@ -155,7 +156,8 @@ Every reported number comes from a versioned run record written by the code, nev
 
 ## 11. Limits known in advance
 
-- Single-site test for three ecotypes; file-level, not site-level, intervals. Stage 1 showed that these intervals understate the uncertainty: one shuffled-label probe fell outside what they allow. Chance is therefore given as a range over seeds.
+- Single-site test for three ecotypes; file-level, not site-level, intervals.
+- Five validation and test units share a recording location or a recorder with a train unit (list in [DATA.md](DATA.md)); results are also given without them. Validation scores are also selection-biased: probe strengths and the encoder layer are chosen on the same validation sites they are scored on. Stage 1 showed that these intervals understate the uncertainty: one shuffled-label probe fell outside what they allow. Chance is therefore given as a range over seeds.
 - The four validation sites describe the problem poorly: one site holds 58 % of the ecotype clips and two hold a single ecotype. Validation scores serve to make choices, not to state a level of performance.
 - One training seed per fine-tuned codec.
 - AVES was trained on public animal sound collections; an overlap with this corpus cannot be ruled out, which may favour A and D2.
@@ -167,11 +169,12 @@ Every reported number comes from a versioned run record written by the code, nev
 
 ## Change log
 
-- Draft created, not yet frozen.
-- Draft: split unit set to the site (the corpus `Dataset` column), after the inventory showed one deployment per site for the large sites.
-- Draft v0.2: staged plan with gates, one-factor comparisons, bitrate bracketing against Mimi, probe features and controls, file-level bootstrap, distillation design, numeric thresholds, budget per stage.
-- Draft v0.2: training audio set to the 96 h segment list built from annotated regions, instead of a 100 to 200 h target.
+- Draft created, not yet frozen (2026-11-25).
+- Draft (2026-11-26): split unit set to the site (the corpus `Dataset` column), after the inventory showed one deployment per site for the large sites.
+- Draft v0.2 (2026-11-26): staged plan with gates, one-factor comparisons, bitrate bracketing against Mimi, probe features and controls, file-level bootstrap, distillation design, numeric thresholds, budget per stage.
+- Draft v0.2 (2026-11-26): training audio set to the 96 h segment list built from annotated regions, instead of a 100 to 200 h target.
 - Version 1.0, 2026-11-26: frozen after stage 0. Added the stage 0 outcome and the share of band-limited training audio to the known limits.
 - Version 1.1, 2026-11-26, before stage 1: preprocessing added (section 3.1), after the signal exploration showed constant offsets larger than the signal at 13 of 21 train sites, a median of 74 % of the power below 500 Hz, and backgrounds tens of dB apart between sites. Settings chosen on 10,980 train-site clips (`results/preprocessing_study.json`): no measurable killer whale event energy below 500 Hz for the four ecotypes that can be measured; the highest level at which the peak ceiling binds in at most 5 % of clips. Reconstruction bands now start at 500 Hz with the filter applied to both signals; two checks on validation sites added (section 5.3); integrity flags added. No codec had been measured on real audio.
 - Version 1.2, 2026-11-26, before stage 1: frames are summarised over the annotated call for the main measure instead of over the whole clip (kept as secondary), and a background-only control is added. Reason: with a mean over 5 s, most of the vector describes the background, which carries the signature of the site in the band of the calls; a gain could then come from the site and not from the call. Short calls get a window widened to 0.5 s, so that the system with the lowest frame rate (12.5 frames per second) averages at least 6 frames. No representation or codec had been measured.
 - Version 1.3, 2026-11-27, after stage 1 and before any codec was measured: cut-off moved from 500 to 200 Hz by the rule written in version 1.1 (humpback whale AUC with A lower by 0.035 at 500 Hz); the level stays at -45 dB, which the study rule also gives at 200 Hz (3.6 % of clips limited by the ceiling). The *background* summary is dropped and replaced by a call-removed control, because frames of a model with context cannot be sorted into call and background after encoding. Chance is given over 20 shuffles. A within-site score is added. Reconstruction bands start at 200 Hz. Two limits added (intervals, validation sites).
+- Version 1.3 (correction, 2026-11-27): the shared locations and recorders between splits are documented and a control without those units is added; the level effect at 200 Hz is stated with its interval; the budget is described without amounts. No rule of measurement changed.

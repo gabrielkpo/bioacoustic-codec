@@ -106,7 +106,7 @@ The rule gives the **floor reference at -45 dB**. RMS at -45 dB is close, and be
 
 The protocol attached a check to the 500 Hz choice: the species task, measured with the bioacoustic encoder on validation sites, at 500 Hz and at 200 Hz. Humpback whale was recognised less well at 500 Hz (AUC 0.889 against 0.924, a difference of 0.035 with an interval of 0.023 to 0.047), beyond the 0.03 written in advance. The cut-off is therefore **200 Hz**. The encoder also scores the same or better at 200 Hz for ecotype (0.739 against 0.723).
 
-The level rule gives the same setting at 200 Hz: floor reference at -45 dB, with 3.6 % of clips limited by the ceiling and a spread of the background of 0.50 dB within a file and 2.6 dB between sites. What is said above about 500 Hz remains the record of the first choice; the filter keeps the same shape at 200 Hz (differences confined to about 30 ms at each end of a clip).
+The level rule gives the same setting at 200 Hz: floor reference at -45 dB, with 3.6 % of clips limited by the ceiling and a spread of the background of 0.50 dB within a file and 2.6 dB between sites. What is said above about 500 Hz is the record of the first choice, kept as it was run; the filter keeps the same shape at 200 Hz (differences confined to about 30 ms at each end of a clip).
 
 ### How reconstruction is scored after the filter
 
