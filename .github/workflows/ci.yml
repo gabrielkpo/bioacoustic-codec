@@ -67,7 +67,8 @@ jobs:
         run: uv build
 
   dependency-review:
-    if: github.event_name == 'pull_request'
+    # The dependency review API needs the dependency graph, available once the repository is public.
+    if: github.event_name == 'pull_request' && !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

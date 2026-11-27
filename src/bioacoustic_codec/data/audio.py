@@ -95,7 +95,7 @@ def _decode(raw: bytes, layout: WavLayout) -> npt.NDArray[np.float32]:
     else:
         raise ValueError(f"unsupported sample width: {layout.bits}")
     frames = samples.reshape(-1, layout.channels)
-    return frames.mean(axis=1, dtype=np.float32)
+    return np.asarray(frames.mean(axis=1, dtype=np.float32), dtype=np.float32)
 
 
 def read_wav_segment(
