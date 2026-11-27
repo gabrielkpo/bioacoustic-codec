@@ -151,7 +151,7 @@ Total paid budget: 20 €, of which 4 € are a reserve for a failed or interrup
 
 ## 10. Reproducibility
 
-Every reported number comes from a versioned run record written by the code (code commit, split hash, model and revision, number of clips, seeds, date), never copied by hand. Paid runs also record hardware, duration and cost.
+Every reported number comes from a versioned run record written by the code, never copied by hand. Records hold the code commit, the number of clips, the seeds and the date; the split files are versioned in the repository, so the commit identifies them. From stage 2b on, records also hold the SHA-256 of the split files, the model revisions and checksums (Mimi revision, DAC package version, AVES SHA-256) and the versions of the main libraries. Paid runs also record hardware, duration and cost. The scripts that produced the records are listed in [`scripts/README.md`](../scripts/README.md).
 
 ## 11. Limits known in advance
 

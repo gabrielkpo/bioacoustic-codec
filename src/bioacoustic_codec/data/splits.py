@@ -98,18 +98,19 @@ def eval_clips(
     kept: list[int] = []
     taken: dict[str, list[float]] = {}
     per_group: dict[tuple[str, str], int] = {}
-    for idx, row in d.iterrows():
-        key = (str(row["label"]), str(row["Dataset"]))
+    rows = zip(d["label"], d["Dataset"], d["Object"], d["centre"], strict=True)
+    for position, (label, site, obj, centre) in enumerate(rows):
+        key = (str(label), str(site))
         if per_group.get(key, 0) >= cap_per_label_site:
             continue
-        centres = taken.setdefault(str(row["Object"]), [])
-        c = float(row["centre"])
+        centres = taken.setdefault(str(obj), [])
+        c = float(centre)
         if any(abs(c - other) < clip_s for other in centres):
             continue
         centres.append(c)
         per_group[key] = per_group.get(key, 0) + 1
-        kept.append(int(idx))  # type: ignore[call-overload]
-    out = d.loc[kept]
+        kept.append(position)
+    out = d.iloc[kept]
     out = out.assign(start_s=(out["centre"] - clip_s / 2).clip(lower=0.0), duration_s=clip_s)
     cols = ["split", "label", "Dataset", "Provider", "Object", "ObjectSize", "start_s"]
     return out[[*cols, "duration_s"]].sort_values(["split", "label", "Object", "start_s"])

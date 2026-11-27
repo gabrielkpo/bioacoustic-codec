@@ -23,6 +23,7 @@ from bioacoustic_codec.data.annotations import (
     summarize,
 )
 from bioacoustic_codec.data.audio import read_segment
+from bioacoustic_codec.data.extract import READ_ERRORS
 from bioacoustic_codec.data.remote import list_objects
 
 
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
                     str(ann["Object"]), int(ann["ObjectSize"]), start, args.clip_s
                 )
                 error = None
-            except Exception as exc:
+            except READ_ERRORS as exc:
                 samples, rate, fetched, error = np.zeros(0, np.float32), 0, 0, repr(exc)
             rows.append(
                 {

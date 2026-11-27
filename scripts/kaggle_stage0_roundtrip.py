@@ -16,7 +16,7 @@ subprocess.check_call(
         "install",
         "-q",
         glob.glob(f"{src}/*.whl")[0],
-        "descript-audio-codec",
+        "descript-audio-codec==1.0.0",
     ]
 )
 
@@ -53,7 +53,11 @@ def load(path, rate):
 # --- Mimi
 from transformers import MimiModel
 
-mimi = MimiModel.from_pretrained("kyutai/mimi").to(dev).eval()
+mimi = (
+    MimiModel.from_pretrained("kyutai/mimi", revision="89091b3e466eb6a9d11e537bf26b144f194978f7")
+    .to(dev)
+    .eval()
+)
 # --- DAC
 import dac
 
