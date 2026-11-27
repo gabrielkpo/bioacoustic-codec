@@ -51,6 +51,8 @@ def test_fetch_refuses_foreign_host() -> None:
 
 
 class _Resp(io.BytesIO):
+    status = 206
+
     def __enter__(self) -> _Resp:
         return self
 
@@ -68,6 +70,18 @@ def test_http_range_sends_range_header(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("urllib.request.urlopen", fake_open)
     assert http_range(object_url("x"), 2, 4) == b"abc"
     assert seen["range"] == "bytes=2-4"
+
+
+def test_http_range_rejects_full_or_short_responses(monkeypatch: pytest.MonkeyPatch) -> None:
+    whole = _Resp(b"abcdefgh")
+    whole.status = 200  # a server ignoring the Range header
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout: whole)
+    with pytest.raises(OSError, match="206"):
+        http_range(object_url("x"), 2, 4)
+    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout: _Resp(b"ab"))
+    with pytest.raises(OSError, match="expected 3 bytes"):
+        http_range(object_url("x"), 2, 4)
 
 
 def test_list_objects_follows_pages(monkeypatch: pytest.MonkeyPatch) -> None:

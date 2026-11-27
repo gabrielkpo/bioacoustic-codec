@@ -27,22 +27,22 @@ def _runs(mask: npt.NDArray[np.bool_]) -> npt.NDArray[np.intp]:
 
 
 def saturated_fraction(x: Array, min_count: int = 3, min_levels: int = 16) -> float:
-    """Share of samples sitting exactly on the clip's extreme value.
+    """Share of samples sitting exactly on one of the clip's two extreme values.
 
-    A saturated recorder writes the same extreme value again and again, whatever the
-    level of that rail; a clean signal reaches its maximum once or twice. Fewer than
+    A saturated recorder writes its rail value again and again; a clean signal reaches
+    its maximum and its minimum once or twice. Each rail is counted at its own extreme,
+    because PCM rails are asymmetric (+32767 and -32768 in 16 bits). Fewer than
     ``min_count`` samples on a rail count as zero, and so does a constant clip. A clip
-    with fewer than ``min_levels`` distinct values is too coarse to tell (its extreme
-    value is reached often without any saturation) and counts as zero; the resolution
-    check reports it.
+    with fewer than ``min_levels`` distinct values is too coarse to tell (its extremes
+    are reached often without any saturation) and counts as zero; the resolution check
+    reports it.
     """
     if x.size == 0:
         raise ValueError("empty signal")
-    peak = float(np.abs(x).max())
-    if peak == 0.0 or float(x.std()) == 0.0 or np.unique(x).size < min_levels:
+    if float(x.std()) == 0.0 or np.unique(x).size < min_levels:
         return 0.0
     total = 0
-    for rail in (peak, -peak):
+    for rail in (float(np.max(x)), float(np.min(x))):
         count = int(np.count_nonzero(x == rail))
         total += count if count >= min_count else 0
     return total / x.size

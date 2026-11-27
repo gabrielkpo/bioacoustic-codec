@@ -122,7 +122,7 @@ Below the cut-off the reference is empty by construction. A codec that adds a fa
 
 ## Integrity checks
 
-`bioacoustic_codec.signal.quality` measures saturation (samples sitting on the extreme value), dropouts (held values), resolution (spread of the signal in quantisation steps) and duplicates. Resampling hides the first three (shown in `tests/test_quality.py`), so the extraction computes them on the source samples and writes them to its manifest.
+`bioacoustic_codec.signal.quality` measures saturation (samples sitting on the extreme values), dropouts (held values) and resolution (spread of the signal in quantisation steps); it can also hash a clip to find duplicates, which no run has used so far. Resampling hides the first three (shown in `tests/test_quality.py`), so the extraction computes them on the source samples and writes them to its manifest.
 
 ## Limits
 

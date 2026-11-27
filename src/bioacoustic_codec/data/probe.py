@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import json
 import platform
-import subprocess
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -25,19 +24,7 @@ from bioacoustic_codec.data.annotations import (
 from bioacoustic_codec.data.audio import read_segment
 from bioacoustic_codec.data.extract import READ_ERRORS
 from bioacoustic_codec.data.remote import list_objects
-
-
-def _commit() -> str:
-    try:
-        out = subprocess.run(
-            ["git", "rev-parse", "HEAD"],  # noqa: S607
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        return out.stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "unknown"
+from bioacoustic_codec.provenance import code_commit
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -83,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
     record = {
         "run": "data_access_probe",
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
-        "code_commit": _commit(),
+        "code_commit": code_commit(),
         "python": platform.python_version(),
         "seed": args.seed,
         "clip_s": args.clip_s,

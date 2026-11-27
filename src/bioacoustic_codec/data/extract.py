@@ -143,7 +143,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     clips = pd.read_csv(args.clips)
     if args.limit:
-        clips = clips.groupby("label", group_keys=False).head(max(1, args.limit // 8))
+        # spread the sample over the labels of an evaluation list, or the kinds of a
+        # training segment list
+        group = "label" if "label" in clips else "kind" if "kind" in clips else None
+        if group is not None:
+            per_group = max(1, args.limit // clips[group].nunique())
+            clips = clips.groupby(group, group_keys=False).head(per_group)
         clips = clips.head(args.limit)
     manifest = extract(clips, args.out, args.sample_rate, args.workers, reader=read_segment)
     status = manifest["status"].str.split(":").str[0].value_counts().to_dict()

@@ -26,9 +26,15 @@ def _check_url(url: str) -> None:
 def http_range(url: str, start: int, end: int) -> bytes:
     """Return bytes [start, end] (inclusive) of a bucket object."""
     _check_url(url)
+    # S310: the URL was checked against the bucket prefix just above
     req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}"})  # noqa: S310
     with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:  # noqa: S310
+        status = getattr(resp, "status", 206)
         data: bytes = resp.read()
+    if status != 206:  # a server that ignores Range would return the whole object
+        raise OSError(f"expected a partial response (206), got {status} for {url}")
+    if len(data) != end - start + 1:
+        raise OSError(f"expected {end - start + 1} bytes, got {len(data)} for {url}")
     return data
 
 
@@ -50,7 +56,7 @@ def list_objects(prefix: str = CORPUS_PREFIX) -> Iterator[dict[str, Any]]:
             query["pageToken"] = token
         url = LIST_URL + "?" + urllib.parse.urlencode(query)
         _check_url(url)
-        with urllib.request.urlopen(url, timeout=TIMEOUT_S) as resp:  # noqa: S310
+        with urllib.request.urlopen(url, timeout=TIMEOUT_S) as resp:  # noqa: S310 (bucket URL)
             page = json.load(resp)
         for item in page.get("items", []):
             yield {"name": item["name"], "size": int(item["size"])}
