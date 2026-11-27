@@ -32,7 +32,7 @@ Technical choices and trade-offs:
 
 | Step | Content | State |
 |---|---|---|
-| 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | done (protocol frozen, v1.2) |
+| 0 | Repository foundation, evaluation protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)) | done (protocol frozen, v1.3) |
 | 0.5 | Data access: partial reads from the public bucket, annotation inventory ([docs/DATA.md](docs/DATA.md)) | done |
 | 0.6 | Site-level split, evaluation clips and training segments ([splits/](splits/)), audio extracted | done |
 | 1 | Baseline: what off-the-shelf Mimi and DAC lose on annotated orca calls (reconstruction, per-level probing) | planned |
@@ -43,10 +43,10 @@ Technical choices and trade-offs:
 
 Written before any measurement; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
-- **Preprocessing:** offset removal, 500 Hz zero-phase high-pass and a level step, identical for every site and system, with settings chosen on train sites ([docs/SIGNAL.md](docs/SIGNAL.md)).
+- **Preprocessing:** offset removal, 200 Hz zero-phase high-pass and a level step, identical for every site and system, with settings chosen on train sites ([docs/SIGNAL.md](docs/SIGNAL.md)).
 - **Staged:** pipeline checks, then floor and ceiling references, then off-the-shelf codecs, then a timed pilot, then the two fine-tuning runs, then one final evaluation on test sites. Each stage has a gate.
-- **Reconstruction:** multi-scale mel distance and SI-SDR on held-out orca calls, in the band shared by all codecs (0.5 to 12 kHz) and in the 12 to 22 kHz band for DAC variants.
-- **Information kept per codebook level:** linear and attentive probes for ecotype (5 classes) and species, on the frames of the annotated call, with bootstrap intervals over held-out recordings, plus chance, site-leakage and background-only controls.
+- **Reconstruction:** multi-scale mel distance and SI-SDR on held-out orca calls, in the band shared by all codecs (0.2 to 12 kHz) and in the 12 to 22 kHz band for DAC variants.
+- **Information kept per codebook level:** linear and attentive probes for ecotype (5 classes) and species, on the frames of the annotated call, with bootstrap intervals over held-out recordings, plus chance, site-leakage, within-site and call-removed controls.
 - **Speech control:** reconstruction quality on a small speech set, before and after fine-tuning.
 - **Main comparison:** fine-tuned DAC with and without the distilled first codebook, at identical bitrate, on ecotype probing from the first codebook. Thresholds are written in the protocol; a null or negative result is reported as such.
 

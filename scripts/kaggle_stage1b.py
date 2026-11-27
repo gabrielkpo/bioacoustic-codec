@@ -60,6 +60,7 @@ SHUFFLES = 20
 # Preprocessing variants: the protocol's, the 200 Hz alternative of the cut-off check, and a
 # higher level to see whether the encoder is sensitive to the level it is given.
 VARIANTS = {
+    # "protocol" is the setting of protocol version 1.2, in force when this was run
     "protocol": PreprocessConfig(highpass_hz=500, level="floor", target_db=-45),
     "cut200": PreprocessConfig(highpass_hz=200, level="floor", target_db=-45),
     "level25": PreprocessConfig(highpass_hz=500, level="floor", target_db=-25),

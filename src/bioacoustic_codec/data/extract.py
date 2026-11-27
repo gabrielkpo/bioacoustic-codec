@@ -83,6 +83,9 @@ def extract_one(row: dict[str, Any], out: Path, target: int, reader: Reader) -> 
             float(row["duration_s"]),
         )
         checks = source_checks(x, rate)
+        if x.size == 0:  # the clip starts past the end of its file: nothing to write
+            empty_read = {"status": "empty", "source_rate": rate, "bytes_fetched": fetched}
+            return {**base, **empty_read, **checks}
         y = resample(x, rate, target)
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
@@ -136,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     manifest = extract(clips, args.out, args.sample_rate, args.workers, reader=read_segment)
     status = manifest["status"].str.split(":").str[0].value_counts().to_dict()
     print(status)
-    return 0 if all(s in ("ok", "exists") for s in status) else 1
+    return 0 if all(s in ("ok", "exists", "empty") for s in status) else 1
 
 
 if __name__ == "__main__":
