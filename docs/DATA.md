@@ -100,9 +100,9 @@ On an 80-clip sample (10 per label), every clip was written; 16 parallel reads t
 
 Clips recorded below 48 kHz (16 kHz and 24 kHz providers) are upsampled and hold no content above their original Nyquist frequency. The manifest keeps the source rate so that band-limited metrics (for example above 10 kHz) only use clips whose source rate covers the band.
 
-Files are written in 24 bits because some sources are 24-bit recordings so quiet that a 16-bit copy keeps only a few quantisation steps (found during the signal exploration, see [SIGNAL.md](SIGNAL.md)). The counts below come from the 16-bit runs; the counts and source rates do not depend on the bit depth. The lists were then extracted again in 24 bits for the measurements of stage 1 onwards.
+Files are written in 24 bits because some sources are 24-bit recordings so quiet that a 16-bit copy keeps only a few quantisation steps (found during the signal exploration, see [SIGNAL.md](SIGNAL.md)). The lists were first extracted in 16 bits, then again in 24 bits; the records below describe the 24-bit extraction used from stage 1 on. They are computed from the extraction manifests by `scripts/summarise_extraction.py`, which also writes the SHA-256 of the clip list and of each manifest.
 
-Full run on the evaluation list: all 17,736 clips written, 32.4 GB transferred. A first run left two clips on connection errors; the second run adds a retry pass. 5,025 clips come from recordings at 20 kHz or below and 1,436 from 24 kHz recordings. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json), computed from the extraction manifest.
+Full run on the evaluation list: all 17,736 clips written, 32.4 GB transferred. 5,025 clips come from recordings at 20 kHz or below and 1,436 from 24 kHz recordings. Integrity measures taken on the source samples flag 2 clips without signal (excluded), 194 short clips (cut by the end of their file), 12 saturated clips (all at one train site) and 1,130 coarse clips (a few quantisation steps of spread, concentrated at a few sites); the saturation counts come from the extraction-time code, which counted only the larger of the two rails. Record: [`results/eval_extraction_summary.json`](../results/eval_extraction_summary.json).
 
 ## Training segments
 
@@ -118,4 +118,4 @@ Result: 34,621 segments, 96.2 h, from 4,442 files. Three sites carry 59 % of it 
 
 Labels only place the segments; the codec never sees them. The list overlaps the train-site evaluation clips, which is intended: both belong to the training side, and test and val sites are absent from it. The segment extraction uses the same command as the clips, with `--clips splits/train_segments.csv.gz`.
 
-Full run on the training list: all 34,621 segments written, 101 GB transferred. 8,719 segments (25 %) come from 16.384 kHz recordings and 1,307 (4 %) from 24 kHz recordings, so 29 % of the training audio holds nothing above 12 kHz. Record: [`results/train_extraction_summary.json`](../results/train_extraction_summary.json).
+Full run on the training list: all 34,621 segments written, 101 GB transferred. 8,719 segments (25 %) come from 16.384 kHz recordings and 1,307 (4 %) from 24 kHz recordings, so 29 % of the training audio holds nothing above 12 kHz. Integrity flags: 20 short, 16 saturated, 1 dropout, 674 coarse. Record: [`results/train_extraction_summary.json`](../results/train_extraction_summary.json).

@@ -1,12 +1,17 @@
 {
   "run": "extract_eval_clips",
-  "date": "2026-11-26",
-  "code_commit": "f8c2a69",
+  "date": "2026-11-27T10:47:51+00:00",
+  "code_commit": "304702b93d3e0f6fba3748d2032613b009aa2993",
+  "extraction_commit": "730c334",
+  "target_rate": 48000,
+  "bit_depth": 24,
+  "note": "Kaggle scripts ran the extraction twice on the same output folder (the second pass retries failed clips); clips written by the first pass are listed as exists, with their source measures carried over.",
   "clips_listed": 17736,
   "clips_written": 17736,
-  "errors": 0,
+  "status": {
+    "exists": 17736
+  },
   "bytes_fetched": 32408789153,
-  "target_rate": 48000,
   "clips_per_source_rate": {
     "16000": 2400,
     "16384": 2220,
@@ -26,5 +31,21 @@
     "val": 3910,
     "test": 2846
   },
-  "note": "Second run, two passes; the first run (commit 6bc71a3) had left 2 clips on connection errors. bytes_fetched is carried from the pass that wrote each clip."
+  "integrity_flags": {
+    "silent": 2,
+    "short": 194,
+    "saturated": 12,
+    "dropout": 0,
+    "coarse": 1130
+  },
+  "integrity_limits": {
+    "min_seconds_ratio": 0.98,
+    "max_saturated_fraction": 0.001,
+    "max_constant_run_s": 0.05,
+    "min_spread_in_steps": 4.0
+  },
+  "clip_list_sha256": "8f9ddd8cb3447ba668a09416a92decabbe2ef2585937cca4a8b1265ed7f38be9",
+  "manifest_sha256": [
+    "39850e3b5f09c42d1a80ed1ef907958a712aadfe36ee5f2273551592b1352d37"
+  ]
 }
