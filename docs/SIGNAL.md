@@ -102,9 +102,15 @@ Three references for the gain were compared: the RMS of the clip, the *floor* (2
 
 The rule gives the **floor reference at -45 dB**. RMS at -45 dB is close, and better on two of the three columns; the difference within a file is 0.15 dB. Two things stand out more than that choice. At the level codecs are trained on (-25 dB), 41 % of clips are levelled by a click and sites stay 8 dB apart: the clicks of these recordings do not allow such a level. And without the high-pass filter the spread between sites stays between 5 and 7.4 dB whatever the target: the filter is what makes the level step work.
 
+### Revision after stage 1: 200 Hz
+
+The protocol attached a check to the 500 Hz choice: the species task, measured with the bioacoustic encoder on validation sites, at 500 Hz and at 200 Hz. Humpback whale was recognised less well at 500 Hz (AUC 0.889 against 0.924, a difference of 0.035 with an interval of 0.023 to 0.047), beyond the 0.03 written in advance. The cut-off is therefore **200 Hz**. The encoder also scores the same or better at 200 Hz for ecotype (0.739 against 0.723).
+
+The level rule gives the same setting at 200 Hz: floor reference at -45 dB, with 3.6 % of clips limited by the ceiling and a spread of the background of 0.50 dB within a file and 2.6 dB between sites. What is said above about 500 Hz remains the record of the first choice; the filter keeps the same shape at 200 Hz (differences confined to about 30 ms at each end of a clip).
+
 ### How reconstruction is scored after the filter
 
-Below the cut-off the reference is empty by construction. A codec that adds a faint hum there would dominate a spectral distance that includes that band (shown in `tests/test_metrics.py`). Reconstruction is therefore scored in bands that start at the cut-off, after applying the same high-pass to both the reference and the codec output.
+Below the cut-off the reference is empty by construction. A codec that adds a faint hum there would dominate a spectral distance that includes that band (shown in `tests/test_metrics.py`). Reconstruction is therefore scored in bands that start at the cut-off (200 Hz since the revision), after applying the same high-pass to both the reference and the codec output.
 
 ### Limits of these choices
 

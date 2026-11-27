@@ -137,3 +137,7 @@ def test_empty_read_is_recorded_not_raised(tmp_path: Path) -> None:
     row = {"split": "train", "Object": "a/audio/e.wav", "ObjectSize": 1, "start_s": 9.0}
     out = ex.extract_one({**row, "duration_s": 1.0}, tmp_path, 48000, reader)
     assert out["source_seconds"] == 0.0 and out["source_silent"] is True
+    assert out["status"] == "empty"
+    assert not (tmp_path / out["path"]).exists()  # an empty FLAC file cannot be read back
+    again = ex.extract_one({**row, "duration_s": 1.0}, tmp_path, 48000, reader)
+    assert again["status"] == "empty"

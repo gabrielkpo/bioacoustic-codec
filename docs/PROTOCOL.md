@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-**State: frozen, version 1.2, 2026-11-26.** Stage 0 passed (section 8). Versions 1.1 and 1.2 add the preprocessing of section 3.1 and change how frames are summarised for the probes (section 5.2); both were decided before any representation or codec was measured. Any later change is logged at the bottom with its reason and the stage at which it was made.
+**State: frozen, version 1.3, 2026-11-27.** Stages 0 and 1 passed (section 8). Versions 1.1 to 1.3 add the preprocessing of section 3.1, change how frames are summarised for the probes (section 5.2) and revise the cut-off and the controls after stage 1; no codec had been measured when they were made. Any later change is logged at the bottom with its reason and the stage at which it was made.
 
 ## 1. Question
 
@@ -29,10 +29,10 @@ Can a neural audio codec, fine-tuned on unlabelled orca audio with a first codeb
 Every clip goes through the same chain before any codec, encoder, probe feature or metric, and so does the training audio. The chain and the study behind its settings are described in [SIGNAL.md](SIGNAL.md); the settings were chosen on train sites by rules written beforehand.
 
 1. Removal of the constant offset.
-2. High-pass filter at **500 Hz**: Butterworth of order 4 applied forward and backward (no time shift), clip mirrored at both ends.
+2. High-pass filter at **200 Hz**: Butterworth of order 4 applied forward and backward (no time shift), clip mirrored at both ends.
 3. Level: gain that brings the background of the clip (25th percentile of the RMS of 50 ms frames) to **-45 dB** re full scale, reduced where needed so that no sample exceeds 0.7.
 
-The chain is applied to the stored 48 kHz clip (`PreprocessConfig(highpass_hz=500, level="floor", target_db=-45)`, identifier `964c017be3a8`, written in every run record). Each system then receives that clip resampled to its own rate. No denoising, no setting per site.
+The chain is applied to the stored 48 kHz clip (`PreprocessConfig(highpass_hz=200, level="floor", target_db=-45)`, identifier `dc9b97ae7bfd`, written in every run record). Each system then receives that clip resampled to its own rate. No denoising, no setting per site.
 
 Integrity measures taken on the source samples at extraction (saturation, held values, resolution, duration) accompany every clip. Clips without signal are excluded; for the other flags, the main results are given with and without the flagged clips.
 
@@ -59,7 +59,7 @@ Each comparison isolates one factor:
 
 D1 and D2 share the training audio, batch order seed, number of steps, optimiser settings and hardware. The only difference is the distillation loss. The final checkpoint is the last step, not a selected one.
 
-**Sample rates and bands.** Each codec receives the preprocessed clip resampled to its own rate; the reference of a reconstruction score is that same resampled clip. Reconstruction is scored in two bands: the common band (0.5 to 12 kHz, all systems) and the high band (12 to 22 kHz, DAC variants only, on clips whose source rate is at least 44.1 kHz). The band below 500 Hz is empty in the reference by construction: before scoring, the 500 Hz high-pass is applied to both the reference and the codec output, so that noise a codec adds there does not enter the score.
+**Sample rates and bands.** Each codec receives the preprocessed clip resampled to its own rate; the reference of a reconstruction score is that same resampled clip. Reconstruction is scored in two bands: the common band (0.2 to 12 kHz, all systems) and the high band (12 to 22 kHz, DAC variants only, on clips whose source rate is at least 44.1 kHz). The band below 200 Hz is empty in the reference by construction: before scoring, the 200 Hz high-pass is applied to both the reference and the codec output, so that noise a codec adds there does not enter the score.
 
 ## 5. Measurements
 
@@ -69,24 +69,24 @@ Multi-scale mel distance (main metric) and SI-SDR between the input and its reco
 
 ### 5.2 Probing
 
-- **Features.** Every system gives a sequence of frames. For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*. Reported for *k* = 1 (main), 2, 4 and all. For A: the layer chosen in stage 1. For S: log-mel bands from 500 Hz, 50 frames per second.
-- **Summary over time.** A clip lasts 5 s and its call often well under a second, so where frames are averaged decides what a probe measures. Three summaries, identical for every system:
-  - *call* (main measure): mean of the frames whose centre falls inside the annotated call the clip is centred on. A call shorter than 0.5 s gets a window widened to 0.5 s around its centre, kept inside the clip; no clip is dropped for being short.
+- **Features.** Every system gives a sequence of frames. For a codec and a level *k*: the quantised vector of codebook *k* alone, and the sum of codebooks 1 to *k*. Reported for *k* = 1 (main), 2, 4 and all. For A: the layer chosen in stage 1. For S: log-mel bands from 200 Hz, 50 frames per second.
+- **Summary over time.** A clip lasts 5 s and its call often well under a second, so where frames are averaged decides what a probe measures. Two summaries, identical for every system:
+  - *call* (main measure): mean of the frames whose centre falls inside the annotated call the clip was built around. A call shorter than 0.5 s gets a window widened to 0.5 s around its centre, kept inside the clip; no clip is dropped for being short.
   - *clip* (secondary): mean of all frames.
-  - *background* (control, section 5.3): mean of the frames at least 0.2 s away from every annotation of the clip, when at least 0.5 s of them exist.
 
-  The hypotheses of section 7 are tested on the *call* summary. A frame is computed from its surroundings (the whole clip for A, a shorter span for the codecs), so the *call* summary is not free of background; the *background* control measures how much that matters.
+  The hypotheses of section 7 are tested on the *call* summary.
 - **Probes.** (a) Logistic regression on standardised features, class-weighted, L2 strength chosen on val sites. (b) Attentive probe: one attention pooling layer over frames and a linear layer, 3 seeds, early stopping on val sites.
 - **Tasks.** Ecotype (5 classes, and 4 classes without SAR); species class (killer whale, humpback, abiotic; "undetermined biological" reported apart).
 - **Metrics.** Macro one-vs-rest AUC (main) and balanced accuracy.
 
 ### 5.3 Controls
 
-- **Chance:** the same probes with training labels shuffled.
+- **Chance:** the same probes with training labels shuffled, over 20 seeds. Chance is reported as the range of those 20 scores, not as a single value: with few sites, one shuffled probe can land far from 0.5.
 - **Site leakage:** a probe predicting the site, trained and scored on a clip-level split inside train sites (the only use of a clip-level split). It says how much site identity each representation carries, which bounds how much of an ecotype score may come from the site.
-- **Background only:** the same probes on the *background* summary. A score close to that of the *call* summary means the task can be solved without the call, from the site; it is reported next to every probing result.
+- **Within one site:** the main scores are also given inside each site that holds two ecotypes or more. There the background is shared, so the site cannot separate the classes.
+- **Call removed:** each system also encodes, on its own, the longest stretch of the clip that is at least 0.2 s away from every annotation, when it lasts 1 s or more; the same probes are scored on the mean of its frames. A score close to that of the *call* summary means the task can be solved without the call. The audio is cut before encoding because several systems compute each frame from the whole input: selecting their frames afterwards does not remove the call (stage 1 showed it for A).
 - **Speech:** reconstruction of the speech set by D0, D1 and D2.
-- **Preprocessing:** two checks on validation sites, made before test sites are scored. (a) Cut-off: the species task with S and A, with the filter at 500 Hz and at 200 Hz; if the one-vs-rest AUC of humpback whale with A is lower at 500 Hz by 0.03 or more, interval excluding 0, the cut-off is changed to 200 Hz by a logged amendment. (b) Level: reconstruction and first-codebook ecotype probing of M and D0 at -45 dB, at -25 dB and without preprocessing; reported with the baseline. A change of level is made only by a logged amendment, on validation sites.
+- **Preprocessing:** checks on validation sites, made before test sites are scored. (a) Cut-off, done at stage 1: the rule was that the cut-off moves from 500 to 200 Hz if the one-vs-rest AUC of humpback whale with A is lower at 500 Hz by 0.03 or more, interval excluding 0; it was lower by 0.035 (interval 0.023 to 0.047), so the cut-off is 200 Hz. (b) Level: reconstruction and first-codebook ecotype probing of M and D0 at -45 dB, at -25 dB and without preprocessing; reported with the baseline. A change of level is made only by a logged amendment, on validation sites. For A, at 200 Hz, the level makes no measurable difference (stage 1).
 
 ### 5.4 Uncertainty
 
@@ -120,14 +120,25 @@ Outcomes: **supported**, **not supported** (interval excludes the threshold on t
 | Stage | Content | Data touched | Cost | Gate to pass |
 |---|---|---|---|---|
 | 0. Pipeline checks | Metrics give a perfect score on identical signals and degrade with added noise; a codec round trip runs on 80 clips; shuffled-label probes sit at chance; run records are written. No number is reported. | 80-clip sample | free | all checks pass; protocol frozen |
-| 1. Floor and ceiling | Probes on S and A (all AVES layers) with the three summaries, site-leakage control, cut-off check of section 5.3 | train, val | free (CPU or free GPU) | on val sites, A beats S and chance on ecotype with intervals apart. Otherwise the cross-site task is not learnable as posed: stop and revise |
-| 2. Off-the-shelf codecs | Level check of section 5.3 on val; then M and D0: reconstruction, probing per codebook, speech control; S and A scored on test | train, val, test | free GPU | H1 has an outcome. If codecs already match A, the question is void: stop and report |
+| 1. Floor and ceiling | Probes on S and A (all AVES layers), chance, site-leakage control, cut-off check of section 5.3 | train, val | free (CPU or free GPU) | on val sites, A beats S and chance on ecotype with intervals apart. Otherwise the cross-site task is not learnable as posed: stop and revise |
+| 2. Off-the-shelf codecs | Level check and call-removed control of section 5.3 on val; then M and D0: reconstruction, probing per codebook, speech control; S and A scored on test | train, val, test | free GPU | H1 has an outcome. If codecs already match A, the question is void: stop and report |
 | 3. Pilot | D1 and D2 trained a few hundred steps on about 10 h: losses decrease, distillation weight chosen, time per step measured | train, val | at most 2 € | projected cost of both full runs is at most 14 €. Otherwise steps or hours are cut equally for D1 and D2 |
 | 4. Fine-tuning | Full D1, then full D2, same settings | train (val for monitoring) | at most 14 € | both runs finish with the planned steps |
 | 5. Final evaluation | D1 and D2 on test sites, once: reconstruction, probing, speech; H2, H3, H4 | test | free GPU | none: outcomes are reported as they are |
 | 6. Extensions | section 9, in order, while budget remains | val, then test | remaining budget | |
 
 **Stage 0 outcome (2026-11-26): passed.** Metrics and probes behave as required on constructed cases (unit tests in `tests/test_metrics.py` and `tests/test_probing.py`: identical signals, increasing noise, band isolation, quiet signals, separable classes, shuffled labels at chance). The round trip of 80 train-site clips through off-the-shelf Mimi and DAC ran without error: 8 codebooks at about 12.5 Hz with codes in 0..2047 for Mimi, 9 codebooks at about 86 Hz with codes in 0..1023 for DAC, finite outputs ([`results/stage0_roundtrip.json`](../results/stage0_roundtrip.json), script in `scripts/kaggle_stage0_roundtrip.py`). No reconstruction or probing number was recorded.
+
+**Stage 1 outcome (2026-11-27): passed, with three revisions.** On validation sites, with the settings of version 1.2 ([`results/stage1.json`](../results/stage1.json), [`results/stage1b.json`](../results/stage1b.json)):
+
+- Layer 12 of A has the best ecotype score and is the layer used from here on.
+- Ecotype, *call* summary: A 0.723 (0.698 to 0.746); the 20 shuffled-label probes on A range from 0.46 to 0.55. A is above chance. S scores 0.606, inside the range of its own shuffled probes (0.32 to 0.69): for ecotype, S is not above chance and the floor is chance. Species: A 0.868, S 0.623, shuffled S up to 0.57.
+- Inside single sites, A separates ecotypes: 0.68 at the site with three ecotypes, 0.90 at the site with two.
+- Sites are predicted from either representation with a balanced accuracy of 0.79 to 0.87 against 0.06 by chance: both carry the site strongly.
+- Averaging the frames of A away from annotations scored almost as high as the *call* summary (ecotype 0.679, species 0.866), whereas for S, whose frames are local, it fell to chance (0.515 and 0.481). The frames of A are computed from the whole clip, so this control did not isolate the background; it is replaced by the call-removed control.
+- With the filter at 200 Hz instead of 500 Hz, A scores 0.739 for ecotype and 0.886 for species; the pre-registered rule on humpback whale is met. At 200 Hz, a level of -25 dB instead of -45 dB changes the ecotype score of A by 0.007 (interval -0.006 to 0.021).
+
+The gate asked that A beat S and chance on ecotype with intervals apart: A is above both. The revisions are logged as version 1.3.
 
 Total paid budget: 20 €, of which 4 € are a reserve for a failed or interrupted run.
 
@@ -144,12 +155,13 @@ Every reported number comes from a versioned run record written by the code (cod
 
 ## 11. Limits known in advance
 
-- Single-site test for three ecotypes; file-level, not site-level, intervals.
+- Single-site test for three ecotypes; file-level, not site-level, intervals. Stage 1 showed that these intervals understate the uncertainty: one shuffled-label probe fell outside what they allow. Chance is therefore given as a range over seeds.
+- The four validation sites describe the problem poorly: one site holds 58 % of the ecotype clips and two hold a single ecotype. Validation scores serve to make choices, not to state a level of performance.
 - One training seed per fine-tuned codec.
 - AVES was trained on public animal sound collections; an overlap with this corpus cannot be ruled out, which may favour A and D2.
 - 29 % of the training audio comes from 16 or 24 kHz recordings and holds nothing above 12 kHz ([DATA.md](DATA.md)); this works against H2.
 - The level given to the codecs is about 20 dB below the level they were trained on: the clicks of these recordings do not allow more without saturation. The level check of section 5.3 measures what this costs the off-the-shelf codecs.
-- The 500 Hz filter removes the part of humpback whale sounds between 200 and 500 Hz; the cut-off check of section 5.3 measures what this costs the species task. SAR events could not be measured when the cut-off was chosen (8 files at one train site).
+- The 200 Hz filter keeps, in every killer whale clip, the band between 200 and 500 Hz where killer whale events add no measurable energy. SAR events could not be measured when the cut-off was studied (8 files at one train site).
 - With a level per clip, every background is brought to the same level and the absolute level of a call carries no information.
 - Probing measures what a simple reader can extract from tokens, not what the animals encode.
 
@@ -162,3 +174,4 @@ Every reported number comes from a versioned run record written by the code (cod
 - Version 1.0, 2026-11-26: frozen after stage 0. Added the stage 0 outcome and the share of band-limited training audio to the known limits.
 - Version 1.1, 2026-11-26, before stage 1: preprocessing added (section 3.1), after the signal exploration showed constant offsets larger than the signal at 13 of 21 train sites, a median of 74 % of the power below 500 Hz, and backgrounds tens of dB apart between sites. Settings chosen on 10,980 train-site clips (`results/preprocessing_study.json`): no measurable killer whale event energy below 500 Hz for the four ecotypes that can be measured; the highest level at which the peak ceiling binds in at most 5 % of clips. Reconstruction bands now start at 500 Hz with the filter applied to both signals; two checks on validation sites added (section 5.3); integrity flags added. No codec had been measured on real audio.
 - Version 1.2, 2026-11-26, before stage 1: frames are summarised over the annotated call for the main measure instead of over the whole clip (kept as secondary), and a background-only control is added. Reason: with a mean over 5 s, most of the vector describes the background, which carries the signature of the site in the band of the calls; a gain could then come from the site and not from the call. Short calls get a window widened to 0.5 s, so that the system with the lowest frame rate (12.5 frames per second) averages at least 6 frames. No representation or codec had been measured.
+- Version 1.3, 2026-11-27, after stage 1 and before any codec was measured: cut-off moved from 500 to 200 Hz by the rule written in version 1.1 (humpback whale AUC with A lower by 0.035 at 500 Hz); the level stays at -45 dB, which the study rule also gives at 200 Hz (3.6 % of clips limited by the ceiling). The *background* summary is dropped and replaced by a call-removed control, because frames of a model with context cannot be sorted into call and background after encoding. Chance is given over 20 shuffles. A within-site score is added. Reconstruction bands start at 200 Hz. Two limits added (intervals, validation sites).
