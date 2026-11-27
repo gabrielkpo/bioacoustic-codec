@@ -86,4 +86,11 @@ Conventional Commits, one pull request per change, `pre-commit install` after cl
 
 ## License
 
-To be added before the repository is made public. Data credits: NOAA and the DCLDE 2027 data providers.
+Code: [MIT](LICENSE).
+
+Data and models used, not redistributed here:
+
+- NOAA DCLDE 2027 killer whale corpus, CC-BY 4.0. Cite Palmer et al., 2025, *Scientific Data*, [doi:10.1038/s41597-025-05281-5](https://doi.org/10.1038/s41597-025-05281-5). Credits to NOAA and the data providers of the corpus.
+- [Mimi](https://huggingface.co/kyutai/mimi) (Kyutai), CC-BY 4.0.
+- [DAC](https://github.com/descriptinc/descript-audio-codec) (Descript), MIT.
+- [AVES](https://github.com/earthspecies/aves) (Earth Species Project), MIT.
