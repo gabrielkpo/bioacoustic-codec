@@ -137,7 +137,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--sample-rate", type=int, default=48000)
     parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--limit", type=int, default=0, help="first N clips only (0: all)")
+    parser.add_argument(
+        "--limit", type=int, default=0, help="at most N clips, the same number per label (0: all)"
+    )
     args = parser.parse_args(argv)
     clips = pd.read_csv(args.clips)
     if args.limit:
