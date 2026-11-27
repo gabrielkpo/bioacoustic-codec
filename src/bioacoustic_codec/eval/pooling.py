@@ -101,3 +101,25 @@ def pool(
     if not mask.any():
         return None
     return np.asarray(f[mask].mean(axis=0), dtype=np.float64)
+
+
+def longest_free_stretch(
+    annotated: Sequence[Window],
+    clip_s: float,
+    margin_s: float = MARGIN_S,
+    min_s: float = 1.0,
+) -> Window | None:
+    """Longest part of the clip at least ``margin_s`` away from every annotation.
+
+    Used for the call-removed control: that stretch is encoded on its own, so that a
+    model whose frames depend on the whole input cannot see the call. ``None`` when no
+    stretch lasts ``min_s`` or more.
+    """
+    blocked = sorted((max(0.0, b - margin_s), min(clip_s, e + margin_s)) for b, e in annotated)
+    best: Window | None = None
+    cursor = 0.0
+    for begin, end in [*blocked, (clip_s, clip_s)]:
+        if begin - cursor >= min_s and (best is None or begin - cursor > best[1] - best[0]):
+            best = (cursor, begin)
+        cursor = max(cursor, end)
+    return best
