@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
@@ -25,6 +26,12 @@ from scipy.signal import resample_poly
 
 from bioacoustic_codec.data.audio import read_segment
 from bioacoustic_codec.signal.quality import assess
+
+# What a ranged read of a remote recording can raise: network and TLS errors (OSError,
+# including URLError), a truncated HTTP body, a file libsndfile cannot decode, or a WAV
+# header that does not parse. A failed clip is recorded in the manifest; any other
+# exception is a bug and stops the run.
+READ_ERRORS = (OSError, http.client.HTTPException, RuntimeError, ValueError)
 
 Reader = Callable[[str, int, float, float], tuple[npt.NDArray[np.float32], int, int]]
 
@@ -94,7 +101,7 @@ def extract_one(row: dict[str, Any], out: Path, target: int, reader: Reader) -> 
         tmp.replace(path)
         done = {"status": "ok", "source_rate": rate, "bytes_fetched": fetched}
         return {**base, **done, **checks}
-    except Exception as exc:
+    except READ_ERRORS as exc:
         failed = {"status": f"error: {exc!r}", "source_rate": None, "bytes_fetched": 0}
         return {**base, **failed, **empty}
 

@@ -11,8 +11,8 @@ import os
 import subprocess
 import sys
 import time
-import urllib.request
 from multiprocessing import get_context
+from pathlib import Path
 
 LOCAL = os.environ.get("STAGE1_CLIPS")
 OUT = os.environ.get("STAGE1_OUT", "/kaggle/working")
@@ -43,12 +43,17 @@ from bioacoustic_codec.eval.probing import (
     macro_auc,
     paired_difference,
 )
+from bioacoustic_codec.fetch import download_verified
 from bioacoustic_codec.signal.analysis import event_windows
 from bioacoustic_codec.signal.preprocess import PreprocessConfig, preprocess
 
 RATE = 48000
 AVES_RATE = 16000
 AVES_URL = "https://storage.googleapis.com/esp-public-files/ported_aves/aves-base-bio.torchaudio"
+AVES_SHA256 = {
+    "pt": "7a7dfaff2ea0b617cae1d82d7831e766be2a9ac00e37962a26f0a1b285be2530",
+    "config": "5c6ad4a9469bfa0f4ca705eed0cb814241048546833cbd291a32a6082ed96dc9",
+}
 MODES = ("call", "clip", "background")
 # Preprocessing variants: the protocol's, the 200 Hz alternative of the cut-off check, and a
 # higher level to see whether the encoder is sensitive to the level it is given.
@@ -124,14 +129,13 @@ def prepare(row):
 
 
 def load_aves(device):
-    for suffix in (".pt", ".model_config.json"):
-        target = os.path.join(OUT, "aves" + suffix)
-        if not os.path.exists(target):
-            urllib.request.urlretrieve(AVES_URL + suffix, target)  # noqa: S310 (fixed https URL)
-    config = json.load(open(os.path.join(OUT, "aves.model_config.json")))
+    """AVES (bio, TorchAudio port), with both files checked against their SHA-256."""
+    weights = download_verified(AVES_URL + ".pt", Path(OUT) / "aves.pt", AVES_SHA256["pt"])
+    config_path = Path(OUT) / "aves.model_config.json"
+    download_verified(AVES_URL + ".model_config.json", config_path, AVES_SHA256["config"])
+    config = json.loads(config_path.read_text())
     model = torchaudio.models.wav2vec2_model(**config, aux_num_out=None)
-    weights = torch.load(os.path.join(OUT, "aves.pt"), map_location="cpu", weights_only=True)
-    model.load_state_dict(weights)
+    model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
     return model.to(device).eval()
 
 
