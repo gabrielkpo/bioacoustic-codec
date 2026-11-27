@@ -24,7 +24,7 @@ Recent speech models (Moshi, and most speech LLMs) no longer work on raw audio: 
 Technical choices and trade-offs:
 
 - **DAC as the base codec** rather than Mimi, because DAC publishes its full training code and MIT weights; Mimi is kept as a reference since its codec training code is not public.
-- **Semantic distillation from a bioacoustic encoder** (AVES), mirroring how Mimi distills its first codebook from WavLM. AVES gives frame-level features, which a clip-level encoder such as Perch 2.0 does not.
+- **Semantic distillation from a bioacoustic encoder** (AVES), as Mimi distills its first codebook from WavLM; AVES gives frame-level features, unlike clip-level encoders.
 - **Unlabelled audio for training, labelled calls for evaluation only.**
 - **Partial reads instead of a full download** of the 1.62 TB corpus.
 - **Equal bitrate comparisons**, so a gain cannot come from spending more bits.
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Results so far
 
-Stage 1 asks whether the task is learnable across sites before any codec is measured: a linear probe reads a log-mel spectrogram (floor) and AVES, the bioacoustic encoder used as teacher (ceiling). Validation sites only (selection-biased: probe strengths and the AVES layer are chosen on them), preprocessing of the current protocol (200 Hz high-pass); macro one-vs-rest AUC with 95 % bootstrap intervals over recordings; chance is the range of 20 probes trained on shuffled labels.
+Stage 1 checks that the task is learnable across sites: a linear probe reads a log-mel spectrogram (floor) and AVES, the teacher (ceiling). Validation sites only (selection-biased: probe strengths and the AVES layer are chosen on them), preprocessing of the current protocol (200 Hz high-pass); macro one-vs-rest AUC with 95 % bootstrap intervals over recordings; chance is the range of 20 probes trained on shuffled labels.
 
 | Representation | Ecotype (5 classes) | Species (3 classes) |
 |---|---|---|
@@ -55,8 +55,8 @@ Stage 1 asks whether the task is learnable across sites before any codec is meas
 
 - AVES carries ecotype information that transfers to new sites; the spectrogram does not rise above its own chance range for ecotype.
 - Inside a single site, where the background is shared, AVES still separates ecotypes (0.68 and 0.90 at the two validation sites holding several ecotypes).
-- Both representations identify the recording site easily (balanced accuracy 0.79 to 0.87 against 0.06 by chance): site leakage is the main threat, hence the site-level split and the controls of the protocol.
-- Four validation sites, one of which holds 58 % of the ecotype clips: these numbers guide choices, they do not state a level of performance.
+- Both representations identify the recording site easily (balanced accuracy 0.79 to 0.87, chance 0.06): site leakage is the main threat.
+- Four validation sites, one holding 58 % of the ecotype clips: these numbers guide choices only.
 
 Records: [`results/stage1.json`](results/stage1.json), [`results/stage1b.json`](results/stage1b.json). Chance ranges and within-site scores were measured with the 500 Hz filter of protocol version 1.2.
 
@@ -78,12 +78,9 @@ Stages follow the [protocol](docs/PROTOCOL.md) (section 8); each one has a gate 
 
 Written before the first measurement and revised after stage 1 by logged amendments, before any codec was scored; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
-- **Preprocessing:** offset removal, 200 Hz zero-phase high-pass and a level step, identical for every site and system, with settings chosen on train sites ([docs/SIGNAL.md](docs/SIGNAL.md)).
-- **Staged:** the stages of the roadmap above, each with a gate; test sites are scored once, at the end.
-- **Reconstruction:** multi-scale mel distance and SI-SDR on held-out orca calls, in the band shared by all codecs (0.2 to 12 kHz) and in the 12 to 22 kHz band for DAC variants.
-- **Information kept per codebook level:** linear and attentive probes for ecotype (5 classes) and species, on the frames of the annotated call, with bootstrap intervals over held-out recordings, plus chance, site-leakage, within-site and call-removed controls.
-- **Speech control:** reconstruction quality on a small speech set, before and after fine-tuning.
-- **Main comparison:** fine-tuned DAC with and without the distilled first codebook, at identical bitrate, on ecotype probing from the first codebook. Thresholds are written in the protocol; a null or negative result is reported as such.
+- **Preprocessing:** offset removal, 200 Hz zero-phase high-pass and a level step, identical for every site and system ([docs/SIGNAL.md](docs/SIGNAL.md)).
+- **Measures:** reconstruction (mel distance, SI-SDR) in the band shared by all codecs and above 12 kHz for DAC; linear probes per codebook level on the frames of the annotated call, with chance, site-leakage, within-site and call-removed controls; a speech control.
+- **Main comparison:** fine-tuned DAC with and without the distilled first codebook, at identical bitrate, on ecotype probing from the first level. Thresholds are written in advance; test sites are scored once; a null result is reported as such.
 
 ## Data
 
@@ -111,7 +108,7 @@ curl -sSf --create-dirs -o data/Annotations.csv https://storage.googleapis.com/n
 uv run python -m bioacoustic_codec.data.extract --clips splits/eval_clips.csv --out data/clips --limit 50
 ```
 
-The last command reads up to 50 evaluation clips, spread over the labels, from the public bucket (no account needed). Full extraction and the codec runs are done on Kaggle; see [`scripts/README.md`](scripts/README.md).
+The last command reads up to 50 evaluation clips from the public bucket (no account, a few MiB each). Full extraction (32 GB read for evaluation, 101 GB for training) and the codec runs are done on Kaggle; see [`scripts/README.md`](scripts/README.md).
 
 ## Project structure
 
