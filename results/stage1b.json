@@ -1,0 +1,1267 @@
+{
+ "run": "stage1b",
+ "code_commit": "f43c461",
+ "date": "2026-11-27",
+ "device": "cuda",
+ "layer": 12,
+ "clips": {
+  "listed": 14886,
+  "used": 14886,
+  "per_split": {
+   "train": 10980,
+   "val": 3906
+  }
+ },
+ "preprocessing": {
+  "protocol": "964c017be3a8",
+  "cut200": "dc9b97ae7bfd",
+  "level25": "7644abeebbcc",
+  "cut200_level25": "a76c6e06b32e"
+ },
+ "limit_per_split_label": 0,
+ "scores": {
+  "S/protocol/call/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3522,
+   "macro_auc": {
+    "value": 0.6061,
+    "low": 0.5715,
+    "high": 0.6421
+   }
+  },
+  "S/protocol/call/species": {
+   "clips": 3192,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.4137,
+   "macro_auc": {
+    "value": 0.6232,
+    "low": 0.598,
+    "high": 0.6485
+   }
+  },
+  "S/protocol/clip/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3432,
+   "macro_auc": {
+    "value": 0.5639,
+    "low": 0.5278,
+    "high": 0.6014
+   }
+  },
+  "S/protocol/clip/species": {
+   "clips": 3457,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.3062,
+   "macro_auc": {
+    "value": 0.5124,
+    "low": 0.4861,
+    "high": 0.5382
+   }
+  },
+  "S/protocol/background/ecotype": {
+   "clips": 1894,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3345,
+   "macro_auc": {
+    "value": 0.5148,
+    "low": 0.482,
+    "high": 0.5487
+   }
+  },
+  "S/protocol/background/species": {
+   "clips": 3226,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.2897,
+   "macro_auc": {
+    "value": 0.4815,
+    "low": 0.4588,
+    "high": 0.5037
+   }
+  },
+  "S/protocol/far/ecotype": {
+   "clips": 1484,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3484,
+   "macro_auc": {
+    "value": 0.5299,
+    "low": 0.4927,
+    "high": 0.5681
+   }
+  },
+  "S/protocol/far/species": {
+   "clips": 2682,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.2829,
+   "macro_auc": {
+    "value": 0.4736,
+    "low": 0.4486,
+    "high": 0.4997
+   }
+  },
+  "S/cut200/call/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3604,
+   "macro_auc": {
+    "value": 0.6108,
+    "low": 0.5773,
+    "high": 0.6448
+   }
+  },
+  "S/cut200/call/species": {
+   "clips": 3192,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.4175,
+   "macro_auc": {
+    "value": 0.6112,
+    "low": 0.5853,
+    "high": 0.6394
+   }
+  },
+  "S/cut200/clip/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3512,
+   "macro_auc": {
+    "value": 0.5641,
+    "low": 0.5277,
+    "high": 0.6002
+   }
+  },
+  "S/cut200/clip/species": {
+   "clips": 3457,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3751,
+   "macro_auc": {
+    "value": 0.5441,
+    "low": 0.5167,
+    "high": 0.5726
+   }
+  },
+  "S/cut200/background/ecotype": {
+   "clips": 1894,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3391,
+   "macro_auc": {
+    "value": 0.5197,
+    "low": 0.4866,
+    "high": 0.5511
+   }
+  },
+  "S/cut200/background/species": {
+   "clips": 3226,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3247,
+   "macro_auc": {
+    "value": 0.4992,
+    "low": 0.4709,
+    "high": 0.5261
+   }
+  },
+  "S/cut200/far/ecotype": {
+   "clips": 1484,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3568,
+   "macro_auc": {
+    "value": 0.532,
+    "low": 0.4947,
+    "high": 0.5693
+   }
+  },
+  "S/cut200/far/species": {
+   "clips": 2682,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3134,
+   "macro_auc": {
+    "value": 0.4844,
+    "low": 0.4584,
+    "high": 0.5119
+   }
+  },
+  "A/protocol/call/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.4052,
+   "macro_auc": {
+    "value": 0.7228,
+    "low": 0.6983,
+    "high": 0.7462
+   }
+  },
+  "A/protocol/call/species": {
+   "clips": 3192,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7061,
+   "macro_auc": {
+    "value": 0.8677,
+    "low": 0.8522,
+    "high": 0.8834
+   }
+  },
+  "A/protocol/clip/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 1.0,
+   "balanced_accuracy": 0.3579,
+   "macro_auc": {
+    "value": 0.6994,
+    "low": 0.676,
+    "high": 0.7241
+   }
+  },
+  "A/protocol/clip/species": {
+   "clips": 3457,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7101,
+   "macro_auc": {
+    "value": 0.8669,
+    "low": 0.8504,
+    "high": 0.8824
+   }
+  },
+  "A/protocol/background/ecotype": {
+   "clips": 1894,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3364,
+   "macro_auc": {
+    "value": 0.679,
+    "low": 0.6508,
+    "high": 0.7059
+   }
+  },
+  "A/protocol/background/species": {
+   "clips": 3226,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.6882,
+   "macro_auc": {
+    "value": 0.8655,
+    "low": 0.8508,
+    "high": 0.8816
+   }
+  },
+  "A/protocol/far/ecotype": {
+   "clips": 1484,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.3245,
+   "macro_auc": {
+    "value": 0.6706,
+    "low": 0.6428,
+    "high": 0.6986
+   }
+  },
+  "A/protocol/far/species": {
+   "clips": 2682,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.698,
+   "macro_auc": {
+    "value": 0.8721,
+    "low": 0.8569,
+    "high": 0.8886
+   }
+  },
+  "A/cut200/call/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.4173,
+   "macro_auc": {
+    "value": 0.7385,
+    "low": 0.7145,
+    "high": 0.7635
+   }
+  },
+  "A/cut200/call/species": {
+   "clips": 3192,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7252,
+   "macro_auc": {
+    "value": 0.8858,
+    "low": 0.8709,
+    "high": 0.8999
+   }
+  },
+  "A/cut200/clip/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 1.0,
+   "balanced_accuracy": 0.353,
+   "macro_auc": {
+    "value": 0.7056,
+    "low": 0.6842,
+    "high": 0.7295
+   }
+  },
+  "A/cut200/clip/species": {
+   "clips": 3457,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7418,
+   "macro_auc": {
+    "value": 0.8906,
+    "low": 0.8759,
+    "high": 0.9037
+   }
+  },
+  "A/cut200/background/ecotype": {
+   "clips": 1894,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3328,
+   "macro_auc": {
+    "value": 0.6927,
+    "low": 0.6665,
+    "high": 0.7192
+   }
+  },
+  "A/cut200/background/species": {
+   "clips": 3226,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7133,
+   "macro_auc": {
+    "value": 0.8854,
+    "low": 0.8717,
+    "high": 0.8995
+   }
+  },
+  "A/cut200/far/ecotype": {
+   "clips": 1484,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3491,
+   "macro_auc": {
+    "value": 0.6958,
+    "low": 0.6668,
+    "high": 0.725
+   }
+  },
+  "A/cut200/far/species": {
+   "clips": 2682,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.6973,
+   "macro_auc": {
+    "value": 0.8783,
+    "low": 0.8632,
+    "high": 0.8938
+   }
+  },
+  "A/level25/call/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.4218,
+   "macro_auc": {
+    "value": 0.7526,
+    "low": 0.7302,
+    "high": 0.7755
+   }
+  },
+  "A/level25/call/species": {
+   "clips": 3192,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.6894,
+   "macro_auc": {
+    "value": 0.8591,
+    "low": 0.8419,
+    "high": 0.8761
+   }
+  },
+  "A/level25/clip/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.3833,
+   "macro_auc": {
+    "value": 0.734,
+    "low": 0.7099,
+    "high": 0.7574
+   }
+  },
+  "A/level25/clip/species": {
+   "clips": 3457,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.6946,
+   "macro_auc": {
+    "value": 0.8552,
+    "low": 0.8367,
+    "high": 0.8725
+   }
+  },
+  "A/level25/background/ecotype": {
+   "clips": 1894,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3395,
+   "macro_auc": {
+    "value": 0.7105,
+    "low": 0.6856,
+    "high": 0.734
+   }
+  },
+  "A/level25/background/species": {
+   "clips": 3226,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.683,
+   "macro_auc": {
+    "value": 0.8555,
+    "low": 0.8391,
+    "high": 0.8721
+   }
+  },
+  "A/level25/far/ecotype": {
+   "clips": 1484,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.3337,
+   "macro_auc": {
+    "value": 0.6854,
+    "low": 0.6614,
+    "high": 0.7107
+   }
+  },
+  "A/level25/far/species": {
+   "clips": 2682,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.6997,
+   "macro_auc": {
+    "value": 0.8576,
+    "low": 0.8402,
+    "high": 0.8757
+   }
+  },
+  "A/cut200_level25/call/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.4209,
+   "macro_auc": {
+    "value": 0.7455,
+    "low": 0.7232,
+    "high": 0.7694
+   }
+  },
+  "A/cut200_level25/call/species": {
+   "clips": 3192,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7439,
+   "macro_auc": {
+    "value": 0.8926,
+    "low": 0.8781,
+    "high": 0.9062
+   }
+  },
+  "A/cut200_level25/clip/ecotype": {
+   "clips": 2069,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.1,
+   "balanced_accuracy": 0.3939,
+   "macro_auc": {
+    "value": 0.7404,
+    "low": 0.7152,
+    "high": 0.7651
+   }
+  },
+  "A/cut200_level25/clip/species": {
+   "clips": 3457,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7433,
+   "macro_auc": {
+    "value": 0.8901,
+    "low": 0.8748,
+    "high": 0.9038
+   }
+  },
+  "A/cut200_level25/background/ecotype": {
+   "clips": 1894,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.3336,
+   "macro_auc": {
+    "value": 0.7182,
+    "low": 0.6929,
+    "high": 0.7432
+   }
+  },
+  "A/cut200_level25/background/species": {
+   "clips": 3226,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7232,
+   "macro_auc": {
+    "value": 0.8883,
+    "low": 0.8747,
+    "high": 0.902
+   }
+  },
+  "A/cut200_level25/far/ecotype": {
+   "clips": 1484,
+   "classes": [
+    "KW_NRKW",
+    "KW_OKW",
+    "KW_SAR",
+    "KW_SRKW",
+    "KW_TKW"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.333,
+   "macro_auc": {
+    "value": 0.7118,
+    "low": 0.6837,
+    "high": 0.7396
+   }
+  },
+  "A/cut200_level25/far/species": {
+   "clips": 2682,
+   "classes": [
+    "abiotic",
+    "humpback",
+    "killer_whale"
+   ],
+   "strength": 0.01,
+   "balanced_accuracy": 0.7158,
+   "macro_auc": {
+    "value": 0.8887,
+    "low": 0.8738,
+    "high": 0.9034
+   }
+  }
+ },
+ "chance": {
+  "S/ecotype": {
+   "seeds": 20,
+   "mean": 0.5236,
+   "sd": 0.0998,
+   "min": 0.3202,
+   "max": 0.6935,
+   "q025": 0.3602,
+   "q975": 0.6893
+  },
+  "S/species": {
+   "seeds": 20,
+   "mean": 0.5226,
+   "sd": 0.0426,
+   "min": 0.4147,
+   "max": 0.5738,
+   "q025": 0.432,
+   "q975": 0.5733
+  },
+  "A/ecotype": {
+   "seeds": 20,
+   "mean": 0.5063,
+   "sd": 0.0207,
+   "min": 0.4637,
+   "max": 0.5493,
+   "q025": 0.4706,
+   "q975": 0.5422
+  },
+  "A/species": {
+   "seeds": 20,
+   "mean": 0.4826,
+   "sd": 0.0402,
+   "min": 0.4061,
+   "max": 0.552,
+   "q025": 0.4159,
+   "q975": 0.545
+  }
+ },
+ "per_site": {
+  "S/ecotype/call": {
+   "LimeKiln": {
+    "clips": 303,
+    "classes": {
+     "KW_SRKW": 303
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.5399
+   },
+   "NorthBc": {
+    "clips": 1200,
+    "classes": {
+     "KW_NRKW": 400,
+     "KW_OKW": 400,
+     "KW_TKW": 400
+    },
+    "auc_within_site": 0.598,
+    "auc_without_site": 0.3224
+   },
+   "StrGeoS1": {
+    "clips": 166,
+    "classes": {
+     "KW_TKW": 116,
+     "KW_SRKW": 50
+    },
+    "auc_within_site": 0.8822,
+    "auc_without_site": 0.5898
+   },
+   "orcasound_lab": {
+    "clips": 400,
+    "classes": {
+     "KW_SRKW": 400
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.7244
+   }
+  },
+  "S/ecotype/background": {
+   "LimeKiln": {
+    "clips": 228,
+    "classes": {
+     "KW_SRKW": 228
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.4681
+   },
+   "NorthBc": {
+    "clips": 1173,
+    "classes": {
+     "KW_OKW": 397,
+     "KW_NRKW": 392,
+     "KW_TKW": 384
+    },
+    "auc_within_site": 0.4291,
+    "auc_without_site": 0.1526
+   },
+   "StrGeoS1": {
+    "clips": 166,
+    "classes": {
+     "KW_TKW": 116,
+     "KW_SRKW": 50
+    },
+    "auc_within_site": 0.6684,
+    "auc_without_site": 0.4757
+   },
+   "orcasound_lab": {
+    "clips": 327,
+    "classes": {
+     "KW_SRKW": 327
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.6121
+   }
+  },
+  "S/species/call": {
+   "LimeKiln": {
+    "clips": 429,
+    "classes": {
+     "killer_whale": 303,
+     "abiotic": 77,
+     "humpback": 49
+    },
+    "auc_within_site": 0.5953,
+    "auc_without_site": 0.6317
+   },
+   "NorthBc": {
+    "clips": 2000,
+    "classes": {
+     "killer_whale": 1200,
+     "abiotic": 400,
+     "humpback": 400
+    },
+    "auc_within_site": 0.555,
+    "auc_without_site": 0.6763
+   },
+   "StrGeoS1": {
+    "clips": 344,
+    "classes": {
+     "humpback": 176,
+     "killer_whale": 166,
+     "abiotic": 2
+    },
+    "auc_within_site": 0.5462,
+    "auc_without_site": 0.6204
+   },
+   "orcasound_lab": {
+    "clips": 419,
+    "classes": {
+     "killer_whale": 400,
+     "abiotic": 19
+    },
+    "auc_within_site": 0.4826,
+    "auc_without_site": 0.5707
+   }
+  },
+  "S/species/background": {
+   "LimeKiln": {
+    "clips": 309,
+    "classes": {
+     "killer_whale": 228,
+     "abiotic": 42,
+     "humpback": 39
+    },
+    "auc_within_site": 0.4561,
+    "auc_without_site": 0.4721
+   },
+   "NorthBc": {
+    "clips": 1963,
+    "classes": {
+     "killer_whale": 1173,
+     "humpback": 398,
+     "abiotic": 392
+    },
+    "auc_within_site": 0.4655,
+    "auc_without_site": 0.5174
+   },
+   "StrGeoS1": {
+    "clips": 344,
+    "classes": {
+     "humpback": 176,
+     "killer_whale": 166,
+     "abiotic": 2
+    },
+    "auc_within_site": 0.4087,
+    "auc_without_site": 0.4569
+   },
+   "orcasound_lab": {
+    "clips": 610,
+    "classes": {
+     "killer_whale": 327,
+     "abiotic": 283
+    },
+    "auc_within_site": 0.7119,
+    "auc_without_site": 0.5205
+   }
+  },
+  "A/ecotype/call": {
+   "LimeKiln": {
+    "clips": 303,
+    "classes": {
+     "KW_SRKW": 303
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.7237
+   },
+   "NorthBc": {
+    "clips": 1200,
+    "classes": {
+     "KW_NRKW": 400,
+     "KW_OKW": 400,
+     "KW_TKW": 400
+    },
+    "auc_within_site": 0.6823,
+    "auc_without_site": 0.8282
+   },
+   "StrGeoS1": {
+    "clips": 166,
+    "classes": {
+     "KW_TKW": 116,
+     "KW_SRKW": 50
+    },
+    "auc_within_site": 0.8961,
+    "auc_without_site": 0.7035
+   },
+   "orcasound_lab": {
+    "clips": 400,
+    "classes": {
+     "KW_SRKW": 400
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.7175
+   }
+  },
+  "A/ecotype/background": {
+   "LimeKiln": {
+    "clips": 228,
+    "classes": {
+     "KW_SRKW": 228
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.6857
+   },
+   "NorthBc": {
+    "clips": 1173,
+    "classes": {
+     "KW_OKW": 397,
+     "KW_NRKW": 392,
+     "KW_TKW": 384
+    },
+    "auc_within_site": 0.6549,
+    "auc_without_site": 0.78
+   },
+   "StrGeoS1": {
+    "clips": 166,
+    "classes": {
+     "KW_TKW": 116,
+     "KW_SRKW": 50
+    },
+    "auc_within_site": 0.9166,
+    "auc_without_site": 0.6502
+   },
+   "orcasound_lab": {
+    "clips": 327,
+    "classes": {
+     "KW_SRKW": 327
+    },
+    "auc_within_site": null,
+    "auc_without_site": 0.6788
+   }
+  },
+  "A/species/call": {
+   "LimeKiln": {
+    "clips": 429,
+    "classes": {
+     "killer_whale": 303,
+     "abiotic": 77,
+     "humpback": 49
+    },
+    "auc_within_site": 0.8422,
+    "auc_without_site": 0.871
+   },
+   "NorthBc": {
+    "clips": 2000,
+    "classes": {
+     "killer_whale": 1200,
+     "abiotic": 400,
+     "humpback": 400
+    },
+    "auc_within_site": 0.8635,
+    "auc_without_site": 0.8682
+   },
+   "StrGeoS1": {
+    "clips": 344,
+    "classes": {
+     "humpback": 176,
+     "killer_whale": 166,
+     "abiotic": 2
+    },
+    "auc_within_site": 0.9115,
+    "auc_without_site": 0.8527
+   },
+   "orcasound_lab": {
+    "clips": 419,
+    "classes": {
+     "killer_whale": 400,
+     "abiotic": 19
+    },
+    "auc_within_site": 0.6166,
+    "auc_without_site": 0.8748
+   }
+  },
+  "A/species/background": {
+   "LimeKiln": {
+    "clips": 309,
+    "classes": {
+     "killer_whale": 228,
+     "abiotic": 42,
+     "humpback": 39
+    },
+    "auc_within_site": 0.7785,
+    "auc_without_site": 0.8702
+   },
+   "NorthBc": {
+    "clips": 1963,
+    "classes": {
+     "killer_whale": 1173,
+     "humpback": 398,
+     "abiotic": 392
+    },
+    "auc_within_site": 0.8606,
+    "auc_without_site": 0.8845
+   },
+   "StrGeoS1": {
+    "clips": 344,
+    "classes": {
+     "humpback": 176,
+     "killer_whale": 166,
+     "abiotic": 2
+    },
+    "auc_within_site": 0.8722,
+    "auc_without_site": 0.8508
+   },
+   "orcasound_lab": {
+    "clips": 610,
+    "classes": {
+     "killer_whale": 327,
+     "abiotic": 283
+    },
+    "auc_within_site": 0.8389,
+    "auc_without_site": 0.8677
+   }
+  }
+ },
+ "differences": {
+  "A_minus_S/ecotype": {
+   "clips": 2069,
+   "value": 0.1167,
+   "low": 0.0813,
+   "high": 0.1521
+  },
+  "S/call_minus_background/ecotype": {
+   "clips": 1894,
+   "value": 0.0945,
+   "low": 0.0759,
+   "high": 0.1142
+  },
+  "S/call_minus_far/ecotype": {
+   "clips": 1484,
+   "value": 0.0791,
+   "low": 0.0565,
+   "high": 0.1007
+  },
+  "S/cut500_minus_cut200/ecotype": {
+   "clips": 2069,
+   "value": -0.0047,
+   "low": -0.0107,
+   "high": 0.0013
+  },
+  "A/call_minus_background/ecotype": {
+   "clips": 1894,
+   "value": 0.0405,
+   "low": 0.0233,
+   "high": 0.0584
+  },
+  "A/call_minus_far/ecotype": {
+   "clips": 1484,
+   "value": 0.0386,
+   "low": 0.02,
+   "high": 0.0582
+  },
+  "A/cut500_minus_cut200/ecotype": {
+   "clips": 2069,
+   "value": -0.0158,
+   "low": -0.0376,
+   "high": 0.001
+  },
+  "A/level25_minus_level45/ecotype": {
+   "clips": 2069,
+   "value": 0.0299,
+   "low": 0.017,
+   "high": 0.0432
+  },
+  "A/level25_minus_level45_at_200/ecotype": {
+   "clips": 2069,
+   "value": 0.007,
+   "low": -0.0065,
+   "high": 0.0213
+  },
+  "A/call_minus_background_at_level25/ecotype": {
+   "clips": 1894,
+   "value": 0.0364,
+   "low": 0.0204,
+   "high": 0.0544
+  },
+  "A_minus_S/species": {
+   "clips": 3192,
+   "value": 0.2445,
+   "low": 0.2146,
+   "high": 0.2738
+  },
+  "S/call_minus_background/species": {
+   "clips": 2961,
+   "value": 0.0514,
+   "low": 0.0341,
+   "high": 0.0684
+  },
+  "S/call_minus_far/species": {
+   "clips": 2417,
+   "value": 0.036,
+   "low": 0.0143,
+   "high": 0.0563
+  },
+  "S/cut500_minus_cut200/species": {
+   "clips": 3192,
+   "value": 0.012,
+   "low": -0.0046,
+   "high": 0.0276
+  },
+  "A/call_minus_background/species": {
+   "clips": 2961,
+   "value": 0.0057,
+   "low": -0.0061,
+   "high": 0.0157
+  },
+  "A/call_minus_far/species": {
+   "clips": 2417,
+   "value": 0.0079,
+   "low": -0.004,
+   "high": 0.02
+  },
+  "A/cut500_minus_cut200/species": {
+   "clips": 3192,
+   "value": -0.0181,
+   "low": -0.0268,
+   "high": -0.0099
+  },
+  "A/level25_minus_level45/species": {
+   "clips": 3192,
+   "value": -0.0086,
+   "low": -0.0142,
+   "high": -0.0026
+  },
+  "A/level25_minus_level45_at_200/species": {
+   "clips": 3192,
+   "value": 0.0068,
+   "low": 0.0014,
+   "high": 0.0127
+  },
+  "A/call_minus_background_at_level25/species": {
+   "clips": 2961,
+   "value": 0.0034,
+   "low": -0.0083,
+   "high": 0.0138
+  }
+ },
+ "seconds": 3540
+}
