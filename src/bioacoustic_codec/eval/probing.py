@@ -7,6 +7,7 @@ label, so that clips of one file stay together.
 
 from __future__ import annotations
 
+import copy
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 
@@ -60,14 +61,22 @@ def fit_probe(
     strengths: Sequence[float] = STRENGTHS,
     seed: int = 0,
 ) -> Probe:
-    """Standardised, class-weighted logistic regression; L2 strength chosen on val by macro AUC."""
+    """Standardised, class-weighted logistic regression; L2 strength chosen on val by macro AUC.
+
+    The strengths are fitted from the most to the least regularised, each starting from the
+    previous solution (warm start). The problem is convex, so the solution is the same; it is
+    only reached in fewer iterations.
+    """
     best: Probe | None = None
-    for c in strengths:
-        model = make_pipeline(
-            StandardScaler(),
-            LogisticRegression(C=c, class_weight="balanced", max_iter=2000, random_state=seed),
-        )
-        model.fit(x_train, y_train)
+    scaler = StandardScaler().fit(x_train)
+    z_train = scaler.transform(x_train)
+    lr = LogisticRegression(
+        class_weight="balanced", max_iter=2000, random_state=seed, warm_start=True
+    )
+    for c in sorted(strengths):
+        lr.set_params(C=c)
+        lr.fit(z_train, y_train)
+        model = make_pipeline(scaler, copy.deepcopy(lr))
         classes = tuple(str(k) for k in model.classes_)
         proba = np.asarray(model.predict_proba(x_val), dtype=np.float64)
         candidate = Probe(model, classes, c, macro_auc(y_val, proba, classes))
