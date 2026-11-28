@@ -28,6 +28,8 @@ Model weights are downloaded at run time and never committed: AVES is checked ag
 | `kaggle_preprocessing_study.py` | choice of the preprocessing settings, train sites | `results/preprocessing_study.json` |
 | `kaggle_stage1.py` | 1: log-mel floor, AVES ceiling and controls, train and validation sites | `results/stage1.json` |
 | `kaggle_stage1b.py` | 1, complementary run: chance over 20 shuffles, per-site scores, both cut-offs and levels | `results/stage1b.json` |
+| `kaggle_stage2a.py` | 2a, encoding (GPU): Mimi, DAC, AVES and log-mel features of train and val clips, reconstruction on val sites, speech control | `stage2a_features.npz`, `stage2a_reconstruction.csv`, `stage2a_speech.csv`, `stage2a_encode.json` (Kaggle outputs, not committed) |
+| `kaggle_stage2a_probe.py` | 2a, probing (CPU) on the encoding outputs: scores, chance, within-site, differences, reconstruction summary | `results/stage2a.json` |
 
 Most scripts can be tried locally on a small sample through environment variables (`STUDY_CLIPS`, `STAGE1_CLIPS`, `STAGE1B_CLIPS` pointing to a folder with a `manifest.csv`, and a `*_LIMIT` to cap the number of clips).
 
@@ -36,3 +38,4 @@ Most scripts can be tried locally on a small sample through environment variable
 - `code_commit` in a Kaggle record is the commit of the package wheel the run installed. The script itself was committed with the record, often on a later commit; read the script at the commit that added the record.
 - Records written before stage 2b hold the commit, clip counts and settings, but not the SHA-256 of the split files, the model revisions or library versions; the split files are versioned, so the commit identifies them. `results/stage0_roundtrip.json` also carries a `date` and a `note` added by hand when it was committed.
 - Local inputs not produced by a versioned command: `data/objects.json` is the bucket listing (`bioacoustic_codec.data.remote.list_objects()` written as JSON), and `data/signal_sample.csv` is described in [`docs/SIGNAL.md`](../docs/SIGNAL.md) (section Reproduce).
+- `results/stage2a.json` comes from a first encoding run that held the probing too and reached the Kaggle session limit during it. Its features and reconstruction scores were kept and probed by `kaggle_stage2a_probe.py` (`probe_code_commit`); `code_commit` is the wheel of the encoding run. Its speech control and pipeline checks were never written (`speech` is null); the speech control runs again in stage 2b.
