@@ -30,6 +30,8 @@ Model weights are downloaded at run time and never committed: AVES is checked ag
 | `kaggle_stage1b.py` | 1, complementary run: chance over 20 shuffles, per-site scores, both cut-offs and levels | `results/stage1b.json` |
 | `kaggle_stage2a.py` | 2a, encoding (GPU): Mimi, DAC, AVES and log-mel features of train and val clips, reconstruction on val sites, speech control | `stage2a_features.npz`, `stage2a_reconstruction.csv`, `stage2a_speech.csv`, `stage2a_encode.json` (Kaggle outputs, not committed) |
 | `kaggle_stage2a_probe.py` | 2a, probing (CPU) on the encoding outputs: scores, chance, within-site, differences, reconstruction summary | `results/stage2a.json` |
+| `kaggle_stage2b.py` | 2b, encoding (GPU): test-site features of every system, reconstruction and speech control; encoder output before quantisation of M and D0 for every clip | `stage2b_features.npz`, `stage2b_reconstruction.csv`, `stage2b_speech.csv`, `stage2b_encode.json` (Kaggle outputs, not committed) |
+| `kaggle_stage2b_probe.py` | 2b, probing (CPU): trained on train sites, strength chosen on val sites, scored once on test sites; outcome of H1 | `results/stage2b.json` |
 
 Most scripts can be tried locally on a small sample through environment variables (`STUDY_CLIPS`, `STAGE1_CLIPS`, `STAGE1B_CLIPS` pointing to a folder with a `manifest.csv`, and a `*_LIMIT` to cap the number of clips).
 
