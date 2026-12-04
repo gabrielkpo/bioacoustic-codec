@@ -5,7 +5,7 @@
 
 Adapting a neural audio codec to killer whale (orca) hydrophone audio, with a first codebook distilled from a bioacoustic encoder instead of a speech model.
 
-> **Research in progress.** Stages 0 and 1 of the [protocol](docs/PROTOCOL.md) are done; stage 2 (off-the-shelf codecs) is running. No codec has been fine-tuned and no test-site result exists yet: the numbers below are validation-site references, not results of the method.
+> **Research in progress.** Stages 0 to 2 of the [protocol](docs/PROTOCOL.md) are done: off-the-shelf codecs are measured, on test sites once. No codec has been fine-tuned yet.
 
 ## Why
 
@@ -60,6 +60,24 @@ Stage 1 checks that the task is learnable across sites: a linear probe reads a l
 
 Records: [`results/stage1.json`](results/stage1.json), [`results/stage1b.json`](results/stage1b.json). Chance ranges and within-site scores were measured with the 500 Hz filter of protocol version 1.2.
 
+### Stage 2: off-the-shelf codecs on test sites
+
+Probes trained on train sites, strength chosen on validation sites, scored once on the three test sites; first codebook alone, call summary, macro AUC with 95 % intervals over recordings.
+
+| Representation | Ecotype (5 classes) | Species (3 classes) |
+|---|---|---|
+| Log-mel spectrogram | 0.531 (0.497 to 0.564) | 0.738 (0.704 to 0.771) |
+| Mimi, codebook 1 | 0.668 (0.645 to 0.691) | 0.813 (0.790 to 0.838) |
+| DAC, codebook 1 | 0.558 (0.526 to 0.588) | 0.789 (0.758 to 0.820) |
+| AVES, layer 12 | **0.714** (0.672 to 0.758) | **0.935** (0.921 to 0.947) |
+
+- **H1** (each codec's first codebook below AVES by at least 0.05): supported for DAC (AVES minus DAC +0.156, 0.107 to 0.205), inconclusive for Mimi (+0.046, 0.004 to 0.090); overall inconclusive. DAC, the codec to be fine-tuned, keeps little ecotype information in its first codebook.
+- On validation sites DAC's first codebook scored 0.709 for ecotype; on test sites it falls to 0.558, and removing the call no longer lowers it. Its validation score came mostly from the recording site.
+- Before quantisation, DAC's encoder output scores 0.595 for ecotype: the encoder itself extracts little, and quantisation loses a little more. For Mimi, quantisation loses species information (0.938 before, 0.813 after).
+- Reconstruction (mel distance, lower is better, 200 Hz to 12 kHz): DAC 0.142 with 9 codebooks, Mimi 0.264.
+
+Records: [`results/stage2a.json`](results/stage2a.json) (validation sites), [`results/stage2b.json`](results/stage2b.json) (test sites).
+
 ## Status / Roadmap
 
 Stages follow the [protocol](docs/PROTOCOL.md) (section 8); each one has a gate written before it is run.
@@ -69,7 +87,7 @@ Stages follow the [protocol](docs/PROTOCOL.md) (section 8); each one has a gate 
 | Data | Partial reads of the public bucket, site-level split, evaluation clips and training audio ([docs/DATA.md](docs/DATA.md)); signal study and preprocessing ([docs/SIGNAL.md](docs/SIGNAL.md)) | done |
 | 0 | Pipeline checks (metrics, probes, codec round trip); protocol frozen | done |
 | 1 | Floor (log-mel) and ceiling (AVES) probes, controls, preprocessing checks | done |
-| 2 | Off-the-shelf Mimi and DAC: probing per codebook level, reconstruction, speech control | running |
+| 2 | Off-the-shelf Mimi and DAC: probing per codebook level, reconstruction, speech control | done |
 | 3 | Timed pilot of the fine-tuning (small paid GPU budget) | planned |
 | 4 | DAC fine-tuned without and with the AVES-distilled first codebook | planned |
 | 5 | Single evaluation on test sites; release of the fine-tuned codec and a short research note | planned |

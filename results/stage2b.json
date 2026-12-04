@@ -1,0 +1,1848 @@
+{
+ "run": "stage2b",
+ "code_commit": "0aa7155",
+ "date": "2026-12-04",
+ "device": "cuda",
+ "preprocessing": {
+  "protocol": "dc9b97ae7bfd"
+ },
+ "limit_per_split_label": 0,
+ "provenance": {
+  "clip_list_sha256": "8f9ddd8cb3447ba668a09416a92decabbe2ef2585937cca4a8b1265ed7f38be9",
+  "manifest_sha256": "39850e3b5f09c42d1a80ed1ef907958a712aadfe36ee5f2273551592b1352d37",
+  "mimi_revision": "89091b3e466eb6a9d11e537bf26b144f194978f7",
+  "dac_version": "1.0.0",
+  "aves_sha256": "7a7dfaff2ea0b617cae1d82d7831e766be2a9ac00e37962a26f0a1b285be2530",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2"
+ },
+ "checks": {
+  "dac_sum_matches_encoder": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mimi_frames_per_second": [
+   12.6,
+   12.6,
+   12.679,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6,
+   12.6
+  ],
+  "dac_frames_per_second": [
+   86.2,
+   86.2,
+   86.2169,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2,
+   86.2
+  ],
+  "mimi_codes_from_captured_input": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "probe_code_commit": "0aa7155",
+ "clips": {
+  "listed": 17732,
+  "used": 17732,
+  "per_split": {
+   "train": 10980,
+   "val": 3906,
+   "test": 2846
+  }
+ },
+ "scores": {
+  "M/protocol/pre/call/ecotype": {
+   "clips": 2002,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.6451,
+    "low": 0.6025,
+    "high": 0.6979
+   },
+   "balanced_accuracy": 0.3187
+  },
+  "M/protocol/pre/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.6196,
+    "low": 0.5721,
+    "high": 0.6833
+   },
+   "balanced_accuracy": 0.3629
+  },
+  "M/protocol/pre/call/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.9379,
+    "low": 0.9244,
+    "high": 0.9502
+   },
+   "balanced_accuracy": 0.8097
+  },
+  "M/protocol/pre/clip/ecotype": {
+   "clips": 2002,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.6697,
+    "low": 0.6238,
+    "high": 0.7199
+   },
+   "balanced_accuracy": 0.3258
+  },
+  "M/protocol/pre/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.6893,
+    "low": 0.6339,
+    "high": 0.7463
+   },
+   "balanced_accuracy": 0.3936
+  },
+  "M/protocol/pre/clip/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.9286,
+    "low": 0.9148,
+    "high": 0.9412
+   },
+   "balanced_accuracy": 0.7754
+  },
+  "D/protocol/pre/call/ecotype": {
+   "clips": 2002,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.5952,
+    "low": 0.5677,
+    "high": 0.6231
+   },
+   "balanced_accuracy": 0.3149
+  },
+  "D/protocol/pre/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.6737,
+    "low": 0.64,
+    "high": 0.7086
+   },
+   "balanced_accuracy": 0.3633
+  },
+  "D/protocol/pre/call/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.8676,
+    "low": 0.845,
+    "high": 0.8879
+   },
+   "balanced_accuracy": 0.693
+  },
+  "D/protocol/pre/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6541,
+    "low": 0.6156,
+    "high": 0.6914
+   },
+   "balanced_accuracy": 0.2818
+  },
+  "D/protocol/pre/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7162,
+    "low": 0.6755,
+    "high": 0.7559
+   },
+   "balanced_accuracy": 0.338
+  },
+  "D/protocol/pre/clip/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.8387,
+    "low": 0.8071,
+    "high": 0.866
+   },
+   "balanced_accuracy": 0.644
+  },
+  "S/protocol/mel/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5312,
+    "low": 0.4972,
+    "high": 0.5644
+   },
+   "balanced_accuracy": 0.2313
+  },
+  "S/protocol/mel/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5089,
+    "low": 0.4784,
+    "high": 0.5435
+   },
+   "balanced_accuracy": 0.2659
+  },
+  "S/protocol/mel/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7376,
+    "low": 0.7038,
+    "high": 0.7706
+   },
+   "balanced_accuracy": 0.5682
+  },
+  "S/protocol/mel/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.4948,
+    "low": 0.4602,
+    "high": 0.5289
+   },
+   "balanced_accuracy": 0.2085
+  },
+  "S/protocol/mel/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.47,
+    "low": 0.4387,
+    "high": 0.5062
+   },
+   "balanced_accuracy": 0.2477
+  },
+  "S/protocol/mel/clip/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7089,
+    "low": 0.6699,
+    "high": 0.7463
+   },
+   "balanced_accuracy": 0.5159
+  },
+  "S/protocol/mel/removed/ecotype": {
+   "clips": 1744,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5048,
+    "low": 0.474,
+    "high": 0.539
+   },
+   "balanced_accuracy": 0.2114
+  },
+  "S/protocol/mel/removed/ecotype_without_sar": {
+   "clips": 1515,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.4809,
+    "low": 0.4523,
+    "high": 0.5102
+   },
+   "balanced_accuracy": 0.2441
+  },
+  "S/protocol/mel/removed/species": {
+   "clips": 2542,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7162,
+    "low": 0.6863,
+    "high": 0.7458
+   },
+   "balanced_accuracy": 0.5162
+  },
+  "M/protocol/cum1/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.668,
+    "low": 0.6454,
+    "high": 0.6909
+   },
+   "balanced_accuracy": 0.294
+  },
+  "M/protocol/cum1/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.6172,
+    "low": 0.5865,
+    "high": 0.6454
+   },
+   "balanced_accuracy": 0.2905
+  },
+  "M/protocol/cum1/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.8134,
+    "low": 0.7901,
+    "high": 0.8383
+   },
+   "balanced_accuracy": 0.7138
+  },
+  "M/protocol/cum1/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6827,
+    "low": 0.6489,
+    "high": 0.7195
+   },
+   "balanced_accuracy": 0.3911
+  },
+  "M/protocol/cum1/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5891,
+    "low": 0.547,
+    "high": 0.633
+   },
+   "balanced_accuracy": 0.3517
+  },
+  "M/protocol/cum1/clip/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.8406,
+    "low": 0.8205,
+    "high": 0.8598
+   },
+   "balanced_accuracy": 0.6822
+  },
+  "M/protocol/alone1/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.668,
+    "low": 0.6454,
+    "high": 0.6909
+   },
+   "balanced_accuracy": 0.294
+  },
+  "M/protocol/alone1/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.6172,
+    "low": 0.5865,
+    "high": 0.6454
+   },
+   "balanced_accuracy": 0.2905
+  },
+  "M/protocol/alone1/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.8134,
+    "low": 0.7901,
+    "high": 0.8383
+   },
+   "balanced_accuracy": 0.7138
+  },
+  "M/protocol/alone1/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6827,
+    "low": 0.6489,
+    "high": 0.7195
+   },
+   "balanced_accuracy": 0.3911
+  },
+  "M/protocol/alone1/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5891,
+    "low": 0.547,
+    "high": 0.633
+   },
+   "balanced_accuracy": 0.3517
+  },
+  "M/protocol/alone1/clip/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.8406,
+    "low": 0.8205,
+    "high": 0.8598
+   },
+   "balanced_accuracy": 0.6822
+  },
+  "M/protocol/cum2/call/ecotype": {
+   "clips": 2002,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.561,
+    "low": 0.5291,
+    "high": 0.5944
+   },
+   "balanced_accuracy": 0.1959
+  },
+  "M/protocol/cum2/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.5947,
+    "low": 0.5588,
+    "high": 0.6397
+   },
+   "balanced_accuracy": 0.2696
+  },
+  "M/protocol/cum2/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.8369,
+    "low": 0.8148,
+    "high": 0.857
+   },
+   "balanced_accuracy": 0.6371
+  },
+  "M/protocol/cum2/clip/ecotype": {
+   "clips": 2002,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6355,
+    "low": 0.6034,
+    "high": 0.672
+   },
+   "balanced_accuracy": 0.296
+  },
+  "M/protocol/cum2/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6583,
+    "low": 0.6184,
+    "high": 0.703
+   },
+   "balanced_accuracy": 0.3675
+  },
+  "M/protocol/cum2/clip/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.8218,
+    "low": 0.7957,
+    "high": 0.844
+   },
+   "balanced_accuracy": 0.6391
+  },
+  "M/protocol/alone2/call/ecotype": {
+   "clips": 2002,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.4832,
+    "low": 0.4493,
+    "high": 0.5262
+   },
+   "balanced_accuracy": 0.1424
+  },
+  "M/protocol/alone2/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.5064,
+    "low": 0.4667,
+    "high": 0.5594
+   },
+   "balanced_accuracy": 0.2002
+  },
+  "M/protocol/alone2/call/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7228,
+    "low": 0.6932,
+    "high": 0.7497
+   },
+   "balanced_accuracy": 0.5211
+  },
+  "M/protocol/alone2/clip/ecotype": {
+   "clips": 2002,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.524,
+    "low": 0.4909,
+    "high": 0.5667
+   },
+   "balanced_accuracy": 0.1806
+  },
+  "M/protocol/alone2/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.5444,
+    "low": 0.4987,
+    "high": 0.6003
+   },
+   "balanced_accuracy": 0.2535
+  },
+  "M/protocol/alone2/clip/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.724,
+    "low": 0.6891,
+    "high": 0.7566
+   },
+   "balanced_accuracy": 0.5233
+  },
+  "M/protocol/cum4/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5741,
+    "low": 0.5467,
+    "high": 0.6026
+   },
+   "balanced_accuracy": 0.2567
+  },
+  "M/protocol/cum4/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5739,
+    "low": 0.5398,
+    "high": 0.603
+   },
+   "balanced_accuracy": 0.3047
+  },
+  "M/protocol/cum4/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.8697,
+    "low": 0.8483,
+    "high": 0.8892
+   },
+   "balanced_accuracy": 0.7313
+  },
+  "M/protocol/cum4/clip/ecotype": {
+   "clips": 2002,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.5967,
+    "low": 0.5693,
+    "high": 0.6287
+   },
+   "balanced_accuracy": 0.2687
+  },
+  "M/protocol/cum4/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6036,
+    "low": 0.57,
+    "high": 0.639
+   },
+   "balanced_accuracy": 0.3222
+  },
+  "M/protocol/cum4/clip/species": {
+   "clips": 2829,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.8405,
+    "low": 0.8181,
+    "high": 0.8585
+   },
+   "balanced_accuracy": 0.6724
+  },
+  "M/protocol/alone4/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5479,
+    "low": 0.5269,
+    "high": 0.5694
+   },
+   "balanced_accuracy": 0.2419
+  },
+  "M/protocol/alone4/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5387,
+    "low": 0.5053,
+    "high": 0.567
+   },
+   "balanced_accuracy": 0.288
+  },
+  "M/protocol/alone4/call/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.7235,
+    "low": 0.696,
+    "high": 0.7485
+   },
+   "balanced_accuracy": 0.5418
+  },
+  "M/protocol/alone4/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5489,
+    "low": 0.5191,
+    "high": 0.5791
+   },
+   "balanced_accuracy": 0.2529
+  },
+  "M/protocol/alone4/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.51,
+    "low": 0.471,
+    "high": 0.5446
+   },
+   "balanced_accuracy": 0.2795
+  },
+  "M/protocol/alone4/clip/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.728,
+    "low": 0.697,
+    "high": 0.7579
+   },
+   "balanced_accuracy": 0.534
+  },
+  "M/protocol/cum8/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5765,
+    "low": 0.5471,
+    "high": 0.6076
+   },
+   "balanced_accuracy": 0.2654
+  },
+  "M/protocol/cum8/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5734,
+    "low": 0.542,
+    "high": 0.6035
+   },
+   "balanced_accuracy": 0.3142
+  },
+  "M/protocol/cum8/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.8764,
+    "low": 0.8559,
+    "high": 0.8957
+   },
+   "balanced_accuracy": 0.7241
+  },
+  "M/protocol/cum8/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5701,
+    "low": 0.5345,
+    "high": 0.6117
+   },
+   "balanced_accuracy": 0.2515
+  },
+  "M/protocol/cum8/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5455,
+    "low": 0.5043,
+    "high": 0.5934
+   },
+   "balanced_accuracy": 0.3016
+  },
+  "M/protocol/cum8/clip/species": {
+   "clips": 2829,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.8499,
+    "low": 0.8276,
+    "high": 0.8694
+   },
+   "balanced_accuracy": 0.6759
+  },
+  "M/protocol/alone8/call/ecotype": {
+   "clips": 2002,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.5417,
+    "low": 0.5235,
+    "high": 0.5607
+   },
+   "balanced_accuracy": 0.219
+  },
+  "M/protocol/alone8/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.5268,
+    "low": 0.5061,
+    "high": 0.5456
+   },
+   "balanced_accuracy": 0.2705
+  },
+  "M/protocol/alone8/call/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6184,
+    "low": 0.5969,
+    "high": 0.6402
+   },
+   "balanced_accuracy": 0.4531
+  },
+  "M/protocol/alone8/clip/ecotype": {
+   "clips": 2002,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6098,
+    "low": 0.5749,
+    "high": 0.6506
+   },
+   "balanced_accuracy": 0.2967
+  },
+  "M/protocol/alone8/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.5769,
+    "low": 0.5397,
+    "high": 0.6223
+   },
+   "balanced_accuracy": 0.3174
+  },
+  "M/protocol/alone8/clip/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6434,
+    "low": 0.6134,
+    "high": 0.6731
+   },
+   "balanced_accuracy": 0.4612
+  },
+  "D/protocol/cum1/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5584,
+    "low": 0.5261,
+    "high": 0.5878
+   },
+   "balanced_accuracy": 0.1895
+  },
+  "D/protocol/cum1/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6089,
+    "low": 0.5762,
+    "high": 0.6407
+   },
+   "balanced_accuracy": 0.2521
+  },
+  "D/protocol/cum1/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7893,
+    "low": 0.7578,
+    "high": 0.8198
+   },
+   "balanced_accuracy": 0.6208
+  },
+  "D/protocol/cum1/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.55,
+    "low": 0.515,
+    "high": 0.5832
+   },
+   "balanced_accuracy": 0.2045
+  },
+  "D/protocol/cum1/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5835,
+    "low": 0.5441,
+    "high": 0.6223
+   },
+   "balanced_accuracy": 0.2598
+  },
+  "D/protocol/cum1/clip/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7351,
+    "low": 0.6951,
+    "high": 0.7716
+   },
+   "balanced_accuracy": 0.5763
+  },
+  "D/protocol/alone1/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5584,
+    "low": 0.5261,
+    "high": 0.5878
+   },
+   "balanced_accuracy": 0.1895
+  },
+  "D/protocol/alone1/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6089,
+    "low": 0.5762,
+    "high": 0.6407
+   },
+   "balanced_accuracy": 0.2521
+  },
+  "D/protocol/alone1/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7893,
+    "low": 0.7578,
+    "high": 0.8198
+   },
+   "balanced_accuracy": 0.6208
+  },
+  "D/protocol/alone1/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.55,
+    "low": 0.515,
+    "high": 0.5832
+   },
+   "balanced_accuracy": 0.2045
+  },
+  "D/protocol/alone1/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5835,
+    "low": 0.5441,
+    "high": 0.6223
+   },
+   "balanced_accuracy": 0.2598
+  },
+  "D/protocol/alone1/clip/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7351,
+    "low": 0.6951,
+    "high": 0.7716
+   },
+   "balanced_accuracy": 0.5763
+  },
+  "D/protocol/cum2/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5534,
+    "low": 0.5271,
+    "high": 0.581
+   },
+   "balanced_accuracy": 0.2357
+  },
+  "D/protocol/cum2/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6181,
+    "low": 0.5877,
+    "high": 0.6527
+   },
+   "balanced_accuracy": 0.3011
+  },
+  "D/protocol/cum2/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7784,
+    "low": 0.7491,
+    "high": 0.8081
+   },
+   "balanced_accuracy": 0.6034
+  },
+  "D/protocol/cum2/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5944,
+    "low": 0.5625,
+    "high": 0.6263
+   },
+   "balanced_accuracy": 0.2445
+  },
+  "D/protocol/cum2/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6421,
+    "low": 0.6032,
+    "high": 0.684
+   },
+   "balanced_accuracy": 0.2953
+  },
+  "D/protocol/cum2/clip/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7561,
+    "low": 0.7179,
+    "high": 0.7917
+   },
+   "balanced_accuracy": 0.5879
+  },
+  "D/protocol/alone2/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5396,
+    "low": 0.5102,
+    "high": 0.5725
+   },
+   "balanced_accuracy": 0.2146
+  },
+  "D/protocol/alone2/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5916,
+    "low": 0.5559,
+    "high": 0.6321
+   },
+   "balanced_accuracy": 0.2873
+  },
+  "D/protocol/alone2/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6574,
+    "low": 0.6209,
+    "high": 0.6923
+   },
+   "balanced_accuracy": 0.4759
+  },
+  "D/protocol/alone2/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5874,
+    "low": 0.5547,
+    "high": 0.6239
+   },
+   "balanced_accuracy": 0.2127
+  },
+  "D/protocol/alone2/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6269,
+    "low": 0.5862,
+    "high": 0.6731
+   },
+   "balanced_accuracy": 0.2721
+  },
+  "D/protocol/alone2/clip/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6662,
+    "low": 0.6295,
+    "high": 0.7083
+   },
+   "balanced_accuracy": 0.477
+  },
+  "D/protocol/cum4/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5943,
+    "low": 0.5655,
+    "high": 0.6232
+   },
+   "balanced_accuracy": 0.2462
+  },
+  "D/protocol/cum4/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6574,
+    "low": 0.6258,
+    "high": 0.6916
+   },
+   "balanced_accuracy": 0.3182
+  },
+  "D/protocol/cum4/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.8118,
+    "low": 0.784,
+    "high": 0.8362
+   },
+   "balanced_accuracy": 0.6253
+  },
+  "D/protocol/cum4/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6498,
+    "low": 0.6121,
+    "high": 0.6864
+   },
+   "balanced_accuracy": 0.2691
+  },
+  "D/protocol/cum4/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7024,
+    "low": 0.6621,
+    "high": 0.7444
+   },
+   "balanced_accuracy": 0.3441
+  },
+  "D/protocol/cum4/clip/species": {
+   "clips": 2829,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.7749,
+    "low": 0.7382,
+    "high": 0.8081
+   },
+   "balanced_accuracy": 0.5914
+  },
+  "D/protocol/alone4/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6067,
+    "low": 0.5849,
+    "high": 0.6282
+   },
+   "balanced_accuracy": 0.2769
+  },
+  "D/protocol/alone4/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6999,
+    "low": 0.6706,
+    "high": 0.7327
+   },
+   "balanced_accuracy": 0.3879
+  },
+  "D/protocol/alone4/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5806,
+    "low": 0.5515,
+    "high": 0.6097
+   },
+   "balanced_accuracy": 0.3975
+  },
+  "D/protocol/alone4/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.6595,
+    "low": 0.6286,
+    "high": 0.7012
+   },
+   "balanced_accuracy": 0.265
+  },
+  "D/protocol/alone4/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7498,
+    "low": 0.7045,
+    "high": 0.8059
+   },
+   "balanced_accuracy": 0.3524
+  },
+  "D/protocol/alone4/clip/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5855,
+    "low": 0.5489,
+    "high": 0.6237
+   },
+   "balanced_accuracy": 0.3953
+  },
+  "D/protocol/cum9/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6078,
+    "low": 0.5797,
+    "high": 0.6371
+   },
+   "balanced_accuracy": 0.2543
+  },
+  "D/protocol/cum9/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6698,
+    "low": 0.6354,
+    "high": 0.7075
+   },
+   "balanced_accuracy": 0.3243
+  },
+  "D/protocol/cum9/call/species": {
+   "clips": 2829,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.8044,
+    "low": 0.7756,
+    "high": 0.8306
+   },
+   "balanced_accuracy": 0.619
+  },
+  "D/protocol/cum9/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.655,
+    "low": 0.6174,
+    "high": 0.6908
+   },
+   "balanced_accuracy": 0.2825
+  },
+  "D/protocol/cum9/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7053,
+    "low": 0.6633,
+    "high": 0.7474
+   },
+   "balanced_accuracy": 0.3612
+  },
+  "D/protocol/cum9/clip/species": {
+   "clips": 2829,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.7665,
+    "low": 0.7293,
+    "high": 0.8006
+   },
+   "balanced_accuracy": 0.584
+  },
+  "D/protocol/alone9/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.5489,
+    "low": 0.5288,
+    "high": 0.5679
+   },
+   "balanced_accuracy": 0.2284
+  },
+  "D/protocol/alone9/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5603,
+    "low": 0.5408,
+    "high": 0.5805
+   },
+   "balanced_accuracy": 0.2771
+  },
+  "D/protocol/alone9/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5738,
+    "low": 0.5501,
+    "high": 0.5975
+   },
+   "balanced_accuracy": 0.3795
+  },
+  "D/protocol/alone9/clip/ecotype": {
+   "clips": 2002,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5668,
+    "low": 0.5379,
+    "high": 0.5951
+   },
+   "balanced_accuracy": 0.2245
+  },
+  "D/protocol/alone9/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5801,
+    "low": 0.5492,
+    "high": 0.6151
+   },
+   "balanced_accuracy": 0.2613
+  },
+  "D/protocol/alone9/clip/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.6328,
+    "low": 0.604,
+    "high": 0.6632
+   },
+   "balanced_accuracy": 0.4072
+  },
+  "A/protocol/l12/call/ecotype": {
+   "clips": 2002,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7142,
+    "low": 0.6721,
+    "high": 0.7584
+   },
+   "balanced_accuracy": 0.3619
+  },
+  "A/protocol/l12/call/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7009,
+    "low": 0.6534,
+    "high": 0.7495
+   },
+   "balanced_accuracy": 0.3966
+  },
+  "A/protocol/l12/call/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.9345,
+    "low": 0.9211,
+    "high": 0.9472
+   },
+   "balanced_accuracy": 0.8247
+  },
+  "A/protocol/l12/clip/ecotype": {
+   "clips": 2002,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.7579,
+    "low": 0.7134,
+    "high": 0.8023
+   },
+   "balanced_accuracy": 0.3796
+  },
+  "A/protocol/l12/clip/ecotype_without_sar": {
+   "clips": 1602,
+   "strength": 1.0,
+   "macro_auc": {
+    "value": 0.7357,
+    "low": 0.6858,
+    "high": 0.7858
+   },
+   "balanced_accuracy": 0.4076
+  },
+  "A/protocol/l12/clip/species": {
+   "clips": 2829,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.9329,
+    "low": 0.9181,
+    "high": 0.9456
+   },
+   "balanced_accuracy": 0.8087
+  },
+  "M/protocol/alone1/removed/ecotype": {
+   "clips": 1744,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5803,
+    "low": 0.5525,
+    "high": 0.6122
+   },
+   "balanced_accuracy": 0.2712
+  },
+  "M/protocol/alone1/removed/ecotype_without_sar": {
+   "clips": 1515,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.4899,
+    "low": 0.4562,
+    "high": 0.5233
+   },
+   "balanced_accuracy": 0.2146
+  },
+  "M/protocol/alone1/removed/species": {
+   "clips": 2542,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.6385,
+    "low": 0.6076,
+    "high": 0.6685
+   },
+   "balanced_accuracy": 0.4711
+  },
+  "D/protocol/alone1/removed/ecotype": {
+   "clips": 1744,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.5688,
+    "low": 0.5353,
+    "high": 0.6025
+   },
+   "balanced_accuracy": 0.2278
+  },
+  "D/protocol/alone1/removed/ecotype_without_sar": {
+   "clips": 1515,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.595,
+    "low": 0.5625,
+    "high": 0.6277
+   },
+   "balanced_accuracy": 0.2583
+  },
+  "D/protocol/alone1/removed/species": {
+   "clips": 2542,
+   "strength": 0.1,
+   "macro_auc": {
+    "value": 0.7075,
+    "low": 0.6754,
+    "high": 0.7391
+   },
+   "balanced_accuracy": 0.5301
+  },
+  "A/protocol/l12/removed/ecotype": {
+   "clips": 1744,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6435,
+    "low": 0.6188,
+    "high": 0.6699
+   },
+   "balanced_accuracy": 0.2847
+  },
+  "A/protocol/l12/removed/ecotype_without_sar": {
+   "clips": 1515,
+   "strength": 10.0,
+   "macro_auc": {
+    "value": 0.6049,
+    "low": 0.5726,
+    "high": 0.6352
+   },
+   "balanced_accuracy": 0.3104
+  },
+  "A/protocol/l12/removed/species": {
+   "clips": 2542,
+   "strength": 0.01,
+   "macro_auc": {
+    "value": 0.7379,
+    "low": 0.7066,
+    "high": 0.7665
+   },
+   "balanced_accuracy": 0.5503
+  }
+ },
+ "encode_seconds": 9541,
+ "chance": {
+  "M/ecotype": {
+   "seeds": 20,
+   "mean": 0.5051,
+   "min": 0.4376,
+   "max": 0.5811
+  },
+  "M/species": {
+   "seeds": 20,
+   "mean": 0.4959,
+   "min": 0.3901,
+   "max": 0.6107
+  },
+  "D/ecotype": {
+   "seeds": 20,
+   "mean": 0.5247,
+   "min": 0.3693,
+   "max": 0.6324
+  },
+  "D/species": {
+   "seeds": 20,
+   "mean": 0.51,
+   "min": 0.3627,
+   "max": 0.606
+  },
+  "A/ecotype": {
+   "seeds": 20,
+   "mean": 0.5111,
+   "min": 0.4425,
+   "max": 0.568
+  },
+  "A/species": {
+   "seeds": 20,
+   "mean": 0.4912,
+   "min": 0.435,
+   "max": 0.5351
+  },
+  "S/ecotype": {
+   "seeds": 20,
+   "mean": 0.5175,
+   "min": 0.436,
+   "max": 0.5895
+  },
+  "S/species": {
+   "seeds": 20,
+   "mean": 0.4918,
+   "min": 0.4167,
+   "max": 0.5483
+  }
+ },
+ "within_site": {
+  "M/CarmanahPt": {
+   "clips": 712,
+   "auc": 0.6311
+  },
+  "M/SwanChan": {
+   "clips": 422,
+   "auc": 0.5376
+  },
+  "D/CarmanahPt": {
+   "clips": 712,
+   "auc": 0.7082
+  },
+  "D/SwanChan": {
+   "clips": 422,
+   "auc": 0.627
+  },
+  "A/CarmanahPt": {
+   "clips": 712,
+   "auc": 0.7761
+  },
+  "A/SwanChan": {
+   "clips": 422,
+   "auc": 0.8025
+  },
+  "S/CarmanahPt": {
+   "clips": 712,
+   "auc": 0.6939
+  },
+  "S/SwanChan": {
+   "clips": 422,
+   "auc": 0.6745
+  }
+ },
+ "differences": {
+  "A_minus_M/ecotype": {
+   "clips": 2002,
+   "value": 0.0462,
+   "low": 0.0037,
+   "high": 0.0903
+  },
+  "A_minus_D/ecotype": {
+   "clips": 2002,
+   "value": 0.1557,
+   "low": 0.1067,
+   "high": 0.2053
+  },
+  "D_minus_M/ecotype": {
+   "clips": 2002,
+   "value": -0.1095,
+   "low": -0.1459,
+   "high": -0.0722
+  },
+  "M_minus_S/ecotype": {
+   "clips": 2002,
+   "value": 0.1368,
+   "low": 0.1012,
+   "high": 0.1708
+  },
+  "D_minus_S/ecotype": {
+   "clips": 2002,
+   "value": 0.0273,
+   "low": -0.0045,
+   "high": 0.0558
+  },
+  "M/call_minus_removed/ecotype": {
+   "clips": 1744,
+   "value": 0.0783,
+   "low": 0.0452,
+   "high": 0.1053
+  },
+  "D/call_minus_removed/ecotype": {
+   "clips": 1744,
+   "value": -0.0056,
+   "low": -0.0302,
+   "high": 0.0208
+  },
+  "A/call_minus_removed/ecotype": {
+   "clips": 1744,
+   "value": 0.0717,
+   "low": 0.0403,
+   "high": 0.1097
+  },
+  "S/call_minus_removed/ecotype": {
+   "clips": 1744,
+   "value": 0.0307,
+   "low": 0.0103,
+   "high": 0.0492
+  },
+  "A_minus_M/species": {
+   "clips": 2829,
+   "value": 0.1211,
+   "low": 0.1012,
+   "high": 0.1416
+  },
+  "A_minus_D/species": {
+   "clips": 2829,
+   "value": 0.1452,
+   "low": 0.1111,
+   "high": 0.1779
+  },
+  "D_minus_M/species": {
+   "clips": 2829,
+   "value": -0.0241,
+   "low": -0.0615,
+   "high": 0.0108
+  },
+  "M_minus_S/species": {
+   "clips": 2829,
+   "value": 0.0758,
+   "low": 0.0378,
+   "high": 0.1144
+  },
+  "D_minus_S/species": {
+   "clips": 2829,
+   "value": 0.0517,
+   "low": 0.0178,
+   "high": 0.086
+  },
+  "M/call_minus_removed/species": {
+   "clips": 2542,
+   "value": 0.17,
+   "low": 0.1282,
+   "high": 0.2074
+  },
+  "D/call_minus_removed/species": {
+   "clips": 2542,
+   "value": 0.0828,
+   "low": 0.0521,
+   "high": 0.1151
+  },
+  "A/call_minus_removed/species": {
+   "clips": 2542,
+   "value": 0.1942,
+   "low": 0.1668,
+   "high": 0.2217
+  },
+  "S/call_minus_removed/species": {
+   "clips": 2542,
+   "value": 0.0226,
+   "low": -0.0119,
+   "high": 0.0587
+  },
+  "M/pre_minus_alone1/ecotype": {
+   "clips": 2002,
+   "value": -0.0228,
+   "low": -0.0682,
+   "high": 0.0351
+  },
+  "M/pre_minus_alone1/species": {
+   "clips": 2829,
+   "value": 0.1245,
+   "low": 0.1048,
+   "high": 0.1447
+  },
+  "D/pre_minus_alone1/ecotype": {
+   "clips": 2002,
+   "value": 0.0367,
+   "low": 0.0093,
+   "high": 0.0635
+  },
+  "D/pre_minus_alone1/species": {
+   "clips": 2829,
+   "value": 0.0783,
+   "low": 0.0475,
+   "high": 0.1068
+  }
+ },
+ "H1": {
+  "M": "inconclusive",
+  "D": "supported",
+  "outcome": "inconclusive"
+ },
+ "reconstruction": {
+  "D/protocol/1/mel/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": 0.2189,
+   "low": 0.2179,
+   "high": 0.22,
+   "median_clip": 0.221
+  },
+  "D/protocol/1/si_sdr/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": -14.8017,
+   "low": -15.3528,
+   "high": -14.2795,
+   "median_clip": -16.4502
+  },
+  "D/protocol/1/mel/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": 0.2676,
+   "low": 0.2645,
+   "high": 0.2709,
+   "median_clip": 0.2592
+  },
+  "D/protocol/1/si_sdr/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": -53.5475,
+   "low": -54.1357,
+   "high": -52.9568,
+   "median_clip": -51.8618
+  },
+  "D/protocol/2/mel/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": 0.1973,
+   "low": 0.1965,
+   "high": 0.1981,
+   "median_clip": 0.1981
+  },
+  "D/protocol/2/si_sdr/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": -8.8005,
+   "low": -9.2973,
+   "high": -8.311,
+   "median_clip": -10.2244
+  },
+  "D/protocol/2/mel/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": 0.2349,
+   "low": 0.2326,
+   "high": 0.2373,
+   "median_clip": 0.2288
+  },
+  "D/protocol/2/si_sdr/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": -52.4336,
+   "low": -53.1437,
+   "high": -51.7528,
+   "median_clip": -50.7946
+  },
+  "D/protocol/4/mel/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": 0.1765,
+   "low": 0.1759,
+   "high": 0.1771,
+   "median_clip": 0.1769
+  },
+  "D/protocol/4/si_sdr/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": -3.701,
+   "low": -4.155,
+   "high": -3.2699,
+   "median_clip": -4.626
+  },
+  "D/protocol/4/mel/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": 0.2113,
+   "low": 0.2103,
+   "high": 0.2124,
+   "median_clip": 0.2098
+  },
+  "D/protocol/4/si_sdr/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": -50.894,
+   "low": -51.8385,
+   "high": -50.0241,
+   "median_clip": -49.1809
+  },
+  "D/protocol/9/mel/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": 0.1422,
+   "low": 0.1417,
+   "high": 0.1426,
+   "median_clip": 0.1422
+  },
+  "D/protocol/9/si_sdr/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": 1.2751,
+   "low": 0.8283,
+   "high": 1.7098,
+   "median_clip": 0.2632
+  },
+  "D/protocol/9/mel/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": 0.2037,
+   "low": 0.2029,
+   "high": 0.2046,
+   "median_clip": 0.2027
+  },
+  "D/protocol/9/si_sdr/high": {
+   "clips": 2490,
+   "files": 552,
+   "mean": -46.7923,
+   "low": -47.6995,
+   "high": -45.8899,
+   "median_clip": -45.7806
+  },
+  "M/protocol/8/mel/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": 0.2636,
+   "low": 0.2628,
+   "high": 0.2644,
+   "median_clip": 0.2671
+  },
+  "M/protocol/8/si_sdr/common": {
+   "clips": 2846,
+   "files": 584,
+   "mean": -28.559,
+   "low": -29.7515,
+   "high": -27.4409,
+   "median_clip": -29.502
+  },
+  "M/protocol/8/mel/high": null,
+  "M/protocol/8/si_sdr/high": null
+ },
+ "speech": {
+  "D/mel/common": {
+   "clips": 200,
+   "files": 200,
+   "mean": 0.1909,
+   "low": 0.1886,
+   "high": 0.193,
+   "median_clip": 0.1862
+  },
+  "D/si_sdr/common": {
+   "clips": 200,
+   "files": 200,
+   "mean": 10.8904,
+   "low": 10.4946,
+   "high": 11.2818,
+   "median_clip": 11.4329
+  },
+  "M/mel/common": {
+   "clips": 200,
+   "files": 200,
+   "mean": 0.3334,
+   "low": 0.327,
+   "high": 0.3399,
+   "median_clip": 0.3247
+  },
+  "M/si_sdr/common": {
+   "clips": 200,
+   "files": 200,
+   "mean": 1.282,
+   "low": 0.7069,
+   "high": 1.8235,
+   "median_clip": 1.9464
+  }
+ },
+ "probe_seconds": 4438
+}
