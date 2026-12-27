@@ -1,0 +1,181 @@
+{
+ "run": "within_site_check",
+ "date": "2026-12-14T17:26:16+00:00",
+ "code_commit": "e55798b78d27d7eb75aa04b23eabb7aab462b0f2",
+ "splits_read": [
+  "train",
+  "val"
+ ],
+ "min_recordings_per_ecotype": 5,
+ "resamples": 1000,
+ "sites": [
+  "BarkleyCanyon",
+  "Cpe_Elz",
+  "NorthBc",
+  "Quin_Can",
+  "StrGeoN1",
+  "StrGeoS1",
+  "StrGeoS2",
+  "StraitofGeorgia",
+  "WVanIsl"
+ ],
+ "sites_dropped": [
+  "BoundaryPass",
+  "HaroStraitSouth"
+ ],
+ "clips": 5295,
+ "macro_auc_per_site": {
+  "A": {
+   "BarkleyCanyon": 0.9887,
+   "Cpe_Elz": 0.5294,
+   "NorthBc": 0.8687,
+   "Quin_Can": 0.6092,
+   "StrGeoN1": 0.9339,
+   "StrGeoS1": 0.9602,
+   "StrGeoS2": 0.9721,
+   "StraitofGeorgia": 0.9179,
+   "WVanIsl": 0.837
+  },
+  "S": {
+   "BarkleyCanyon": 0.9765,
+   "Cpe_Elz": 0.4311,
+   "NorthBc": 0.7978,
+   "Quin_Can": 0.4196,
+   "StrGeoN1": 0.8387,
+   "StrGeoS1": 0.9048,
+   "StrGeoS2": 0.8631,
+   "StraitofGeorgia": 0.8503,
+   "WVanIsl": 0.7616
+  },
+  "M1": {
+   "BarkleyCanyon": 0.7748,
+   "Cpe_Elz": 0.4773,
+   "NorthBc": 0.6745,
+   "Quin_Can": 0.4618,
+   "StrGeoN1": 0.7031,
+   "StrGeoS1": 0.8062,
+   "StrGeoS2": 0.6945,
+   "StraitofGeorgia": 0.7105,
+   "WVanIsl": 0.6503
+  },
+  "M8": {
+   "BarkleyCanyon": 0.9719,
+   "Cpe_Elz": 0.5467,
+   "NorthBc": 0.8146,
+   "Quin_Can": 0.4541,
+   "StrGeoN1": 0.8432,
+   "StrGeoS1": 0.9245,
+   "StrGeoS2": 0.8324,
+   "StraitofGeorgia": 0.8841,
+   "WVanIsl": 0.7579
+  },
+  "D1": {
+   "BarkleyCanyon": 0.9622,
+   "Cpe_Elz": 0.5465,
+   "NorthBc": 0.7346,
+   "Quin_Can": 0.3412,
+   "StrGeoN1": 0.7949,
+   "StrGeoS1": 0.8621,
+   "StrGeoS2": 0.7177,
+   "StraitofGeorgia": 0.8657,
+   "WVanIsl": 0.6971
+  },
+  "D9": {
+   "BarkleyCanyon": 0.9712,
+   "Cpe_Elz": 0.5759,
+   "NorthBc": 0.7588,
+   "Quin_Can": 0.3085,
+   "StrGeoN1": 0.8709,
+   "StrGeoS1": 0.954,
+   "StrGeoS2": 0.8365,
+   "StraitofGeorgia": 0.9068,
+   "WVanIsl": 0.7014
+  },
+  "level": {
+   "BarkleyCanyon": 0.7831,
+   "Cpe_Elz": 0.3798,
+   "NorthBc": 0.5653,
+   "Quin_Can": 0.7623,
+   "StrGeoN1": 0.5054,
+   "StrGeoS1": 0.74,
+   "StrGeoS2": 0.6653,
+   "StraitofGeorgia": 0.8089,
+   "WVanIsl": 0.6025
+  }
+ },
+ "macro_auc_mean_over_sites": {
+  "A": {
+   "value": 0.8463,
+   "low": 0.8072,
+   "high": 0.905
+  },
+  "S": {
+   "value": 0.7604,
+   "low": 0.6991,
+   "high": 0.8276
+  },
+  "M1": {
+   "value": 0.6614,
+   "low": 0.6225,
+   "high": 0.7098
+  },
+  "M8": {
+   "value": 0.781,
+   "low": 0.735,
+   "high": 0.8405
+  },
+  "D1": {
+   "value": 0.7247,
+   "low": 0.6626,
+   "high": 0.7899
+  },
+  "D9": {
+   "value": 0.7649,
+   "low": 0.7272,
+   "high": 0.8218
+  },
+  "level": {
+   "value": 0.6459,
+   "low": 0.585,
+   "high": 0.6974
+  }
+ },
+ "teacher_minus": {
+  "S": {
+   "value": 0.0859,
+   "low": 0.0459,
+   "high": 0.1509,
+   "sites_teacher_ahead": 9
+  },
+  "M1": {
+   "value": 0.1849,
+   "low": 0.1525,
+   "high": 0.225,
+   "sites_teacher_ahead": 9
+  },
+  "M8": {
+   "value": 0.0653,
+   "low": 0.0373,
+   "high": 0.115,
+   "sites_teacher_ahead": 8
+  },
+  "D1": {
+   "value": 0.1217,
+   "low": 0.0816,
+   "high": 0.1915,
+   "sites_teacher_ahead": 8
+  },
+  "D9": {
+   "value": 0.0814,
+   "low": 0.0499,
+   "high": 0.1307,
+   "sites_teacher_ahead": 8
+  },
+  "level": {
+   "value": 0.2005,
+   "low": 0.1435,
+   "high": 0.29,
+   "sites_teacher_ahead": 8
+  }
+ }
+}

@@ -85,3 +85,23 @@ def test_intervals() -> None:
     assert (same.value, same.low, same.high) == (0.0, 0.0, 0.0)
     diff = paired_difference(score, ys, good, chance, files, resamples=200)
     assert diff.low > 0.1
+
+
+def test_strength_chosen_across_sites_ignores_a_site_shortcut() -> None:
+    from bioacoustic_codec.eval.probing import fit_probe_by_site
+
+    rng = np.random.default_rng(3)
+    n = 900
+    sites = np.array([f"s{i % 6}" for i in range(n)])
+    y = np.array(CLASSES)[rng.integers(0, 3, size=n)]
+    signal = np.array([{"a": 1.0, "b": -1.0, "c": 0.0}[k] for k in y])
+    site_code = np.array([int(s[1:]) for s in sites], dtype=float)
+    x = np.column_stack([signal + rng.standard_normal(n), site_code, rng.standard_normal((n, 4))])
+    probe = fit_probe_by_site(x, y, sites)
+    assert probe.classes == CLASSES
+    assert 0.5 < probe.val_auc < 1.0
+    held = rng.standard_normal((300, 6))
+    yh = np.array(CLASSES)[rng.integers(0, 3, size=300)]
+    held[:, 0] += np.array([{"a": 1.0, "b": -1.0, "c": 0.0}[k] for k in yh])
+    held[:, 1] = 99.0  # a site never seen
+    assert macro_auc(yh, probe.proba(held), probe.classes) > 0.6
