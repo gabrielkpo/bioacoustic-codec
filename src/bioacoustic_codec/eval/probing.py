@@ -87,6 +87,51 @@ def fit_probe(
     return best
 
 
+def fit_probe_by_site(
+    x: Features,
+    y: Labels,
+    sites: npt.NDArray[np.str_],
+    strengths: Sequence[float] = STRENGTHS,
+    seed: int = 0,
+) -> Probe:
+    """Logistic probe whose L2 strength is chosen by leaving out one recording site at a time.
+
+    A strength chosen on a single validation set rewards whatever separates its few sites,
+    the recording site included. Here every site is held out once; the predictions on the
+    held-out sites are pooled and the strength with the best macro AUC on them is kept. The
+    probe is then refitted on all the clips. ``val_auc`` is that cross-site score.
+    """
+    classes = tuple(str(k) for k in np.unique(y))
+    held_out = np.zeros((len(y), len(classes)), dtype=np.float64)
+    pooled: dict[float, npt.NDArray[np.float64]] = {c: held_out.copy() for c in strengths}
+    for site in np.unique(sites):
+        out = sites == site
+        if len(np.unique(y[~out])) < 2:
+            continue
+        scaler = StandardScaler().fit(x[~out])
+        z_in, z_out = scaler.transform(x[~out]), scaler.transform(x[out])
+        lr = LogisticRegression(
+            class_weight="balanced", max_iter=2000, random_state=seed, warm_start=True
+        )
+        for c in sorted(strengths):
+            lr.set_params(C=c)
+            lr.fit(z_in, y[~out])
+            columns = [classes.index(str(k)) for k in lr.classes_]
+            pooled[c][np.ix_(out, columns)] = lr.predict_proba(z_out)
+    best_c = max(sorted(strengths), key=lambda c: macro_auc(y, pooled[c], classes))
+    model = make_pipeline(
+        StandardScaler(),
+        LogisticRegression(C=best_c, class_weight="balanced", max_iter=2000, random_state=seed),
+    )
+    model.fit(x, y)
+    return Probe(
+        model,
+        tuple(str(k) for k in model.classes_),
+        best_c,
+        macro_auc(y, pooled[best_c], classes),
+    )
+
+
 def fit_shuffled(
     x_train: Features, y_train: Labels, x_val: Features, y_val: Labels, seed: int = 0
 ) -> Probe:
