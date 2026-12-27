@@ -94,11 +94,11 @@ Stages follow the [protocol](docs/PROTOCOL.md) (section 8); each one has a gate 
 
 ## Evaluation plan
 
-Written before the first measurement and revised after stage 1 by logged amendments, before any codec was scored; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
+Written before the first measurement and revised by logged amendments, after stage 1 and after stage 2, before any fine-tuned codec existed; the full protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 - **Preprocessing:** offset removal, 200 Hz zero-phase high-pass and a level step, identical for every site and system ([docs/SIGNAL.md](docs/SIGNAL.md)).
 - **Measures:** reconstruction (mel distance, SI-SDR) in the band shared by all codecs and above 12 kHz for DAC; linear probes per codebook level on the frames of the annotated call, with chance, site-leakage, within-site and call-removed controls; a speech control.
-- **Main comparison:** fine-tuned DAC with and without the distilled first codebook, at identical bitrate, on ecotype probing from the first level. Thresholds are written in advance; test sites are scored once; a null result is reported as such.
+- **Main comparison:** fine-tuned DAC with and without the distilled first codebook, at identical bitrate, on probing from the first level: ecotype inside single sites and species on unseen sites. Ecotype on unseen sites is reported as secondary, because a check on train and validation sites showed that it does not separate the systems ([`results/robustness_probes.json`](results/robustness_probes.json), [`results/within_site_check.json`](results/within_site_check.json)). Thresholds are written in advance; test sites are scored once; a null result is reported as such.
 
 ## Data
 
